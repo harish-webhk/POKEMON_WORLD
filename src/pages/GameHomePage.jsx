@@ -678,7 +678,7 @@ export default function GameHomePage({ onNavigate }) {
       <PointerCompanion settings={companionSettings} />
 
       {/* 1. TOP COMMAND HEADER BAR */}
-      <header className="shrink-0 relative z-20 w-full max-w-[1680px] mx-auto flex flex-wrap items-center justify-between gap-2.5 rounded-2xl bg-[#0d1422]/70 backdrop-blur-xl border border-cyan-300/20 ring-1 ring-inset ring-white/10 px-4 py-2 shadow-[0_12px_40px_rgba(0,0,0,0.5)]">
+      <header className="shrink-0 relative z-30 w-full max-w-[1680px] mx-auto flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#0d1422]/68 backdrop-blur-xl border border-white/15 ring-1 ring-inset ring-white/10 px-4 sm:px-5 py-2.5 shadow-[0_12px_40px_rgba(0,0,0,0.48)]">
         <button
           type="button"
           aria-label="Open settings"
@@ -686,167 +686,128 @@ export default function GameHomePage({ onNavigate }) {
             playSfx('sfx-ui-select', { forceGesture: true });
             setSettingsOpen(true);
           }}
-          className="absolute right-2 top-2 z-30 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-amber-400/45 bg-slate-950/75 text-amber-300 shadow-[0_0_14px_rgba(251,191,36,0.16)] md:hidden"
+          className="absolute right-2.5 top-2.5 z-30 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-amber-400/45 bg-slate-950/75 text-amber-300 shadow-[0_0_14px_rgba(251,191,36,0.16)] md:hidden"
         >
           <Settings className="h-4 w-4" />
         </button>
-        {/* Left: Crest + Welcome + Level/XP + Rapid Filter Pills */}
-        <div className="flex flex-wrap items-center gap-3 min-w-0 pr-10 md:pr-0">
-          <div className="flex items-center gap-2.5">
+
+        {/* Left: 2-Row Trainer Identity + Compact Glowing Stat Pills */}
+        <div className="flex flex-col gap-2 min-w-0 pr-10 md:pr-0">
+          {/* Row 1: Crest + Welcome + Handle + Lv + Slim XP Bar (clickable to Trainer Profile) */}
+          <button
+            type="button"
+            data-testid="home-trainer-profile-btn"
+            onClick={() => launch('profile')}
+            title="Open Trainer Profile"
+            aria-label="Open Trainer Profile"
+            className="flex items-center gap-2.5 text-left group cursor-pointer w-fit"
+          >
             <PokeDropInCrest
               title="PokéDropIn"
-              className="w-9 h-10 drop-shadow-[0_0_12px_rgba(34,211,238,0.4)] shrink-0"
+              className="w-8 h-9 drop-shadow-[0_0_10px_rgba(34,211,238,0.38)] transition-transform duration-200 group-hover:scale-105 shrink-0"
             />
             <div className="min-w-0">
-              <div className="text-[9px] font-black uppercase tracking-[0.22em] text-amber-300/90 leading-none">
+              <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] text-slate-300/80 leading-none">
                 POKÉDROPIN • WELCOME BACK
               </div>
-              <div className="flex items-center gap-2 mt-0.5">
-                <span className="font-display text-sm sm:text-base font-black text-white truncate">
+              <div className="flex items-center gap-2 mt-1">
+                <span className="font-display text-sm sm:text-[15px] font-black text-white group-hover:text-cyan-200 transition-colors truncate">
                   {trainerHandle}
                 </span>
-                <span className="font-mono-num text-[11px] font-black text-amber-300">
+                <span className="font-mono-num text-[11px] font-bold text-slate-300">
                   Lv.{trainerLevel}
                 </span>
-                <div className="hidden sm:block w-20 h-1.5 rounded-full bg-slate-800/90 overflow-hidden border border-white/10">
+                <div className="hidden sm:block w-24 h-1.5 rounded-full bg-slate-800/85 overflow-hidden border border-white/10">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-amber-400 via-yellow-300 to-orange-400"
+                    className="h-full rounded-full bg-gradient-to-r from-slate-300 via-cyan-300 to-amber-300"
                     style={{ width: `${xpPct}%` }}
                   />
                 </div>
               </div>
             </div>
-          </div>
+          </button>
 
-          <div className="hidden xl:flex items-center gap-1.5 pl-2 border-l border-white/10">
-            <button
-              type="button"
-              onClick={() => launch('pokegrid')}
-              className="px-2.5 py-1 rounded-full bg-slate-900/75 hover:bg-amber-500/20 border border-white/15 hover:border-amber-400/55 text-[11px] font-bold text-slate-200 transition-colors cursor-pointer"
-            >
-              🔥 Daily Matrix
-            </button>
-            <button
-              type="button"
-              onClick={() => launch('arena-3d')}
-              className="px-2.5 py-1 rounded-full bg-slate-900/75 hover:bg-orange-500/20 border border-white/15 hover:border-orange-400/55 text-[11px] font-bold text-slate-200 transition-colors cursor-pointer"
-            >
-              ⚡ Arena Live
-            </button>
-            <button
-              type="button"
-              onClick={() => launch('fusion')}
-              className="px-2.5 py-1 rounded-full bg-slate-900/75 hover:bg-violet-500/20 border border-white/15 hover:border-violet-400/55 text-[11px] font-bold text-slate-200 transition-colors cursor-pointer"
-            >
-              🧬 Fusion Lab
-            </button>
-          </div>
-        </div>
-
-        {/* Right: Telemetry Pills + Trainer Profile + Quick Launch + Online */}
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="hidden md:flex items-center gap-1.5">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-950/65 border border-amber-400/35 text-xs">
-              <Coins className="w-3.5 h-3.5 text-amber-300" />
+          {/* Row 2: 4 Sleek Rounded-Full Frosted Stat Pills */}
+          <div className="hidden sm:flex flex-wrap items-center gap-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-950/35 border border-amber-400/40 text-xs shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+              <Coins className="w-3.5 h-3.5 text-amber-300 shrink-0" />
               <span className="font-mono-num font-black text-amber-200">
                 {Number(pokecoins).toLocaleString()}
               </span>
             </div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-950/65 border border-violet-400/35 text-xs">
-              <Dna className="w-3.5 h-3.5 text-violet-300" />
+
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-950/35 border border-violet-400/40 text-xs shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+              <Dna className="w-3.5 h-3.5 text-violet-300 shrink-0" />
               <span className="font-mono-num font-black text-violet-200">
                 {dnaCrystals.toLocaleString()}
               </span>
             </div>
+
             <button
               type="button"
               onClick={() => launch('squad')}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-950/65 hover:bg-slate-900 border border-blue-400/40 text-xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-950/35 hover:bg-cyan-900/45 border border-cyan-400/40 hover:border-cyan-300/65 text-xs transition-colors cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
             >
-              <span className="text-[10px] font-bold uppercase text-blue-300">SQUAD</span>
+              <Users className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-cyan-200/90">
+                SQUAD
+              </span>
               <span className="font-mono-num font-black text-white">
                 {activeSquad.length}/6
               </span>
             </button>
+
             <button
               type="button"
               data-testid="home-dex-counter"
               onClick={() => launch('pokedex')}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-950/65 hover:bg-slate-900 border border-rose-400/40 text-xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-950/35 hover:bg-rose-900/45 border border-rose-400/40 hover:border-rose-300/65 text-xs transition-colors cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
             >
-              <BookOpen className="w-3.5 h-3.5 text-rose-300" />
-              <span className="font-mono-num font-black text-white">
+              <BookOpen className="w-3.5 h-3.5 text-rose-300 shrink-0" />
+              <span className="font-mono-num font-black text-rose-100">
                 {uniqueSpeciesCount.toLocaleString()}/{NATIONAL_DEX_MAX.toLocaleString()}
               </span>
             </button>
           </div>
+        </div>
 
-          <button
-            type="button"
-            data-testid="home-trainer-profile-btn"
-            onClick={() => launch('profile')}
-            className="hidden md:inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[38px] rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/70 text-[11px] sm:text-xs font-display font-black uppercase tracking-wider text-amber-200 flex-shrink-0 whitespace-nowrap cursor-pointer"
-          >
-            <User className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-            <span>TRAINER PROFILE</span>
-          </button>
-
-          {/* About the Dev (/about) Pill */}
-          <button
-            type="button"
-            data-testid="home-about-dev-btn"
-            onClick={() => launch('about')}
-            className="hidden md:inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[38px] rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/55 text-[11px] sm:text-xs font-display font-black uppercase tracking-wider text-cyan-200 flex-shrink-0 whitespace-nowrap transition-colors cursor-pointer"
-          >
-            <Zap className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-            <span>ABOUT DEV</span>
-          </button>
-
-          {/* Warm Glowing ♥ DONATE Pill (100% Free Game • Voluntary Support) */}
-          <button
-            type="button"
-            data-testid="home-donate-btn"
-            onClick={() => launch('donate')}
-            className="hidden md:inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 min-h-[38px] rounded-xl bg-gradient-to-r from-rose-500/90 via-amber-400 to-yellow-400 hover:brightness-110 text-slate-950 font-display text-[11px] sm:text-xs font-black uppercase tracking-wider shadow-[0_0_24px_rgba(251,191,36,0.45)] ring-1 ring-amber-200/70 flex-shrink-0 whitespace-nowrap transition-all cursor-pointer"
-          >
-            <Heart className="w-3.5 h-3.5 fill-slate-950 shrink-0" />
-            <span>DONATE</span>
-          </button>
-
+        {/* Right: Clean 3-Control Cluster (Donate • Music & SFX Dropdown • Quick Launch) */}
+        <div className="hidden md:flex items-center gap-2.5 shrink-0">
           {isAdmin && (
             <button
               type="button"
               data-testid="home-admin-pill"
               onClick={() => launch('admin')}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[38px] rounded-xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 hover:brightness-110 text-slate-950 font-display text-[11px] sm:text-xs font-black uppercase tracking-wider shadow-[0_0_20px_rgba(251,191,36,0.45)] flex-shrink-0 whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-2 min-h-[40px] rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/60 text-amber-200 font-display text-[11px] sm:text-xs font-black uppercase tracking-wider flex-shrink-0 whitespace-nowrap transition-colors cursor-pointer"
             >
-              <Star className="w-3.5 h-3.5 fill-slate-950 shrink-0" />
+              <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300 shrink-0" />
               <span>ADMIN</span>
             </button>
           )}
 
-          {/* Independent Frosted-Glass Music (BGM) & SFX Toggles */}
-          <AudioControls variant="header" />
+          {/* Subtle Frosted Warm-Amber ♥ DONATE */}
+          <button
+            type="button"
+            data-testid="home-donate-btn"
+            onClick={() => launch('donate')}
+            className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-xl bg-amber-950/35 hover:bg-amber-500/20 border border-amber-400/35 hover:border-amber-300/60 text-amber-100 font-display text-[11px] sm:text-xs font-extrabold uppercase tracking-wider flex-shrink-0 whitespace-nowrap transition-all cursor-pointer"
+          >
+            <Heart className="w-3.5 h-3.5 fill-amber-300 text-amber-300 shrink-0" />
+            <span>DONATE</span>
+          </button>
 
+          {/* Unified Music & SFX Dropdown with Toggle Switches */}
+          <AudioControls variant="dropdown" />
+
+          {/* Outlined Amber ⚡ QUICK LAUNCH */}
           <button
             type="button"
             data-testid="home-quick-launch-btn"
             onClick={() => setQuickLaunchOpen(true)}
-            className="hidden md:inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 min-h-[38px] rounded-xl bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 hover:brightness-110 text-slate-950 font-display text-[11px] sm:text-xs font-black uppercase tracking-wider shadow-[0_0_22px_rgba(249,115,22,0.45)] flex-shrink-0 whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-xl bg-amber-950/30 hover:bg-amber-400/15 border border-amber-400/75 hover:border-amber-300 text-amber-200 font-display text-[11px] sm:text-xs font-extrabold uppercase tracking-wider shadow-[0_0_18px_rgba(251,191,36,0.16)] flex-shrink-0 whitespace-nowrap transition-all cursor-pointer"
           >
-            <Zap className="w-3.5 h-3.5 fill-slate-950 shrink-0" />
+            <Zap className="w-3.5 h-3.5 fill-amber-300 text-amber-300 shrink-0" />
             <span>QUICK LAUNCH</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => launch('community')}
-            title="Community Notifications"
-            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-950/65 border border-white/15 text-[11px] font-bold text-emerald-300 cursor-pointer"
-          >
-            <Bell className="w-3.5 h-3.5 text-slate-300" />
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-mono-num">2,415</span>
           </button>
         </div>
       </header>
@@ -1407,6 +1368,32 @@ export default function GameHomePage({ onNavigate }) {
                   {item.label}
                 </button>
               ))}
+            </div>
+
+            <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+              <button
+                type="button"
+                onClick={() => {
+                  setQuickLaunchOpen(false);
+                  launch('profile');
+                }}
+                className="flex-1 py-2 px-3 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-white/10 text-xs font-bold text-amber-200 inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <User className="w-3.5 h-3.5 text-amber-300" />
+                <span>Trainer Profile</span>
+              </button>
+              <button
+                type="button"
+                data-testid="home-about-dev-btn"
+                onClick={() => {
+                  setQuickLaunchOpen(false);
+                  launch('about');
+                }}
+                className="flex-1 py-2 px-3 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-white/10 text-xs font-bold text-cyan-200 inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <Zap className="w-3.5 h-3.5 text-cyan-300" />
+                <span>About Dev</span>
+              </button>
             </div>
           </div>
         </div>
