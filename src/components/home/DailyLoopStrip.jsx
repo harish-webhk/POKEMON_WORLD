@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Check, ChevronDown, ChevronRight, Sparkles, X } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, X } from 'lucide-react';
 import {
   DAILY_LOOP_STEPS,
   DAILY_LOOP_UPDATED_EVENT,
@@ -68,7 +68,10 @@ export default function DailyLoopStrip({ userId = null, onLaunch }) {
           onClick={toggleCollapsed}
           className="inline-flex items-center gap-2 text-[11px] font-bold text-cyan-200 hover:text-white transition-colors cursor-pointer"
         >
-          <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+          <span
+            aria-hidden="true"
+            className="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.85)] ring-2 ring-amber-300/35 shrink-0"
+          />
           <span className="font-display uppercase tracking-wider text-white">Daily Loop</span>
           <span className="font-mono-num px-1.5 py-0.5 rounded-md bg-slate-900/90 border border-white/10 text-[10px] text-amber-200">
             {completedCount}/3
@@ -91,8 +94,11 @@ export default function DailyLoopStrip({ userId = null, onLaunch }) {
       <div className="flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-3">
         {/* Compact Header */}
         <div className="flex items-center justify-between lg:justify-start gap-2 shrink-0">
-          <div className="inline-flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+          <div className="inline-flex items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.85)] ring-2 ring-amber-300/35 shrink-0"
+            />
             <span className="font-display text-[11px] font-black uppercase tracking-[0.12em] text-white whitespace-nowrap">
               Daily Loop
             </span>
