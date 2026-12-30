@@ -13,19 +13,13 @@ import { playSfx } from '../../lib/audioEngine.ts';
 
 const ACCENT_STYLES = {
   emerald: {
-    pill: 'border-emerald-400/35 hover:border-emerald-300/75 bg-emerald-500/8 hover:bg-emerald-500/15',
-    badge: 'bg-emerald-400/20 text-emerald-200 border-emerald-400/50',
-    modeChip: 'text-emerald-200/95 hover:text-white hover:bg-emerald-500/25 border-emerald-400/30',
+    modeChip: 'text-amber-100 hover:text-slate-950 hover:bg-amber-300 border-amber-400/45 bg-slate-950/60',
   },
   cyan: {
-    pill: 'border-cyan-400/35 hover:border-cyan-300/75 bg-cyan-500/8 hover:bg-cyan-500/15',
-    badge: 'bg-cyan-400/20 text-cyan-200 border-cyan-400/50',
-    modeChip: 'text-cyan-200/95 hover:text-white hover:bg-cyan-500/25 border-cyan-400/30',
+    modeChip: 'text-amber-100 hover:text-slate-950 hover:bg-amber-300 border-amber-400/45 bg-slate-950/60',
   },
   amber: {
-    pill: 'border-amber-400/35 hover:border-amber-300/75 bg-amber-500/8 hover:bg-amber-500/15',
-    badge: 'bg-amber-400/20 text-amber-200 border-amber-400/50',
-    modeChip: 'text-amber-200/95 hover:text-white hover:bg-amber-500/25 border-amber-400/30',
+    modeChip: 'text-amber-100 hover:text-slate-950 hover:bg-amber-300 border-amber-400/45 bg-slate-950/60',
   },
 };
 
@@ -51,6 +45,7 @@ export default function DailyLoopStrip({ userId = null, onLaunch, onClaimBonus }
   const completedCount = DAILY_LOOP_STEPS.filter((s) => Boolean(loopState.completed?.[s.id])).length;
   const allCompleted = completedCount === DAILY_LOOP_STEPS.length;
   const bonusClaimed = Boolean(loopState.bonusClaimedAt);
+  const nextPendingStep = DAILY_LOOP_STEPS.find((s) => !loopState.completed?.[s.id]) || null;
 
   const handleClaimBonus = () => {
     const result = claimDailyLoopBonus(userId);
@@ -88,7 +83,9 @@ export default function DailyLoopStrip({ userId = null, onLaunch, onClaimBonus }
             {completedCount}/3
           </span>
           <span className="hidden sm:inline text-slate-300 font-normal">
-            Catch → Squad → Battle
+            {nextPendingStep
+              ? `Next: ${nextPendingStep.title} (${nextPendingStep.modesLabel})`
+              : 'All 3 tasks completed!'}
           </span>
           <ChevronDown className="w-3.5 h-3.5 text-cyan-300" />
         </button>
@@ -125,19 +122,47 @@ export default function DailyLoopStrip({ userId = null, onLaunch, onClaimBonus }
       className="w-full rounded-2xl border border-cyan-300/25 bg-[#0b1326]/72 backdrop-blur-md px-3 py-2 shadow-[0_8px_28px_rgba(0,0,0,0.38)]"
     >
       <div className="flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-3">
-        {/* Compact Header */}
+        {/* Compact Header + 3-Segment Progress Indicator */}
         <div className="flex items-center justify-between lg:justify-start gap-2 shrink-0">
-          <div className="inline-flex items-center gap-2">
-            <span
-              aria-hidden="true"
-              className="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.85)] ring-2 ring-amber-300/35 shrink-0"
-            />
-            <span className="font-display text-[11px] font-black uppercase tracking-[0.12em] text-white whitespace-nowrap">
-              Daily Loop
-            </span>
-            <span className="font-mono-num px-1.5 py-0.5 rounded-md bg-slate-950/80 border border-white/10 text-[10px] font-black text-amber-200">
-              {completedCount}/3
-            </span>
+          <div className="flex flex-col gap-1">
+            <div className="inline-flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+                  allCompleted
+                    ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)] ring-2 ring-emerald-300/35'
+                    : 'bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.85)] ring-2 ring-amber-300/35'
+                }`}
+              />
+              <span className="font-display text-[11px] font-black uppercase tracking-[0.12em] text-white whitespace-nowrap">
+                Daily Loop
+              </span>
+              <span
+                className={`font-mono-num px-1.5 py-0.5 rounded-md border text-[10px] font-black ${
+                  allCompleted
+                    ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200'
+                    : 'bg-amber-500/15 border-amber-400/45 text-amber-200'
+                }`}
+              >
+                {completedCount}/3
+              </span>
+            </div>
+            {/* 3-Segment Micro Progress Bar */}
+            <div className="flex items-center gap-1 pl-4" aria-hidden="true">
+              {DAILY_LOOP_STEPS.map((s) => {
+                const isDone = Boolean(loopState.completed?.[s.id]);
+                return (
+                  <span
+                    key={s.id}
+                    className={`h-1 w-6 rounded-full transition-colors ${
+                      isDone
+                        ? 'bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.7)]'
+                        : 'bg-amber-400/45'
+                    }`}
+                  />
+                );
+              })}
+            </div>
           </div>
           <button
             type="button"
@@ -150,15 +175,17 @@ export default function DailyLoopStrip({ userId = null, onLaunch, onClaimBonus }
           </button>
         </div>
 
-        {/* 3 Compact Step Pills */}
+        {/* 3 Distinct Step Cards: Glowing Gold = TO DO, Dimmed Emerald = ✓ DONE */}
         <div className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-2 min-w-0">
           {DAILY_LOOP_STEPS.map((step) => {
             const done = Boolean(loopState.completed?.[step.id]);
-            const style = ACCENT_STYLES[step.accent] || ACCENT_STYLES.cyan;
+            const isNextUp = !done && nextPendingStep?.id === step.id;
+            const style = ACCENT_STYLES[step.accent] || ACCENT_STYLES.amber;
             return (
               <div
                 key={step.id}
                 data-testid={`daily-loop-step-${step.number}`}
+                data-step-status={done ? 'done' : 'todo'}
                 onClick={() => onLaunch?.(step.primaryRoute)}
                 role="button"
                 tabIndex={0}
@@ -170,8 +197,10 @@ export default function DailyLoopStrip({ userId = null, onLaunch, onClaimBonus }
                 }}
                 className={`group flex items-center justify-between gap-2 rounded-xl border px-2.5 py-1.5 transition-all cursor-pointer min-w-0 ${
                   done
-                    ? 'border-emerald-400/55 bg-emerald-500/12 hover:bg-emerald-500/18'
-                    : style.pill
+                    ? 'border-emerald-500/30 bg-emerald-950/25 opacity-75 hover:opacity-100'
+                    : isNextUp
+                      ? 'border-amber-400/80 bg-amber-500/14 hover:bg-amber-500/20 shadow-[0_0_18px_rgba(251,191,36,0.18)] ring-1 ring-amber-300/30'
+                      : 'border-amber-400/45 bg-amber-500/8 hover:bg-amber-500/15 hover:border-amber-300/75'
                 }`}
               >
                 <div className="flex items-center gap-2 min-w-0">
@@ -179,17 +208,27 @@ export default function DailyLoopStrip({ userId = null, onLaunch, onClaimBonus }
                     className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 text-[10px] font-black font-mono-num ${
                       done
                         ? 'bg-emerald-400 border-emerald-200 text-slate-950'
-                        : style.badge
+                        : 'bg-amber-400/25 border-amber-300 text-amber-200 shadow-[0_0_10px_rgba(251,191,36,0.35)]'
                     }`}
                   >
                     {done ? <Check className="w-3 h-3 stroke-[3]" /> : step.number}
                   </span>
                   <div className="min-w-0 leading-tight">
                     <div className="flex items-center gap-1.5 min-w-0">
-                      <span className="text-[11px] font-black text-white truncate">
+                      <span
+                        className={`text-[11px] font-black truncate ${
+                          done
+                            ? 'text-emerald-200/80 line-through decoration-emerald-400/60'
+                            : 'text-white'
+                        }`}
+                      >
                         {step.number}. {step.title}
                       </span>
-                      <span className="hidden xl:inline text-[10px] text-slate-300/85 truncate">
+                      <span
+                        className={`hidden xl:inline text-[10px] truncate ${
+                          done ? 'text-slate-400/80' : 'text-amber-100/85'
+                        }`}
+                      >
                         · {step.subtitle}
                       </span>
                     </div>
@@ -200,7 +239,11 @@ export default function DailyLoopStrip({ userId = null, onLaunch, onClaimBonus }
                           e.stopPropagation();
                           onLaunch?.(step.primaryRoute);
                         }}
-                        className={`px-1.5 py-0.2 rounded border text-[9px] font-bold transition-colors cursor-pointer ${style.modeChip}`}
+                        className={`px-1.5 py-0.2 rounded border text-[9px] font-bold transition-colors cursor-pointer ${
+                          done
+                            ? 'text-emerald-200/75 border-emerald-400/25 bg-slate-950/40 hover:text-white'
+                            : style.modeChip
+                        }`}
                       >
                         {step.primaryLabel}
                       </button>
@@ -211,14 +254,30 @@ export default function DailyLoopStrip({ userId = null, onLaunch, onClaimBonus }
                           e.stopPropagation();
                           onLaunch?.(step.secondaryRoute);
                         }}
-                        className={`px-1.5 py-0.2 rounded border text-[9px] font-bold transition-colors cursor-pointer ${style.modeChip}`}
+                        className={`px-1.5 py-0.2 rounded border text-[9px] font-bold transition-colors cursor-pointer ${
+                          done
+                            ? 'text-emerald-200/75 border-emerald-400/25 bg-slate-950/40 hover:text-white'
+                            : style.modeChip
+                        }`}
                       >
                         {step.secondaryLabel}
                       </button>
                     </div>
                   </div>
                 </div>
-                <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0" />
+
+                {/* Crystal-Clear Status Pill: DONE vs GO -> */}
+                {done ? (
+                  <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[9px] font-black uppercase tracking-wider text-emerald-200 shrink-0">
+                    <Check className="w-2.5 h-2.5 stroke-[3]" />
+                    <span>DONE</span>
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[9px] font-black uppercase tracking-wider shadow-[0_0_10px_rgba(251,191,36,0.4)] group-hover:bg-amber-300 transition-colors shrink-0">
+                    <span>{isNextUp ? 'GO' : 'TO DO'}</span>
+                    <ChevronRight className="w-2.5 h-2.5 stroke-[3]" />
+                  </span>
+                )}
               </div>
             );
           })}
