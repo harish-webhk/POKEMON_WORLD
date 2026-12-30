@@ -7,7 +7,7 @@ import {
   TIME_META,
   WEATHER_META,
 } from '../../catch/world/worldConfig.js';
-import { audioManager } from '../../audio/audioManager.js';
+import { audioManager } from '../../audio/AudioManager.js';
 
 const TIME_TINTS = {
   morning: 'from-amber-400/18 via-sky-300/8 to-slate-950/55',
