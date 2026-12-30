@@ -18,7 +18,7 @@ const STATIC_PUBLIC_ROUTES = [
     title: 'Pokémon Draft Arena — Competitive Pokédex, PokéDraft, Auction & 6v6 Battle',
     description:
       'Discover 1,351+ Pokémon varieties, build teams in live wallet Auctions or alternating PokéDraft rooms, and battle 6-versus-6 against trainers or CPU.',
-    ogImage: `${SITE_URL}/images/hero-arena-banner.jpg`,
+    ogImage: `${SITE_URL}/og-banner.png`,
     priority: '1.0',
     changefreq: 'daily',
     heading: 'Pokémon Draft Arena',

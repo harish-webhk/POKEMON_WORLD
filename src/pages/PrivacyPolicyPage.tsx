@@ -146,7 +146,7 @@ export default function PrivacyPolicyPage({
                 multiplayer room synchronization.
               </li>
               <li>
-                <strong className="text-slate-100">Netlify:</strong> Hosts and delivers the
+                <strong className="text-slate-100">Vercel &amp; Netlify:</strong> Hosts and delivers the
                 static web application and handles standard web traffic routing.
               </li>
               <li>
