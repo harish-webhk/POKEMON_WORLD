@@ -694,12 +694,12 @@ export default function GameHomePage({ onNavigate }) {
           <div className="flex items-center gap-2.5">
             <img
               src="/images/poke-legends-mark.png"
-              alt="Poké Legends Championship"
+              alt="PokéDropIn"
               className="w-9 h-10 object-contain drop-shadow-[0_0_12px_rgba(251,191,36,0.4)] shrink-0"
             />
             <div className="min-w-0">
               <div className="text-[9px] font-black uppercase tracking-[0.22em] text-amber-300/90 leading-none">
-                WELCOME BACK, TRAINER
+                POKÉDROPIN • WELCOME BACK
               </div>
               <div className="flex items-center gap-2 mt-0.5">
                 <span className="font-display text-sm sm:text-base font-black text-white truncate">

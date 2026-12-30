@@ -226,7 +226,7 @@ export default function TrainerCreatorPage({ onNavigate }) {
             />
             <div>
               <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#20E6F0]">
-                POKÉMON LEGENDS · CHARACTER STUDIO
+                POKÉDROPIN · CHARACTER STUDIO
               </p>
               <h1 className="font-display text-lg sm:text-xl font-black text-white leading-tight">
                 {activeTrainer?.displayName || 'Trainer'} — Character Appearance

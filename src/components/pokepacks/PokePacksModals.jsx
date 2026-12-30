@@ -26,7 +26,7 @@ export function CardInspectorModal({
         <div className="flex items-center justify-between border-b border-slate-800 pb-3">
           <div>
             <div className="text-[10px] font-black uppercase tracking-widest text-amber-300">
-              {card.set_name} • {card.card_number} • Pokémon Legends Custom Card
+              {card.set_name} • {card.card_number} • PokéDropIn Custom Card
             </div>
             <h2 className="font-display text-xl font-black text-white">{card.name}</h2>
           </div>

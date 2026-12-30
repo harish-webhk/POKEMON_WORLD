@@ -187,7 +187,7 @@ export default function SupportGoalWidget({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0 flex-1">
           <h2 className="font-display text-sm sm:text-base font-black text-white tracking-tight">
-            Help keep Pokémon Legends free
+            Help keep PokéDropIn free
           </h2>
           <p className="text-[11px] sm:text-xs text-slate-300/90 mt-0.5">
             Built solo by an 18-year-old dev. I cover the servers myself.

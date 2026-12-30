@@ -881,7 +881,7 @@ export default function DraftArenaView({
             <div className="inline-flex items-center gap-1.5 text-cyan-300 font-extrabold text-[11px] sm:text-xs tracking-wider uppercase bg-cyan-950/50 backdrop-blur-md border border-cyan-400/35 px-4 py-1 rounded-full">
               <Zap className="w-3 h-3 text-amber-300" />
               <span>
-                POKÉMON DRAFT ARENA — ROUND {currentRound}/{teamSize}
+                POKÉDROPIN — ROUND {currentRound}/{teamSize}
               </span>
               <Zap className="w-3 h-3 text-amber-300" />
             </div>
@@ -1172,7 +1172,7 @@ export default function DraftArenaView({
       {/* CLEAN UNDERSTATED TOURNAMENT METADATA FOOTER (NO BOTTOM DOCK) */}
       <footer className="relative z-10 w-full text-center pt-5 pb-1">
         <p className="text-[10px] sm:text-[11px] font-mono-num tracking-widest uppercase text-slate-400/80">
-          POKÉMON DRAFT ARENA // TOURNAMENT MATCH ID: {displayMatchId} • © 2026 POKÉMON LEGENDS
+          POKÉDROPIN // TOURNAMENT MATCH ID: {displayMatchId} • © 2026 POKÉDROPIN
         </p>
       </footer>
 

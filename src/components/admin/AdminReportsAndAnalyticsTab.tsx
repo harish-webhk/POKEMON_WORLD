@@ -374,7 +374,7 @@ export default function AdminReportsAndAnalyticsTab({
                 ? 'Live submissions from the Report Bug / Feedback modal (public.feedback_submissions).'
                 : subTab === 'user_reports'
                   ? 'Inspect chat context, dismiss false reports, warn, mute, or suspend accounts.'
-                  : 'Privacy-first aggregated mode activity across Pokémon Legends (zero PII).'}
+                  : 'Privacy-first aggregated mode activity across PokéDropIn (zero PII).'}
             </p>
           </div>
         </div>

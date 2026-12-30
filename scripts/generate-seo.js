@@ -9,35 +9,35 @@ const DIST_DIR = resolve(ROOT_DIR, 'dist');
 const PUBLIC_DIR = resolve(ROOT_DIR, 'public');
 
 const SITE_URL = String(
-  process.env.VITE_SITE_URL || process.env.SITE_URL || 'https://pokemon-draft-arena.vercel.app'
+  process.env.VITE_SITE_URL || process.env.SITE_URL || 'https://pokedropin.com'
 ).replace(/\/+$/, '');
 
 const STATIC_PUBLIC_ROUTES = [
   {
     path: '/',
-    title: 'Pokémon Draft Arena — Competitive Pokédex, PokéDraft, Auction & 6v6 Battle',
+    title: 'PokéDropIn — Competitive Pokédex, PokéDraft, PokéRaid & 3D Battle Hub',
     description:
-      'Discover 1,351+ Pokémon varieties, build teams in live wallet Auctions or alternating PokéDraft rooms, and battle 6-versus-6 against trainers or CPU.',
+      'Drop in and explore 1,025+ Pokémon across 9 generations, build teams in live wallet Auctions or alternating PokéDraft rooms, challenge 100 PokéRaid bosses, and battle 6v6.',
     ogImage: `${SITE_URL}/og-banner.png`,
     priority: '1.0',
     changefreq: 'daily',
-    heading: 'Pokémon Draft Arena',
-    lead: 'Discover Pokémon, draft competitive 6-Pokémon teams, compete in live point auctions, and battle 6v6 against friends or CPU.',
+    heading: 'PokéDropIn',
+    lead: 'Discover Pokémon, draft competitive 6-Pokémon teams, compete in live point auctions, challenge 100 co-op Raid bosses, and battle 6v6 against friends or CPU.',
   },
   {
     path: '/pokedex',
-    title: 'Pokédex Catalogue — Filter 1,351+ Pokémon by Type, Gen & Stats | Pokémon Draft Arena',
+    title: 'Pokédex Catalogue — Filter 1,025+ Pokémon by Type, Gen & Stats | PokéDropIn',
     description:
       'Browse and filter the complete Pokémon catalogue by National Dex number, generation, primary/secondary type, Mega/Regional forms, and Base Stat Total.',
     ogImage: `${SITE_URL}/images/card-pokedex-birds.jpg`,
     priority: '0.9',
     changefreq: 'daily',
     heading: 'Pokédex Catalogue — Complete Competitive Database',
-    lead: 'Search and filter over 1,351 Pokémon species and forms by generation, elemental typing, Mega Evolution, and Base Stat Total.',
+    lead: 'Search and filter over 1,025 Pokémon species and forms by generation, elemental typing, Mega Evolution, and Base Stat Total.',
   },
   {
     path: '/pokemon',
-    title: 'Pokémon Details & Competitive Inspector | Pokémon Draft Arena',
+    title: 'Pokémon Details & Competitive Inspector | PokéDropIn',
     description:
       'Inspect complete Pokémon base stats, abilities, type weaknesses, evolution lines, alternate forms, and learnable battle movesets.',
     ogImage: `${SITE_URL}/images/card-details-lugia.jpg`,
@@ -48,7 +48,7 @@ const STATIC_PUBLIC_ROUTES = [
   },
   {
     path: '/auction-hub',
-    title: 'Pokémon Auction — Live Wallet Bidding Mode | Pokémon Draft Arena',
+    title: 'Pokémon Auction — Live Wallet Bidding Mode | PokéDropIn',
     description:
       'Enter private multiplayer or CPU Pokémon Auction rooms with 100-point trainer wallets, live countdown timers, and late-bid extensions.',
     ogImage: `${SITE_URL}/images/card-auction-legendaries.jpg`,
@@ -59,7 +59,7 @@ const STATIC_PUBLIC_ROUTES = [
   },
   {
     path: '/pokedraft',
-    title: 'PokéDraft — Alternating Team Draft & 6v6 Battle | Pokémon Draft Arena',
+    title: 'PokéDraft — Alternating Team Draft & 6v6 Battle | PokéDropIn',
     description:
       'Customize Pokémon selection pools, alternate private random reveals with Skip & Reroll, and settle matches in turn-based 6v6 battle.',
     ogImage: `${SITE_URL}/images/card-draft-squad.jpg`,
@@ -70,21 +70,21 @@ const STATIC_PUBLIC_ROUTES = [
   },
   {
     path: '/privacy',
-    title: 'Privacy Policy — Pokémon Draft Arena',
+    title: 'Privacy Policy — PokéDropIn',
     description:
-      'Plain-English Privacy Policy for Pokémon Legends covering account data, gameplay storage, external donations, Supabase/Netlify/PokéAPI infrastructure, and account deletion rights.',
-    ogImage: `${SITE_URL}/images/poke-legends-bg.png`,
+      'Plain-English Privacy Policy for PokéDropIn covering account data, gameplay storage, external donations, Supabase/Vercel/PokéAPI infrastructure, and account deletion rights.',
+    ogImage: `${SITE_URL}/og-banner.png`,
     priority: '0.4',
     changefreq: 'monthly',
     heading: 'Privacy Policy',
-    lead: 'Learn what data Pokémon Legends collects, how payments are handled externally, and how to request data access or account deletion.',
+    lead: 'Learn what data PokéDropIn collects, how payments are handled externally, and how to request data access or account deletion.',
   },
   {
     path: '/terms',
-    title: 'Terms of Service — Pokémon Draft Arena',
+    title: 'Terms of Service — PokéDropIn',
     description:
-      'Terms of Service for Pokémon Legends covering our unofficial fan project disclaimer, user conduct, virtual items, voluntary donations, and service availability.',
-    ogImage: `${SITE_URL}/images/poke-legends-bg.png`,
+      'Terms of Service for PokéDropIn covering our unofficial fan project disclaimer, user conduct, virtual items, voluntary donations, and service availability.',
+    ogImage: `${SITE_URL}/og-banner.png`,
     priority: '0.4',
     changefreq: 'monthly',
     heading: 'Terms of Service',
@@ -131,6 +131,10 @@ function injectSeoSnapshot(baseHtml, routeMeta) {
     `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`
   );
   html = html.replace(
+    /<meta\s+property="og:url"[\s\S]*?\/>/i,
+    `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`
+  );
+  html = html.replace(
     /<meta\s+property="og:title"[\s\S]*?\/>/i,
     `<meta property="og:title" content="${escapeHtml(routeMeta.title)}" />`
   );
@@ -149,6 +153,10 @@ function injectSeoSnapshot(baseHtml, routeMeta) {
   html = html.replace(
     /<meta\s+name="twitter:description"[\s\S]*?\/>/i,
     `<meta name="twitter:description" content="${escapeHtml(routeMeta.description)}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:image"[\s\S]*?\/>/i,
+    `<meta name="twitter:image" content="${escapeHtml(routeMeta.ogImage)}" />`
   );
 
   // Inject structured data cleanly into <head>
@@ -225,11 +233,11 @@ async function main() {
 
       const pokeMeta = {
         path: canonicalPath,
-        title: `${p.display_name} (${dexStr}) — ${types} Stats, Abilities & Moves | Pokémon Draft Arena`,
+        title: `${p.display_name} (${dexStr}) — ${types} Stats, Abilities & Moves | PokéDropIn`,
         description: `Complete ${p.display_name} (${dexStr}) competitive profile: ${types} typing, ${p.base_stat_total || ''} Base Stat Total, abilities, weaknesses, and moves.`,
         ogImage: p.official_artwork_url || `${SITE_URL}/images/card-details-lugia.jpg`,
         heading: `${p.display_name} (${dexStr}) — ${types}`,
-        lead: `Competitive Pokémon Draft Arena profile for ${p.display_name} (${types}, BST ${p.base_stat_total || 'N/A'}).`,
+        lead: `Competitive PokéDropIn profile for ${p.display_name} (${types}, BST ${p.base_stat_total || 'N/A'}).`,
       };
 
       const slugDir = join(DIST_DIR, canonicalPath.replace(/^\/+/, ''));

@@ -1,8 +1,8 @@
 import { formatDexNumber } from '../data/pokemonMeta.js';
 import { buildPathForRoute } from './routing.js';
 
-export const SITE_NAME = 'Pokémon Draft Arena';
-export const DEFAULT_OG_IMAGE = '/images/hero-arena-banner.jpg';
+export const SITE_NAME = 'PokéDropIn';
+export const DEFAULT_OG_IMAGE = '/og-banner.png';
 
 export const INDEXABLE_ROUTES = new Set(['home', 'pokedex', 'detail', 'auction-hub', 'draft-hub', 'arena-3d', 'scale', 'fusion', 'pokepacks', 'pokegrid', 'catch', 'squad', 'exchange']);
 
@@ -17,7 +17,7 @@ export function getSiteOrigin() {
   if (typeof window !== 'undefined' && window.location?.origin) {
     return window.location.origin;
   }
-  return 'https://pokemon-draft-arena.vercel.app';
+  return 'https://pokedropin.com';
 }
 
 export function buildRouteSeo(route, { pokemonId = null, pokemonDetail = null } = {}) {
@@ -79,14 +79,14 @@ export function buildRouteSeo(route, { pokemonId = null, pokemonDetail = null } 
 
   const ROUTE_META = {
     home: {
-      title: 'Pokémon Draft Arena — Competitive Pokédex, PokéDraft, Auction & 6v6 Battle',
+      title: 'PokéDropIn — Competitive Pokédex, PokéDraft, PokéRaid & 3D Battle Hub',
       description:
-        'Discover 1,351+ Pokémon varieties, build your dream squad in live wallet Auctions or alternating PokéDraft rooms, and battle 6-versus-6 against trainers or CPU.',
+        'Discover 1,025+ Pokémon across 9 generations, build your dream squad in live wallet Auctions or alternating PokéDraft rooms, challenge 100 co-op PokéRaid bosses, and battle 6v6 on PokéDropIn.',
       path: '/',
-      ogImage: `${origin}/images/hero-arena-banner.jpg`,
+      ogImage: `${origin}/og-banner.png`,
     },
     pokedex: {
-      title: 'Pokédex Catalogue — Filter 1,351+ Pokémon by Type, Gen & Stats | Pokémon Draft Arena',
+      title: 'Pokédex Catalogue — Filter 1,025+ Pokémon by Type, Gen & Stats | PokéDropIn',
       description:
         'Browse and filter the complete Pokémon catalogue by National Dex number, generation, primary/secondary type, Mega/Regional forms, and Base Stat Total.',
       path: '/pokedex',
@@ -177,50 +177,50 @@ export function buildRouteSeo(route, { pokemonId = null, pokemonDetail = null } 
       ogImage: `${origin}/images/card-pokeexchange.jpg`,
     },
     donate: {
-      title: `Support Pokémon Legends — 100% Free & Community Supported | ${SITE_NAME}`,
+      title: `Support PokéDropIn — 100% Free & Community Supported | ${SITE_NAME}`,
       description:
-        'Everything in Pokémon Legends is 100% free — PokéDraft, PokéAuction, Trainer Profile, Community Hub & Online Matches with Friends. Voluntary ₹20+ support donations welcome!',
+        'Everything in PokéDropIn is 100% free — PokéDraft, PokéAuction, Trainer Profile, Community Hub & Online Matches with Friends. Voluntary ₹20+ support donations welcome!',
       path: '/donate',
-      ogImage: `${origin}/images/poke-legends-bg.png`,
+      ogImage: `${origin}/og-banner.png`,
     },
     upgrade: {
-      title: `Support Pokémon Legends — 100% Free & Community Supported | ${SITE_NAME}`,
+      title: `Support PokéDropIn — 100% Free & Community Supported | ${SITE_NAME}`,
       description:
-        'Everything in Pokémon Legends is 100% free. Support server hosting and future updates with a voluntary donation.',
+        'Everything in PokéDropIn is 100% free. Support server hosting and future updates with a voluntary donation.',
       path: '/donate',
-      ogImage: `${origin}/images/poke-legends-bg.png`,
+      ogImage: `${origin}/og-banner.png`,
     },
     admin: {
       title: `Creator Admin Panel — Trainer Management | ${SITE_NAME}`,
       description:
         'Manage trainer entitlements, gift free Pro Trainer passes, and audit game activity.',
       path: '/admin',
-      ogImage: `${origin}/images/poke-legends-bg.png`,
+      ogImage: `${origin}/og-banner.png`,
     },
     about: {
-      title: `About Harish Dev • Pokémon Legends — Solo Indie Developer`,
+      title: `About Harish Dev • PokéDropIn — Solo Indie Developer`,
       description:
-        'Meet Harish Dev, the 18-year-old solo indie developer building Pokémon Legends 100% free from scratch. Track the live ₹2,000 monthly server support goal.',
+        'Meet Harish Dev, the 18-year-old solo indie developer building PokéDropIn 100% free from scratch. Track the live ₹2,000 monthly server support goal.',
       path: '/about',
-      ogImage: `${origin}/images/poke-legends-bg.png`,
+      ogImage: `${origin}/og-banner.png`,
     },
     privacy: {
       title: `Privacy Policy — ${SITE_NAME}`,
       description:
-        'Plain-English Privacy Policy for Pokémon Legends covering account data, gameplay storage, external donations, Supabase/Netlify/PokéAPI infrastructure, and account deletion rights.',
+        'Plain-English Privacy Policy for PokéDropIn covering account data, gameplay storage, external donations, Supabase/Vercel/PokéAPI infrastructure, and account deletion rights.',
       path: '/privacy',
-      ogImage: `${origin}/images/poke-legends-bg.png`,
+      ogImage: `${origin}/og-banner.png`,
     },
     terms: {
       title: `Terms of Service — ${SITE_NAME}`,
       description:
-        'Terms of Service for Pokémon Legends covering our unofficial fan project disclaimer, fair play guidelines, virtual items, voluntary donations, and service availability.',
+        'Terms of Service for PokéDropIn covering our unofficial fan project disclaimer, fair play guidelines, virtual items, voluntary donations, and service availability.',
       path: '/terms',
-      ogImage: `${origin}/images/poke-legends-bg.png`,
+      ogImage: `${origin}/og-banner.png`,
     },
     'not-found': {
       title: `404 — Wild Page Fled! | ${SITE_NAME}`,
-      description: 'The requested page could not be found in Pokémon Legends.',
+      description: 'The requested page could not be found in PokéDropIn.',
       path: '/',
       ogImage: `${origin}/og-banner.png`,
     },
@@ -265,7 +265,7 @@ export function buildRouteSeo(route, { pokemonId = null, pokemonDetail = null } 
           },
           {
             '@type': 'Question',
-            name: 'Can I play Pokémon Draft Arena solo against a CPU opponent?',
+            name: 'Can I play PokéDropIn solo against a CPU opponent?',
             acceptedAnswer: {
               '@type': 'Answer',
               text: 'Yes. Choose Play Against CPU in Easy, Normal, or Hard difficulty for solo PokéDraft, Pokémon Auction, and 6v6 battles.',
@@ -358,7 +358,7 @@ export function buildRouteSeo(route, { pokemonId = null, pokemonDetail = null } 
   return {
     title: `${SITE_NAME} — Multiplayer Room`,
     description:
-      'Private multiplayer lobby, room configuration, live auction, and 6v6 battle session in Pokémon Draft Arena.',
+      'Private multiplayer lobby, room configuration, live auction, and 6v6 battle session in PokéDropIn.',
     robots: 'noindex, nofollow',
     canonicalUrl,
     ogType: 'website',

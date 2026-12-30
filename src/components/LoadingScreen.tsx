@@ -70,7 +70,7 @@ export default function LoadingScreen({
       data-testid="legendary-loading-screen"
       role="status"
       aria-live="polite"
-      aria-label={`Loading Pokémon Legends ${progress}%`}
+      aria-label={`Loading PokéDropIn ${progress}%`}
       className={`fixed inset-0 z-50 flex flex-col items-center justify-end bg-[#070d19] overflow-hidden transition-opacity duration-300 ${
         isExiting ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}

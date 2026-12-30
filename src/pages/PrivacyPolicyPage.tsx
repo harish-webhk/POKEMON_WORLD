@@ -71,7 +71,7 @@ export default function PrivacyPolicyPage({
               Privacy Policy
             </h1>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              This Privacy Policy explains in plain English what information Pokémon Legends
+              This Privacy Policy explains in plain English what information PokéDropIn
               collects, how we use it to keep your Trainer profile and battles running smoothly,
               and how you can request access to or deletion of your data.
             </p>
@@ -116,7 +116,7 @@ export default function PrivacyPolicyPage({
               2. Payments &amp; Donations
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Pokémon Legends is free to play. Any voluntary support donations are processed
+              PokéDropIn is free to play. Any voluntary support donations are processed
               exclusively through external payment providers (such as{' '}
               <strong className="text-slate-100">UPI</strong>,{' '}
               <strong className="text-slate-100">Razorpay</strong>, or{' '}

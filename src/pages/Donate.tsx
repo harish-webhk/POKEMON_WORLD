@@ -63,7 +63,7 @@ function buildDonationUpiDeepLink(amountInr: number): string {
   const safeAmt = Number.isInteger(amountInr) && amountInr >= MIN_DONATION_INR ? amountInr : 50;
   return `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(
     PAYEE_NAME
-  )}&am=${safeAmt}&cu=INR&tn=${encodeURIComponent('PokeLegends Voluntary Support Donation')}`;
+  )}&am=${safeAmt}&cu=INR&tn=${encodeURIComponent('PokeDropIn Voluntary Support Donation')}`;
 }
 
 function formatSupporterLabel(tier: string | null | undefined): string | null {
@@ -411,7 +411,7 @@ export default function DonatePage({
         {/* CENTER HERO HEADER */}
         <section className="text-center space-y-2 max-w-2xl mx-auto px-1">
           <h1 className="font-display text-xl sm:text-3xl lg:text-[42px] font-black uppercase tracking-wide text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)] leading-tight">
-            SUPPORT POKÉMON LEGENDS
+            SUPPORT POKÉDROPIN
           </h1>
 
           <div>

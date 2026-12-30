@@ -69,7 +69,7 @@ export default function TermsOfServicePage({
               Terms of Service
             </h1>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              By accessing or playing Pokémon Legends, you agree to these straightforward community
+              By accessing or playing PokéDropIn, you agree to these straightforward community
               terms designed to keep the game fair, respectful, and transparent for all Trainers.
             </p>
           </header>
@@ -81,7 +81,7 @@ export default function TermsOfServicePage({
               1. Unofficial Fan Project Disclaimer
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Pokémon Legends (Pokémon Draft Arena) is an independent, unofficial fan project built
+              PokéDropIn is an independent, unofficial fan project built
               strictly for entertainment and community play. It is{' '}
               <strong className="text-slate-100">
                 not affiliated with, endorsed by, sponsored by, or officially connected to Nintendo,
@@ -139,7 +139,7 @@ export default function TermsOfServicePage({
               4. Voluntary Support &amp; Donations
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              All game modes in Pokémon Legends are free to play. Any contribution made through the
+              All game modes in PokéDropIn are free to play. Any contribution made through the
               Support / Donate page is completely{' '}
               <strong className="text-slate-100">optional and non-refundable</strong>, and goes
               directly toward server hosting, database costs, and ongoing indie development.
@@ -155,7 +155,7 @@ export default function TermsOfServicePage({
               5. Service Availability
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Pokémon Legends is provided on an <strong className="text-slate-100">&ldquo;as is&rdquo;</strong>{' '}
+              PokéDropIn is provided on an <strong className="text-slate-100">&ldquo;as is&rdquo;</strong>{' '}
               and <strong className="text-slate-100">&ldquo;as available&rdquo;</strong> basis
               without warranties of any kind. While we work hard to keep servers fast and stable,
               we cannot guarantee uninterrupted uptime, permanent preservation of every season or

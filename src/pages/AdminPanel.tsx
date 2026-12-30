@@ -333,7 +333,7 @@ export default function AdminPanel({
           <Lock className="w-8 h-8 text-amber-300 mx-auto" />
           <h1 className="font-display text-lg font-black uppercase">Creator Access Required</h1>
           <p className="text-xs text-slate-300">
-            Redirecting to the Pokémon Legends Command Hub...
+            Redirecting to the PokéDropIn Command Hub...
           </p>
         </div>
       </main>

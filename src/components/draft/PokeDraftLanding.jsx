@@ -362,7 +362,7 @@ export default function PokeDraftLanding({
                 <HowItWorksButton modeId="pokedraft" onNavigate={onNavigate} />
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0d1422]/75 backdrop-blur-md border border-white/15 text-[10px] font-black uppercase tracking-[0.2em] text-cyan-300">
                   <Swords className="w-3 h-3 text-amber-300" />
-                  POKÉMON DRAFT ARENA · POKÉDRAFT
+                  POKÉDROPIN · POKÉDRAFT
                 </span>
               </div>
               <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-black uppercase tracking-tight leading-none drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]">

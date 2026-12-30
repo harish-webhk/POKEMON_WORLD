@@ -233,7 +233,7 @@ export default function DonationThankYou({
               </h1>
 
               <p className="text-xs sm:text-sm text-slate-200/95 leading-relaxed max-w-lg mx-auto">
-                Harish Dev &amp; the Pokémon Legends crew appreciate your{' '}
+                Harish Dev &amp; the PokéDropIn crew appreciate your{' '}
                 <strong className="font-mono-num text-amber-300 font-black">
                   ₹{amountInr}
                 </strong>{' '}

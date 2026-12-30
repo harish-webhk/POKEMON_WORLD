@@ -183,7 +183,7 @@ export default function OnboardingPage({ onNavigate }) {
             Claim your Trainer Identity
           </h1>
           <p className="text-xs text-slate-300">
-            Your username is permanently unique across Pokémon Draft Arena. Unlock and equip new Pokémon avatars through Trainer Level progression.
+            Your username is permanently unique across PokéDropIn. Unlock and equip new Pokémon avatars through Trainer Level progression.
           </p>
         </div>
 

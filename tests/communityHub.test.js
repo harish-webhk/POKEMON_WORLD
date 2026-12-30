@@ -85,7 +85,7 @@ describe('Community Hub & Social System', () => {
     expect(html).toContain('bg-[#0d1422]/60');
     expect(html).toContain('backdrop-blur-md');
     expect(html).toContain('FRIENDS HUB');
-    expect(html).toContain('POKÉMON LEGENDS');
+    expect(html).toContain('POKÉDROPIN');
     expect(html).not.toContain('COMMUNITY HUB');
     expect(html).toContain('Total Friends');
     expect(html).toContain('Online Friends');

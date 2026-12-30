@@ -86,7 +86,7 @@ export default function AboutDevPage({
           {/* Center: Cyan-to-Gold Aurora Title */}
           <div className="hidden lg:flex items-center gap-2 font-display text-sm xl:text-base font-black uppercase tracking-[0.2em]">
             <span className="bg-gradient-to-r from-cyan-300 via-teal-200 to-amber-300 bg-clip-text text-transparent">
-              POKÉMON LEGENDS — ABOUT THE DEV
+              POKÉDROPIN — ABOUT THE DEV
             </span>
           </div>
 
@@ -154,7 +154,7 @@ export default function AboutDevPage({
               </h1>
 
               <p className="text-xs sm:text-[15px] text-slate-200/95 max-w-xl mx-auto leading-relaxed">
-                I&apos;m an 18-year-old solo developer building Pokémon Legends from scratch—100%
+                I&apos;m an 18-year-old solo developer building PokéDropIn from scratch—100%
                 free for everyone to draft, battle, and hang out. I cover the servers and hosting
                 myself, and your support helps me keep it fast and build more games like this!
               </p>

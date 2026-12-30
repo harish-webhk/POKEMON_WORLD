@@ -1286,7 +1286,7 @@ export default function PokeGridPage({ onNavigate }) {
           <div className="flex items-center gap-3.5 min-w-0">
             <img
               src="/images/poke-legends-mark.png"
-              alt="Pokémon Legends"
+              alt="PokéDropIn"
               className="w-11 h-12 sm:w-12 sm:h-14 object-contain shrink-0 drop-shadow-[0_0_16px_rgba(250,204,21,0.35)]"
             />
             <div className="min-w-0">

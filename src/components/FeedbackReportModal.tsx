@@ -101,7 +101,7 @@ export default function FeedbackReportModal({
       pushToast?.({
         kind: 'reward',
         title: 'Feedback Sent — Thank You!',
-        subtitle: `${category} logged for ${routePath}. We appreciate your help improving Pokémon Legends!`,
+        subtitle: `${category} logged for ${routePath}. We appreciate your help improving PokéDropIn!`,
       });
       setDescription('');
       onClose();
@@ -136,7 +136,7 @@ export default function FeedbackReportModal({
                 Report Bug / Feedback
               </h2>
               <p className="text-[11px] text-slate-400">
-                Help improve Pokémon Legends — no personal trackers attached.
+                Help improve PokéDropIn — no personal trackers attached.
               </p>
             </div>
           </div>

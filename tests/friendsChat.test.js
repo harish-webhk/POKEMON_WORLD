@@ -152,7 +152,7 @@ describe('Real-Time 1-on-1 Friends Chat', () => {
       })
     );
 
-    expect(html).toContain('POKÉMON LEGENDS');
+    expect(html).toContain('POKÉDROPIN');
     expect(html).toContain('FRIENDS CHAT');
     expect(html).toContain('Connect. Chat. Challenge.');
     expect(html).toContain('bg-[#0d1422]/60');

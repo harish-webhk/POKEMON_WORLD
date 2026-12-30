@@ -262,7 +262,7 @@ export default function PokeTradingCard({
           <div className="relative z-10 flex items-center justify-between pt-1 mt-0.5 border-t border-white/15 text-[7px] text-slate-300 font-mono">
             <span>{card.card_number}</span>
             <span className="uppercase tracking-wider truncate px-1 text-amber-200/90">
-              {size === 'lg' ? 'Pokémon Legends Custom' : rarityMeta.label}
+              {size === 'lg' ? 'PokéDropIn Custom' : rarityMeta.label}
             </span>
           </div>
         </div>

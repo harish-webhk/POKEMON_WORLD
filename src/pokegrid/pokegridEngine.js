@@ -787,7 +787,7 @@ export function buildShareableGridText({
   const header =
     mode === 'daily' && puzzle?.dateKey
       ? `Pokémon Legends • PokéGrid Daily (${puzzle.dateKey})`
-      : `Pokémon Legends • PokéGrid (${String(puzzle?.difficulty || 'tactical').toUpperCase()})`;
+      : `PokéDropIn • PokéGrid (${String(puzzle?.difficulty || 'tactical').toUpperCase()})`;
   lines.push(header);
   lines.push(`Score: ${solvedCount}/9 • Rarity: ${rarityScore} • Guesses: ${guessesUsed}/${MAX_GRID_GUESSES}`);
   if (mode === 'daily' && streak > 0) {
@@ -810,7 +810,7 @@ export function buildShareableGridText({
     lines.push(rowStr);
   }
   lines.push('');
-  lines.push('Play at Pokémon Legends → /pokegrid');
+  lines.push('Play at PokéDropIn → https://pokedropin.com/pokegrid');
   return lines.join('\n');
 }
 

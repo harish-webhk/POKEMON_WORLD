@@ -977,7 +977,7 @@ function ArenaShell() {
           }`}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-300">
-            <span>Pokémon Draft Arena — Competitive Pokédex, Auction &amp; 6v6 Battle</span>
+            <span>PokéDropIn — Competitive Pokédex, PokéDraft, PokéRaid &amp; 3D Battle Hub</span>
             <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-4">
               {[
                 { href: '/', route: 'home', label: 'Home' },

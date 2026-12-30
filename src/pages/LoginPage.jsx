@@ -322,7 +322,7 @@ export default function LoginPage({ onNavigate }) {
         )}
 
         <div className="pt-4 border-t border-white/10 text-center text-xs text-slate-300">
-          New to Pokémon Draft Arena?{' '}
+          New to PokéDropIn?{' '}
           <button
             type="button"
             onClick={() => onNavigate('register')}

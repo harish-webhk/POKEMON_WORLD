@@ -648,7 +648,7 @@ export default function CommunityHubPage({ onNavigate }) {
           <header className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
             <div>
               <h1 className="font-display text-2xl sm:text-3xl lg:text-[32px] font-black uppercase tracking-wide leading-tight">
-                <span className="text-white">POKÉMON LEGENDS</span>{' '}
+                <span className="text-white">POKÉDROPIN</span>{' '}
                 <span className="pl-title-gradient">— FRIENDS HUB</span>
               </h1>
               <p className="text-xs sm:text-sm text-amber-100/85 mt-0.5 font-medium">

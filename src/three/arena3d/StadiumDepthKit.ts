@@ -564,7 +564,7 @@ function createSponsorAdBoardTexture(accentHex: string, secondaryHex: string): T
   ctx.fillRect(0, h - 6, w, 6);
   ctx.globalAlpha = 1;
 
-  const panels = ['POKÉMON LEGENDS', 'CHAMPIONSHIP ARENA', 'LIVE LEAGUE', 'GRAND COLOSSEUM'];
+  const panels = ['POKÉDROPIN', 'CHAMPIONSHIP ARENA', 'LIVE LEAGUE', 'GRAND COLOSSEUM'];
   const pw = w / panels.length;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';

@@ -1,7 +1,7 @@
 {
-  "name": "Pokémon Legends",
-  "short_name": "PokéLegends",
-  "description": "Catch across 9 generations, draft 6v6 squads in PokéDraft, battle 100 co-op PokéRaid bosses, trade globally, and explore all 1,025 Pokémon.",
+  "name": "PokéDropIn",
+  "short_name": "PokéDropIn",
+  "description": "Catch across 9 generations, draft 6v6 squads in PokéDraft, battle 100 co-op PokéRaid bosses, trade globally, and explore all 1,025 Pokémon on PokéDropIn.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0b1120",

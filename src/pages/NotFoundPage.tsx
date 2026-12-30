@@ -47,7 +47,7 @@ export default function NotFoundPage({
             <code className="px-1.5 py-0.5 rounded bg-slate-950/90 border border-white/10 text-cyan-200 text-[11px]">
               {attemptedPath}
             </code>{' '}
-            doesn&apos;t exist in Pokémon Legends.
+            doesn&apos;t exist in PokéDropIn.
           </p>
         </div>
 

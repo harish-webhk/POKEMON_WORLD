@@ -160,7 +160,7 @@ export default function PokemonDetailPage({
                 <div className="flex flex-wrap items-center gap-2.5">
                   <BackButton fallbackRoute="home" onNavigate={onNavigate} />
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-slate-900/90 border border-slate-700/75 text-[10px] font-black uppercase tracking-[0.2em] text-amber-300">
-                    <Sparkles className="w-3 h-3 text-[#20E6F0]" /> POKÉMON DRAFT ARENA · DISCOVERY LAB
+                    <Sparkles className="w-3 h-3 text-[#20E6F0]" /> POKÉDROPIN · DISCOVERY LAB
                   </span>
                 </div>
                 <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-black tracking-tight text-white leading-tight drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]">

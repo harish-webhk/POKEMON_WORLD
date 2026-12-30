@@ -57,7 +57,7 @@ describe('Pokémon Legends — 100% Free Edition + Voluntary Donation (/donate) 
     expect(resolveFallbackDestination('donate')).toEqual({ route: 'home', param: null });
 
     const seo = buildRouteSeo('donate');
-    expect(seo.title).toContain('Support Pokémon Legends');
+    expect(seo.title).toContain('Support PokéDropIn');
     expect(seo.canonicalUrl).toContain('/donate');
   });
 
@@ -94,7 +94,7 @@ describe('Pokémon Legends — 100% Free Edition + Voluntary Donation (/donate) 
     expect(html).toContain('data-testid="donate-page"');
     expect(html).toContain('Back to Hub');
     expect(html).toContain('Exit');
-    expect(html).toContain('SUPPORT POKÉMON LEGENDS');
+    expect(html).toContain('SUPPORT POKÉDROPIN');
     expect(html).toContain('COMMUNITY SUPPORTED');
 
     // Peeking Gengar (#94) and Lucario (#448) with pointer-events-none
@@ -291,7 +291,7 @@ describe('Pokémon Legends — 100% Free Edition + Voluntary Donation (/donate) 
     expect(verifiedHtml).toContain('data-testid="donation-thank-you-screen"');
     expect(verifiedHtml).toContain('SUPPORTER UNLOCKED');
     expect(verifiedHtml).toContain('THANK YOU, TRAINER! ♥');
-    expect(verifiedHtml).toContain('Harish Dev &amp; the Pokémon Legends crew appreciate your');
+    expect(verifiedHtml).toContain('Harish Dev &amp; the PokéDropIn crew appreciate your');
     expect(verifiedHtml).toContain('₹50');
     expect(verifiedHtml).toContain('★ PATRON SUPPORTER BADGE');
     expect(verifiedHtml).toContain('Thank you for fueling our servers!');

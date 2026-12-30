@@ -1338,7 +1338,7 @@ export default function PokemonArena2DPage({
         <div>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-900/90 border border-cyan-400/35 text-[10px] font-black uppercase tracking-[0.2em] text-cyan-300">
             <Sparkles className="w-3 h-3 text-amber-300" />
-            POKÉMON DRAFT ARENA · REAL-TIME 3D ARENA
+            POKÉDROPIN · REAL-TIME 3D ARENA
           </span>
         </div>
 

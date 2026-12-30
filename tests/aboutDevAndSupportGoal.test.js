@@ -58,7 +58,7 @@ describe('About the Dev (/about) & Live ₹2,000 Monthly Support Widget', () => 
     );
 
     expect(html).toContain('data-testid="support-goal-widget"');
-    expect(html).toContain('Help keep Pokémon Legends free');
+    expect(html).toContain('Help keep PokéDropIn free');
     expect(html).toContain('Built solo by an 18-year-old dev. I cover the servers myself.');
     expect(html).toContain('December');
     expect(html).toContain('₹1,320');
@@ -92,7 +92,7 @@ describe('About the Dev (/about) & Live ₹2,000 Monthly Support Widget', () => 
     expect(html).toContain('data-testid="about-dev-page"');
     expect(html).toContain('min-h-dvh');
     expect(html).toContain('overflow-x-hidden');
-    expect(html).toContain('POKÉMON LEGENDS — ABOUT THE DEV');
+    expect(html).toContain('POKÉDROPIN — ABOUT THE DEV');
     expect(html).toContain('SOLO INDIE DEVELOPER • AGE 18');
     expect(html).toContain('Harish Dev!');
     expect(html).toContain('SUPPORT WITH A DONATION (FROM ₹20)');

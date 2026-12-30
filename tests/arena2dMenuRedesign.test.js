@@ -60,7 +60,7 @@ describe('Pokémon Arena 2D Main Menu Redesign', () => {
     const html = renderArena2D();
 
     // Category badge & top controls
-    expect(html).toContain('POKÉMON DRAFT ARENA · REAL-TIME 3D ARENA');
+    expect(html).toContain('POKÉDROPIN · REAL-TIME 3D ARENA');
     expect(html).toContain('Back to Main App');
     expect(html).toContain('How to Play');
     expect(html).toContain('Settings');

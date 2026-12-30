@@ -302,7 +302,7 @@ export default function FriendsChatPage({
       pushToast?.({
         kind: 'reward',
         title: 'Report Submitted',
-        subtitle: `Thanks for keeping Pokémon Legends safe. Our team will review @${reportTarget.handle}.`,
+        subtitle: `Thanks for keeping PokéDropIn safe. Our team will review @${reportTarget.handle}.`,
       });
       setReportTarget(null);
       setReportDetails('');
@@ -420,7 +420,7 @@ export default function FriendsChatPage({
 
           <div className="min-w-0">
             <h1 className="font-display text-sm sm:text-xl lg:text-2xl font-black uppercase tracking-tight leading-none truncate">
-              <span className="text-white">POKÉMON LEGENDS — </span>
+              <span className="text-white">POKÉDROPIN — </span>
               <span className="bg-gradient-to-r from-cyan-300 via-sky-200 to-amber-300 bg-clip-text text-transparent">
                 FRIENDS CHAT
               </span>

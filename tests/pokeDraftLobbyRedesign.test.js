@@ -97,7 +97,7 @@ describe('PokéDraft Lobby UI Redesign', () => {
     const html = renderLanding();
 
     // Hero Header
-    expect(html).toContain('POKÉMON DRAFT ARENA · POKÉDRAFT');
+    expect(html).toContain('POKÉDROPIN · POKÉDRAFT');
     expect(html).toContain('BUILD YOUR');
     expect(html).toContain('DREAM TEAM');
     expect(html).toContain('Choose your Pokémon. Challenge your friends. Become the Champion.');

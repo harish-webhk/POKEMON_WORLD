@@ -140,8 +140,8 @@ export default function EsportsSidebar({
             <button
               type="button"
               onClick={() => handleNav('home')}
-              title={isCollapsed ? 'Poké Legends — Home' : 'Pokémon Draft Arena — Home'}
-              aria-label="Poké Legends Home"
+              title="PokéDropIn — Home"
+              aria-label="PokéDropIn Home"
               className={`cursor-pointer group transition-all duration-200 ${
                 isCollapsed
                   ? 'order-2 flex items-center justify-center w-11 h-11 bg-transparent border-0'
@@ -151,7 +151,7 @@ export default function EsportsSidebar({
               {isCollapsed ? (
                 <img
                   src="/images/poke-legends-mark.png"
-                  alt="Poké Legends"
+                  alt="PokéDropIn"
                   width="44"
                   height="51"
                   decoding="async"
@@ -161,13 +161,13 @@ export default function EsportsSidebar({
                 <>
                   <img
                     src="/images/poke-legends-logo.png"
-                    alt="Poké Legends — Draft · Auction · 3D"
+                    alt="PokéDropIn — Draft · Raid · 3D"
                     width="112"
                     height="129"
                     decoding="async"
                     className="w-[108px] h-auto object-contain select-none transition-transform duration-200 group-hover:scale-[1.03] drop-shadow-[0_0_14px_rgba(32,230,240,0.24)]"
                   />
-                  <span className="sr-only">POKÉ LEGENDS — POKÉDRAFT · ARENA</span>
+                  <span className="sr-only">POKÉDROPIN — POKÉDRAFT · ARENA</span>
                 </>
               )}
             </button>

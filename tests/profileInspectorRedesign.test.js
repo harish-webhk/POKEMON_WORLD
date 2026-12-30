@@ -155,7 +155,7 @@ describe('Pokémon Profile Inspector / Discovery Lab redesign', () => {
     expect(html).not.toContain('esports-sidebar');
 
     // Header & real connection state + exit
-    expect(html).toContain('POKÉMON DRAFT ARENA · DISCOVERY LAB');
+    expect(html).toContain('POKÉDROPIN · DISCOVERY LAB');
     expect(html).toContain('Pokémon Profile');
     expect(html).toContain('Inspector');
     expect(html).toContain('Discover, explore and analyze every Pokémon.');

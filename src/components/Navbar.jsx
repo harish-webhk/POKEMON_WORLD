@@ -181,7 +181,7 @@ export default function Navbar({
         >
           <img
             src="/images/poke-legends-mark.png"
-            alt="Poké Legends"
+            alt="PokéDropIn"
             width="38"
             height="44"
             decoding="async"
@@ -189,10 +189,10 @@ export default function Navbar({
           />
           <div className="leading-tight">
             <span className="block font-display text-sm sm:text-base font-extrabold tracking-tight text-slate-50">
-              {currentRoute === 'home' ? 'POKÉ LEGENDS' : 'Poké Legends'}
+              {currentRoute === 'home' ? 'POKÉDROPIN' : 'PokéDropIn'}
             </span>
             <span className="hidden sm:block text-[9px] font-bold uppercase tracking-[0.18em] text-cyan-300/80">
-              Draft · Auction · 3D
+              Draft · Raid · 3D
             </span>
           </div>
         </button>

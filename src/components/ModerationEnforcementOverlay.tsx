@@ -52,7 +52,7 @@ export default function ModerationEnforcementOverlay() {
             </h1>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
               {profile.ban_reason ||
-                'Your Trainer account has been suspended for violating the Pokémon Legends Community Guidelines.'}
+                'Your Trainer account has been suspended for violating the PokéDropIn Community Guidelines.'}
             </p>
           </div>
 
@@ -136,7 +136,7 @@ export default function ModerationEnforcementOverlay() {
         </div>
 
         <p className="text-[11px] text-slate-400 leading-relaxed">
-          Please keep Pokémon Legends fair and respectful. Repeated violations may lead to a Friends Chat mute or account suspension.
+          Please keep PokéDropIn fair and respectful. Repeated violations may lead to a Friends Chat mute or account suspension.
         </p>
 
         <button
