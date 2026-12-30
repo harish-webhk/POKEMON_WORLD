@@ -1,0 +1,22 @@
+User-agent: *
+Allow: /
+Allow: /pokedex
+Allow: /pokemon
+Allow: /pokedraft
+Allow: /auction-hub
+
+# Private multiplayer sessions & auth pages are excluded from indexing
+Disallow: /rooms/
+Disallow: /lobby/
+Disallow: /setup/
+Disallow: /matchup/
+Disallow: /draft/
+Disallow: /auction/
+Disallow: /battle/
+Disallow: /battle-results/
+Disallow: /team/
+Disallow: /team-compare/
+Disallow: /login
+Disallow: /register
+Disallow: /onboarding
+Disallow: /profile

@@ -1,0 +1,44 @@
+{
+  "name": "pokemon-draft-arena",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Pokémon Draft Arena — Phase 1 Database Foundation & Pokémon Catalogue",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/generate-seo.js",
+    "preview": "vite preview",
+    "seo:generate": "node scripts/generate-seo.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "load-test": "node scripts/load-test.js --suite",
+    "db:migrate": "node scripts/run-migrations.js",
+    "import:types": "node scripts/import-types.js",
+    "import:species": "node scripts/import-species.js",
+    "import:abilities": "node scripts/import-abilities.js",
+    "import:moves": "node scripts/import-moves.js",
+    "import:pokemon": "node scripts/import-pokemon.js",
+    "import:forms": "node scripts/import-forms.js",
+    "import:all": "node scripts/import-pokemon.js --all",
+    "import:verify": "node scripts/verify-import.js"
+  },
+  "dependencies": {
+    "@pixiv/three-vrm": "^3.6.1",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@supabase/supabase-js": "^2.49.1",
+    "canvas-confetti": "^1.9.4",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@vitejs/plugin-react": "^4.3.4",
+    "dotenv": "^16.4.7",
+    "pg": "^8.13.3",
+    "tailwindcss": "^4.0.9",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,7 @@
+node_modules
+dist
+.env
+.env.local
+.import-state.json
+.import-cache
+*.log

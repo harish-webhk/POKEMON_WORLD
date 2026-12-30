@@ -1,0 +1,23 @@
+{
+  "name": "Pokémon Legends",
+  "short_name": "PokéLegends",
+  "description": "Catch across 9 generations, draft 6v6 squads in PokéDraft, battle 100 co-op PokéRaid bosses, trade globally, and explore all 1,025 Pokémon.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+# Pokémon Legends — Netlify Production Cache Headers
+# Immutable 1-year caching for Vite content-hashed bundles & assets
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Never mark HTML immutable so users always receive fresh deployments immediately
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Unhashed static images, audio, models, and videos (7d + 24h stale-while-revalidate)
+/images/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/assets/arenas/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/audio/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/models/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/videos/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400

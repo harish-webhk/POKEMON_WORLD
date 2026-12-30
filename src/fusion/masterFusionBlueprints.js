@@ -1,0 +1,260 @@
+/**
+ * Master Fusion Blueprints Registry — 16 Validated Full-Anatomy Hybrid Specimens.
+ * Each pair resolves automatically (in either A×B or B×A order) inside PokéFusion Lab
+ * with full-resolution custom hybrid artwork and zero API latency.
+ */
+
+export const MASTER_FUSION_BLUEPRINTS = [
+  {
+    id: 'bulbalous-1-634',
+    batch: 'Featured',
+    headId: 1,
+    bodyId: 634,
+    headName: 'Bulbasaur',
+    bodyName: 'Zweilous',
+    fusedName: 'Bulbalous',
+    dexPair: '#001-634',
+    types: ['grass', 'dark'],
+    anatomy: 'TWIN-HEADED DRACONIC BULB • THORNY WINGS',
+    artworkUrl: '/images/fusions/bulbalous-1-634.jpg',
+    accent: 'emerald',
+  },
+  // BATCH 01 — 5 Master Splicing Specimens
+  {
+    id: 'charistoise-6-9',
+    batch: 'Batch 01',
+    headId: 6,
+    bodyId: 9,
+    headName: 'Charizard',
+    bodyName: 'Blastoise',
+    fusedName: 'Charistoise',
+    dexPair: '#006-009',
+    types: ['fire', 'water'],
+    anatomy: '50/50 SHELL & WINGS • STEAM BLAZE',
+    artworkUrl: '/images/fusions/charistoise-6-9.jpg',
+    accent: 'sky',
+  },
+  {
+    id: 'genm17-94-150',
+    batch: 'Batch 01',
+    headId: 94,
+    bodyId: 150,
+    headName: 'Gengar',
+    bodyName: 'Mewtwo',
+    fusedName: 'Genm17',
+    dexPair: '#094-150',
+    types: ['ghost', 'psychic'],
+    anatomy: 'BI-PEDAL PSYCHIC SHADOW • HYBRID FORM',
+    artworkUrl: '/images/fusions/genm17-94-150.jpg',
+    accent: 'purple',
+  },
+  {
+    id: 'scythacross-123-214',
+    batch: 'Batch 01',
+    headId: 123,
+    bodyId: 214,
+    headName: 'Scyther',
+    bodyName: 'Heracross',
+    fusedName: 'Scythacross',
+    dexPair: '#123-214',
+    types: ['bug', 'fighting'],
+    anatomy: 'CARAPACE & DUAL SCYTHES • APEX INSECT',
+    artworkUrl: '/images/fusions/scythacross-123-214.jpg',
+    accent: 'emerald',
+  },
+  {
+    id: 'steelados-130-208',
+    batch: 'Batch 01',
+    headId: 130,
+    bodyId: 208,
+    headName: 'Gyarados',
+    bodyName: 'Steelix',
+    fusedName: 'Steelados',
+    dexPair: '#130-208',
+    types: ['water', 'steel'],
+    anatomy: 'SEGMENTED SERPENTINE LEVIATHAN',
+    artworkUrl: '/images/fusions/steelados-130-208.jpg',
+    accent: 'cyan',
+  },
+  {
+    id: 'lucanine-448-59',
+    batch: 'Batch 01',
+    headId: 448,
+    bodyId: 59,
+    headName: 'Lucario',
+    bodyName: 'Arcanine',
+    fusedName: 'Lucanine',
+    dexPair: '#448-059',
+    types: ['fighting', 'fire'],
+    anatomy: 'CANINE AURA BEAST • FIRE/FIGHTING',
+    artworkUrl: '/images/fusions/lucanine-448-59.jpg',
+    accent: 'amber',
+  },
+
+  // BATCH 02 — 5 Advanced Splicing Specimens
+  {
+    id: 'tyranigron-248-306',
+    batch: 'Batch 02',
+    headId: 248,
+    bodyId: 306,
+    headName: 'Tyranitar',
+    bodyName: 'Aggron',
+    fusedName: 'Tyranigron',
+    dexPair: '#248-306',
+    types: ['rock', 'steel'],
+    anatomy: 'INTERLOCKING ROCK & STEEL ARMOR',
+    artworkUrl: '/images/fusions/tyranigron-248-306.jpg',
+    accent: 'amber',
+  },
+  {
+    id: 'gargon-445-330',
+    batch: 'Batch 02',
+    headId: 445,
+    bodyId: 330,
+    headName: 'Garchomp',
+    bodyName: 'Flygon',
+    fusedName: 'Gargon',
+    dexPair: '#445-330',
+    types: ['dragon', 'ground'],
+    anatomy: 'APEX SAND-SHARK DRAGON',
+    artworkUrl: '/images/fusions/gargon-445-330.jpg',
+    accent: 'indigo',
+  },
+  {
+    id: 'snorchamp-143-68',
+    batch: 'Batch 02',
+    headId: 143,
+    bodyId: 68,
+    headName: 'Snorlax',
+    bodyName: 'Machamp',
+    fusedName: 'Snorchamp',
+    dexPair: '#143-068',
+    types: ['normal', 'fighting'],
+    anatomy: '4-ARMED TITANIC BRAWLER',
+    artworkUrl: '/images/fusions/snorchamp-143-68.jpg',
+    accent: 'slate',
+  },
+  {
+    id: 'venuterra-3-389',
+    batch: 'Batch 02',
+    headId: 3,
+    bodyId: 389,
+    headName: 'Venusaur',
+    bodyName: 'Torterra',
+    fusedName: 'Venuterra',
+    dexPair: '#003-389',
+    types: ['grass', 'ground'],
+    anatomy: 'CONTINENTAL FLORA TORTOISE',
+    artworkUrl: '/images/fusions/venuterra-3-389.jpg',
+    accent: 'emerald',
+  },
+  {
+    id: 'volcamoth-637-873',
+    batch: 'Batch 02',
+    headId: 637,
+    bodyId: 873,
+    headName: 'Volcarona',
+    bodyName: 'Frosmoth',
+    fusedName: 'Volcamoth',
+    dexPair: '#637-873',
+    types: ['bug', 'ice'],
+    anatomy: 'SOLAR FROST LEPIDOPTERA',
+    artworkUrl: '/images/fusions/volcamoth-637-873.jpg',
+    accent: 'cyan',
+  },
+
+  // BATCH 03 — 5 Mythical & Elemental Specimens
+  {
+    id: 'rayoxys-384-386',
+    batch: 'Batch 03',
+    headId: 384,
+    bodyId: 386,
+    headName: 'Rayquaza',
+    bodyName: 'Deoxys',
+    fusedName: 'Rayoxys',
+    dexPair: '#384-386',
+    types: ['dragon', 'psychic'],
+    anatomy: 'COSMIC DNA SERPENT • PSYCHIC DRACONIAN',
+    artworkUrl: '/images/fusions/rayoxys-384-386.jpg',
+    accent: 'teal',
+  },
+  {
+    id: 'grenoark-658-571',
+    batch: 'Batch 03',
+    headId: 658,
+    bodyId: 571,
+    headName: 'Greninja',
+    bodyName: 'Zoroark',
+    fusedName: 'Grenoark',
+    dexPair: '#658-571',
+    types: ['water', 'dark'],
+    anatomy: 'ILLUSION SHINOBI • SHADOW HYDRO',
+    artworkUrl: '/images/fusions/grenoark-658-571.jpg',
+    accent: 'sky',
+  },
+  {
+    id: 'metagolurk-376-623',
+    batch: 'Batch 03',
+    headId: 376,
+    bodyId: 623,
+    headName: 'Metagross',
+    bodyName: 'Golurk',
+    fusedName: 'Metagolurk',
+    dexPair: '#376-623',
+    types: ['steel', 'ghost'],
+    anatomy: 'ARCANE TITAN MECH • SPECTRAL ARMOR',
+    artworkUrl: '/images/fusions/metagolurk-376-623.jpg',
+    accent: 'slate',
+  },
+  {
+    id: 'gardelade-282-475',
+    batch: 'Batch 03',
+    headId: 282,
+    bodyId: 475,
+    headName: 'Gardevoir',
+    bodyName: 'Gallade',
+    fusedName: 'Gardelade',
+    dexPair: '#282-475',
+    types: ['psychic', 'fairy'],
+    anatomy: 'ASTRAL PALADIN • DUAL-BLADE MAGE',
+    artworkUrl: '/images/fusions/gardelade-282-475.jpg',
+    accent: 'emerald',
+  },
+  {
+    id: 'hydrantrum-635-697',
+    batch: 'Batch 03',
+    headId: 635,
+    bodyId: 697,
+    headName: 'Hydreigon',
+    bodyName: 'Tyrantrum',
+    fusedName: 'Hydrantrum',
+    dexPair: '#635-697',
+    types: ['dark', 'dragon'],
+    anatomy: 'APEX TRI-HEAD REX • SOVEREIGN BEAST',
+    artworkUrl: '/images/fusions/hydrantrum-635-697.jpg',
+    accent: 'rose',
+  },
+];
+
+function extractSpeciesId(ref) {
+  if (typeof ref === 'number') return ref;
+  if (!ref || typeof ref !== 'object') return 0;
+  return Number(ref.species_id || ref.id || 0);
+}
+
+const BLUEPRINT_BY_PAIR = new Map();
+for (const bp of MASTER_FUSION_BLUEPRINTS) {
+  BLUEPRINT_BY_PAIR.set(`${bp.headId}-${bp.bodyId}`, bp);
+  BLUEPRINT_BY_PAIR.set(`${bp.bodyId}-${bp.headId}`, bp);
+}
+
+/**
+ * Looks up a validated Master Fusion Blueprint for any parent pair (order-agnostic,
+ * matching canonical National Dex species_id so alternate forms also resolve cleanly).
+ */
+export function findMasterFusionBlueprint(headRef, bodyRef) {
+  const a = extractSpeciesId(headRef);
+  const b = extractSpeciesId(bodyRef);
+  if (!a || !b) return null;
+  return BLUEPRINT_BY_PAIR.get(`${a}-${b}`) || null;
+}

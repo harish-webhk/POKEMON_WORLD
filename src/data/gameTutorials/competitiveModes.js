@@ -1,0 +1,353 @@
+export const COMPETITIVE_MODE_TUTORIALS = {
+  pokedraft: {
+    id: 'pokedraft',
+    route: 'draft-hub',
+    title: 'PokéDraft — Turn-Based Squad Draft & 6v6 Battle',
+    summary: {
+      objective: 'Build the strongest balanced 6-Pokémon team from random reveals and defeat your rival in a 6v6 battle.',
+      winCondition: 'Win the Classic 6v6 Battle by knocking out all 6 of your opponent’s Pokémon (or outscoring them on total KOs).',
+      rewards: 'Awards Trainer XP, Battle Wins on your public profile, Daily/Weekly mission progress, and saved Draft History.',
+      avoidMistake: 'Do not draft 4+ Pokémon weak to the same type (like Ice or Ground), and save your limited Skip & Rerolls for truly weak draws!',
+    },
+    steps: [
+      {
+        id: 'intro',
+        shortLabel: 'Intro',
+        phaseLabel: 'INTRODUCTION',
+        title: 'Draft Your Dream 6-Pokémon Squad',
+        callout: 'Online 1v1 • Pass & Play • vs PokéBot',
+        image: '/images/card-draft-charizards.jpg',
+        pokemonSprites: [{ id: 6, name: 'Charizard' }, { id: 149, name: 'Dragonite' }],
+        description:
+          'In PokéDraft, two trainers take turns revealing random Pokémon from the Pokédex pool, choosing who to lock into their 6-slot squad, and then colliding in a full 6v6 strategic battle!',
+        flowDiagram: ['Pick Mode (CPU / Pass & Play / Online)', 'Reveal Pokémon on Your Turn', 'Lock Pick or Skip & Reroll', 'Battle 6v6!'],
+      },
+      {
+        id: 'screen',
+        shortLabel: 'Screen',
+        phaseLabel: 'UNDERSTAND THE SCREEN',
+        title: 'Draft Lobby & Live Reveal Board',
+        callout: 'Every Control Explained',
+        image: '/images/card-draft-squad.jpg',
+        description:
+          'Choose Quick Play vs. PokéBot (Easy/Normal/Hard/Expert), Create/Join an Online Private Room with an invite code, or Local Pass & Play. During the draft, your 6 team slots appear beside the central reveal card.',
+        highlights: [
+          { label: 'Reveal & Draft Card', detail: 'Shows your current random Pokémon’s types, Base Stat Total (BST), and role.', badge: 'Center Stage' },
+          { label: 'Skip & Reroll Button', detail: 'Rejects a weak draw and reveals a new candidate (limited skips per match!).', badge: 'Save Wisely' },
+          { label: '6 Team Slots', detail: 'Displays your drafted roster and type balance so you avoid glaring weaknesses.', badge: 'Your Squad' },
+          { label: 'Give Up Button', detail: 'Cleanly forfeits an active match if you ever need to exit early.', badge: 'Top Controls' },
+        ],
+      },
+      {
+        id: 'first-move',
+        shortLabel: 'First Move',
+        phaseLabel: 'PLAY YOUR FIRST MOVE',
+        title: 'Lock Your First Core Pick',
+        callout: 'Start Strong',
+        image: '/images/card-draft-charizards.jpg',
+        description:
+          'When it is your turn to pick, inspect the revealed Pokémon’s Base Stat Total and typing. Click Lock In to add it to your squad, or spend a Skip to hunt for a higher-BST sweeper or tank.',
+        flowDiagram: ['Check BST & Types', 'Click Lock In (or Skip)', 'Fill All 6 Slots', 'Enter 6v6 Battle Arena'],
+      },
+      {
+        id: 'rules',
+        shortLabel: 'Rules',
+        phaseLabel: 'UNDERSTAND THE RULES',
+        title: '6v6 Battle & Card Clash Finisher',
+        callout: 'Moves, Switching & Type Counters',
+        image: '/images/card-draft-squad.jpg',
+        description:
+          'Once both players finish drafting 6 Pokémon, battle begins! Pick from 4 competitive moves or switch Pokémon to exploit 2×/4× super-effective matchups. Classic rounds feature cinematic Card Clash KO animations!',
+        example: {
+          heading: 'Smart Switching Wins Matches',
+          body: 'Your rival sends out Blastoise against your Charizard. Instead of taking a 2× Hydro Pump, switch into your Zapdos and fire a 2× Thunderbolt!',
+          result: 'Preserving your sweepers with smart switches turns losing games into comebacks.',
+        },
+      },
+      {
+        id: 'winning',
+        shortLabel: 'Win & Rewards',
+        phaseLabel: 'WINNING AND REWARDS',
+        title: 'Claim Victory & Climb the Ranks',
+        callout: 'XP, Missions & Draft History',
+        image: '/images/card-draft-charizards.jpg',
+        description:
+          'Knock out all 6 rival Pokémon to win the match! Every completed PokéDraft records your team, score, and outcome in Draft History and grants Trainer XP toward level milestones.',
+      },
+      {
+        id: 'ready',
+        shortLabel: 'Ready',
+        phaseLabel: 'READY TO PLAY',
+        title: 'Ready to Draft & Battle!',
+        callout: 'Jump In Now',
+        image: '/images/card-draft-charizards.jpg',
+        description: 'Pick your opponent mode in the PokéDraft Hub and assemble an unstoppable 6-Pokémon roster!',
+        showSummary: true,
+      },
+    ],
+  },
+
+  pokeauction: {
+    id: 'pokeauction',
+    route: 'auction-hub',
+    title: 'PokéAuction — Live Wallet Bidding & Battle',
+    summary: {
+      objective: 'Outsmart your opponent with a 100-Point bidding wallet to win 6 elite Pokémon at bargain prices, then defeat them in battle.',
+      winCondition: 'Complete your 6-Pokémon roster without running dry on points and defeat your rival’s auctioned squad in the Classic Battle.',
+      rewards: 'Awards Trainer XP, PokéAuction Wins on your leaderboard profile, and unlocks Auction Syndicate challenges.',
+      avoidMistake: 'Never blow 70+ points on your very first Legendary — you still need enough budget left to fill all 6 roster slots!',
+    },
+    steps: [
+      {
+        id: 'intro',
+        shortLabel: 'Intro',
+        phaseLabel: 'INTRODUCTION',
+        title: 'Outbid Rivals for Elite Pokémon!',
+        callout: '100-Point Live Auction Arena',
+        image: '/images/card-auction-anime.jpg',
+        pokemonSprites: [{ id: 150, name: 'Mewtwo' }, { id: 384, name: 'Rayquaza' }],
+        description:
+          'Every trainer starts with an equal 100-point budget. Random Pokémon go up on the auction block one by one — bid fast, bluff your friend into overpaying, and build a stronger 6-Pokémon team!',
+        flowDiagram: ['Enter Lobby (Online / Pass & Play / CPU)', 'Inspect Live Lot', 'Bid Higher or Pass', 'Fill 6 Slots & Battle!'],
+      },
+      {
+        id: 'screen',
+        shortLabel: 'Screen',
+        phaseLabel: 'UNDERSTAND THE SCREEN',
+        title: 'Auction Block, Timer & Wallet Controls',
+        callout: 'Fast-Paced Bidding HUD',
+        image: '/images/card-auction-legendaries.jpg',
+        description:
+          'The central stage displays the live Pokémon up for auction with its stats, typing, and highest bidder. Your wallet readout shows both Total Points and Max Safe Bid so you never lock yourself out of filling remaining slots.',
+        highlights: [
+          { label: 'Live Pokémon Lot', detail: 'Shows BST, types, artwork, and countdown timer before the gavel drops.', badge: 'Center Stage' },
+          { label: '+1 / +5 / +10 Bid Buttons', detail: 'Raise the bid cleanly before the timer expires to claim highest-bidder status.', badge: 'Bidding Bar' },
+          { label: 'Pass Lot Button', detail: 'Step out of a bidding war to make your rival overpay and save your points!', badge: 'Smart Bluff' },
+          { label: 'Wallet & Slots Tracker', detail: 'Displays remaining points and how many of your 6 Pokémon slots are filled.', badge: 'Top HUD' },
+        ],
+      },
+      {
+        id: 'first-move',
+        shortLabel: 'First Move',
+        phaseLabel: 'PLAY YOUR FIRST MOVE',
+        title: 'Bid Smart on Lot #1',
+        callout: 'Budget Discipline',
+        image: '/images/card-auction-anime.jpg',
+        description:
+          'Aim to spend roughly 12–22 points per Pokémon on average, saving a bigger 25–35 point splurge for a true Legendary or Mega ace. Click Bid to enter, or Pass if the price climbs too high.',
+        flowDiagram: ['Check Lot BST', 'Set Your Personal Max Price', 'Bid or Force Rival to Overpay', 'Win 6 Pokémon'],
+      },
+      {
+        id: 'rules',
+        shortLabel: 'Rules',
+        phaseLabel: 'UNDERSTAND THE RULES',
+        title: 'Max Safe Bid & Post-Auction Battle',
+        callout: 'From Gavel to Battle Arena',
+        image: '/images/card-auction-legendaries.jpg',
+        description:
+          'The auction engine automatically protects at least 1 point per unfilled slot so you can always finish a 6-Pokémon team. Once both teams hit 6 Pokémon, you immediately battle using the squads you won!',
+        example: {
+          heading: 'The Classic Auction Trap',
+          body: 'You bid Mewtwo up to 44 points, then click PASS. Your rival wins Mewtwo but has only 56 points left for 5 Pokémon — letting you sweep the next 5 strong lots cheaply!',
+          result: 'Depth beats a single overpriced star in 6v6 battles!',
+        },
+      },
+      {
+        id: 'winning',
+        shortLabel: 'Win & Rewards',
+        phaseLabel: 'WINNING AND REWARDS',
+        title: 'Win the Classic Battle & Climb Leaderboards',
+        callout: 'PokéAuction Wins & Trainer XP',
+        image: '/images/card-auction-anime.jpg',
+        description:
+          'Defeat your opponent’s auctioned squad in the Classic Card Clash Battle to earn PokéAuction Wins, Trainer XP, and Weekly Challenge progress.',
+      },
+      {
+        id: 'ready',
+        shortLabel: 'Ready',
+        phaseLabel: 'READY TO PLAY',
+        title: 'Step Up to the Auction Block!',
+        callout: 'Ready to Bid',
+        image: '/images/card-auction-anime.jpg',
+        description: 'Launch an Online Room, Local Pass & Play, or Solo PokéBot Auction right from the hub!',
+        showSummary: true,
+      },
+    ],
+  },
+
+  arena2d: {
+    id: 'arena2d',
+    route: 'arena-3d',
+    title: 'Pokémon Arena 3D — Real-Time Action Combat',
+    summary: {
+      objective: 'Move freely around a live 3D battlefield, dodge rival attacks, aim elemental moves, and KO the opposing team.',
+      winCondition: 'Reduce all enemy Pokémon HP to 0 before your own squad faints.',
+      rewards: 'Grants Trainer XP, Story Mode stars & tokens, Endless Tower high scores, and Mission completions.',
+      avoidMistake: 'Do not stand still trading hits — strafe with WASD, block big beams with Protect (H), and deploy your leveled Active Squad!',
+    },
+    steps: [
+      {
+        id: 'intro',
+        shortLabel: 'Intro',
+        phaseLabel: 'INTRODUCTION',
+        title: 'Real-Time 3D Pokémon Action Battles!',
+        callout: 'Quick Battle • Story • Endless Tower • Online',
+        image: '/images/card-arena-3d.jpg',
+        pokemonSprites: [{ id: 448, name: 'Lucario' }, { id: 384, name: 'Rayquaza' }],
+        description:
+          'Unlike turn-based modes, Arena 3D puts you in direct real-time control of 3D Pokémon! Move, dodge projectiles, fire Flamethrowers and Thunderbolts, and deploy your real caught Active Squad.',
+        flowDiagram: ['Deploy Active Squad or Pick Team', 'Choose Arena Stage', 'Move with WASD', 'Fire Moves with I / J / K / L'],
+      },
+      {
+        id: 'screen',
+        shortLabel: 'Screen',
+        phaseLabel: 'UNDERSTAND THE SCREEN',
+        title: 'Unified 3D Combat Stage & Controls',
+        callout: 'Everything Visible Without Scrolling',
+        image: '/images/bg-arena-ensemble.jpg',
+        description:
+          'Top-left shows your Active Fighter’s HP and type; top-right shows your opponent. Bottom controls display your 4 typed moves with live cooldowns, Protect shield, and quick Pokémon swap buttons.',
+        highlights: [
+          { label: 'Deploy My Active Squad (1-Click)', detail: 'Jumps straight into battle with your exact caught, leveled, and shiny Pokémon from /squad!', badge: 'Home Menu' },
+          { label: 'WASD Movement', detail: 'Move freely around the 3D arena to kite melee attackers and dodge energy beams.', badge: 'Keyboard' },
+          { label: 'I / J / K / L Moves + H Guard', detail: 'Fire your 4 moves (or click move buttons) and tap H to time a defensive Protect shield.', badge: 'Combat Keys' },
+          { label: 'Story Mode & Endless Tower', detail: 'Conquer 5 Guardian chapters or climb ascending Tower floors for streaks.', badge: 'Solo Modes' },
+        ],
+      },
+      {
+        id: 'first-move',
+        shortLabel: 'First Move',
+        phaseLabel: 'PLAY YOUR FIRST MOVE',
+        title: 'Launch Straight In With Your Active Squad',
+        callout: 'Instant Battle Setup',
+        image: '/images/card-arena-3d.jpg',
+        description:
+          'Click "Deploy My Active Squad" on the right menu (or pick Quick Battle / VS CPU), choose your favorite elemental battlefield, and press Start Battle!',
+        flowDiagram: ['Click Deploy Active Squad', 'Pick Elemental Arena', 'Strafe & Aim', 'Swap Pokémon Anytime'],
+      },
+      {
+        id: 'rules',
+        shortLabel: 'Rules',
+        phaseLabel: 'UNDERSTAND THE RULES',
+        title: 'Type Effectiveness, Cooldowns & Arena Weather',
+        callout: 'Real-Time Tactics',
+        image: '/images/bg-arena-ensemble.jpg',
+        description:
+          'Every move deals real type-scaled damage (2× super effective, 0.5× resisted) and has a cooldown bar. Elemental arenas can boost matching types when Arena FX/Weather is ON.',
+        example: {
+          heading: 'Dodge & Punish',
+          body: 'When the opponent winds up a heavy Hyper Beam, tap H (Protect) or sidestep with A/D, then counter immediately while their move is on cooldown!',
+          result: 'Zero damage taken + full super-effective counter combo!',
+        },
+      },
+      {
+        id: 'winning',
+        shortLabel: 'Win & Rewards',
+        phaseLabel: 'WINNING AND REWARDS',
+        title: 'KO the Enemy Team & Earn Rewards',
+        callout: 'Story Stars, Tower Floors & XP',
+        image: '/images/card-arena-3d.jpg',
+        description:
+          'Defeat every Pokémon on the opposing roster to win! Earn Trainer XP, unlock Story Mode chapters, climb Endless Tower records, and track Arena Matches on your profile.',
+      },
+      {
+        id: 'ready',
+        shortLabel: 'Ready',
+        phaseLabel: 'READY TO PLAY',
+        title: 'Enter the 3D Battle Arena!',
+        callout: 'All Controls Mastered',
+        image: '/images/card-arena-3d.jpg',
+        description: 'Deploy your Active Squad or build a custom team and dominate the battlefield!',
+        showSummary: true,
+      },
+    ],
+  },
+
+  gauntlet: {
+    id: 'gauntlet',
+    route: 'gauntlet',
+    title: 'Gym Leader & Elite Four Gauntlet',
+    summary: {
+      objective: 'Survive 13 consecutive battles (8 Gym Leaders, 4 Elite Four Masters, and Champion Cynthia) with persistent HP.',
+      winCondition: 'Defeat Stage 13 (Champion Cynthia) with at least 1 Pokémon standing to become League Champion.',
+      rewards: 'Unlocks permanent Gym Badges displayed on your Trainer Profile, Gauntlet Leaderboard rank, and Trainer XP per clear.',
+      avoidMistake: 'Your HP carries over between battles — never waste a full-HP sweep when you can save your heal checkpoints for the Elite Four!',
+    },
+    steps: [
+      {
+        id: 'intro',
+        shortLabel: 'Intro',
+        phaseLabel: 'INTRODUCTION',
+        title: '13-Stage Roguelite League Challenge',
+        callout: '8 Gyms • 4 Elite Four • 1 Champion',
+        image: '/images/intro-clash-of-titans.jpg',
+        pokemonSprites: [{ id: 445, name: 'Garchomp' }, { id: 448, name: 'Lucario' }],
+        description:
+          'Gym Gauntlet is a survival championship! Assemble 6 Pokémon (either via seeded 12-choice Draft OR 1-click "Deploy My Active Squad") and conquer all 13 stages in one continuous run.',
+        flowDiagram: ['Deploy Active Squad or Draft 6', 'Clear Gym 1 → Gym 8', 'Use Checkpoints Wisely', 'Defeat Elite Four & Champion!'],
+      },
+      {
+        id: 'screen',
+        shortLabel: 'Screen',
+        phaseLabel: 'UNDERSTAND THE SCREEN',
+        title: 'Badge Case, Solo Run & 1v1 Seed Race',
+        callout: 'Solo Campaign or Live Race',
+        image: '/images/bg-arena-ensemble.jpg',
+        description:
+          'At the top sits your permanent 8-Gym Badge Case. Below, choose Solo League Gauntlet (with 1-click Active Squad Deploy) or Online 1v1 Seed Race to race a friend on the exact same draft pool!',
+        highlights: [
+          { label: 'Deploy My Active Squad', detail: 'Starts Gym 1 immediately using your real caught & leveled Pokémon!', badge: '1-Click Start' },
+          { label: 'Persistent HP Bar', detail: 'Damage stays between stages until you pick a PokéCenter Heal checkpoint.', badge: 'Survival Rule' },
+          { label: 'Scout & Swap Checkpoint', detail: 'After each victory, choose to Heal your squad OR swap a fainted Pokémon for a stronger recruit.', badge: 'Between Stages' },
+          { label: 'Online 1v1 Seed Race', detail: 'Share a GYM-XXXXXX room code and track both trainers’ live stage progress!', badge: 'Multiplayer' },
+        ],
+      },
+      {
+        id: 'first-move',
+        shortLabel: 'First Move',
+        phaseLabel: 'PLAY YOUR FIRST MOVE',
+        title: 'Assemble Your 6 & Challenge Gym 1',
+        callout: 'Prepare for Specialty Types',
+        image: '/images/intro-clash-of-titans.jpg',
+        description:
+          'Click "Deploy My Active Squad" or draft 6 balanced types from the 12 candidates. Before entering each Gym, check the Gym Leader’s specialty type so you lead with your best counter!',
+        flowDiagram: ['Pick 6-Pokémon Team', 'Inspect Next Gym Type', 'Win Stage Battle', 'Claim Checkpoint Reward'],
+      },
+      {
+        id: 'rules',
+        shortLabel: 'Rules',
+        phaseLabel: 'UNDERSTAND THE RULES',
+        title: 'Checkpoint Choices Make or Break Runs',
+        callout: 'Heal vs. Revive vs. Scout',
+        image: '/images/bg-arena-ensemble.jpg',
+        description:
+          'Every time you clear a stage, you earn one checkpoint action: restore team HP, revive a fainted ace, or scout a fresh high-tier replacement Pokémon. If all 6 faint, the run ends (and you keep all badges already earned!).',
+        example: {
+          heading: 'Beating the Elite Four',
+          body: 'Before facing Lance’s Dragons, use a Scout & Swap checkpoint to bring in an Ice or Fairy type — saving your whole team’s HP for Champion Cynthia!',
+          result: 'Smart checkpoint planning lets you clear all 13 stages smoothly.',
+        },
+      },
+      {
+        id: 'winning',
+        shortLabel: 'Win & Rewards',
+        phaseLabel: 'WINNING AND REWARDS',
+        title: 'Earn Permanent Gym Badges & Champion Status',
+        callout: 'Profile Badge Case & Leaderboard',
+        image: '/images/intro-clash-of-titans.jpg',
+        description:
+          'Every Gym Leader you beat unlocks their permanent Badge on both your personal and public Trainer Profiles! Clear Stage 13 to record a Champion Clear on the Community Gauntlet Leaderboard.',
+      },
+      {
+        id: 'ready',
+        shortLabel: 'Ready',
+        phaseLabel: 'READY TO PLAY',
+        title: 'Challenge the League Gauntlet!',
+        callout: 'Earn All 8 Badges',
+        image: '/images/intro-clash-of-titans.jpg',
+        description: 'Deploy your Active Squad or start a seeded run and chase the Championship!',
+        showSummary: true,
+      },
+    ],
+  },
+};

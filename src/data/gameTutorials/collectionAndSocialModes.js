@@ -1,0 +1,416 @@
+export const COLLECTION_AND_SOCIAL_TUTORIALS = {
+  catch: {
+    id: 'catch',
+    route: 'catch',
+    title: 'Pokémon Catch — Live Camera AR & 3D Expedition',
+    summary: {
+      objective: 'Spot wild Pokémon on your live Radar or Camera AR viewfinder, feed Berries, and throw Poké Balls to capture them into your storage.',
+      winCondition: 'Successfully catch wild & Shiny Pokémon to grow your Active Squad, fill your Catch Pokédex, and earn PokéCoins!',
+      rewards: 'Every catch permanently registers the species in your Catch Pokédex, adds the Pokémon to /squad, and grants PokéCoins + XP.',
+      avoidMistake: 'Do not throw basic Poké Balls at high-CP Legendaries — feed a Razz Berry first and switch to a Great or Ultra Ball!',
+    },
+    steps: [
+      {
+        id: 'intro',
+        shortLabel: 'Intro',
+        phaseLabel: 'INTRODUCTION',
+        title: 'Catch Wild Pokémon in Live AR & 3D!',
+        callout: 'Real Camera AR • GPS Radar • Shiny Hunts',
+        image: '/images/card-pokemon-catch.jpg',
+        pokemonSprites: [{ id: 25, name: 'Pikachu' }, { id: 133, name: 'Eevee' }],
+        description:
+          'Explore wild encounters right in your room via Live Camera AR (or 3D Biome mode on desktop), track nearby spawns on your Radar, throw Poké Balls, and keep every catch in My Squad!',
+        flowDiagram: ['Spot Spawn on Radar', 'Aim at 3D Target Ring', 'Use Razz Berry + Ball', 'Catch & Send to My Squad!'],
+      },
+      {
+        id: 'screen',
+        shortLabel: 'Screen',
+        phaseLabel: 'UNDERSTAND THE SCREEN',
+        title: 'Viewfinder, Radar & Bag Controls',
+        callout: 'Expedition HUD',
+        image: '/images/card-pokemon-catch.jpg',
+        description:
+          'Top bar lets you switch Camera / 3D Biome mode and scan for fresh spawns. Bottom tray holds your Poké Balls, Great Balls, Ultra Balls, Razz Berries, and Nanab Berries.',
+        highlights: [
+          { label: 'Poké / Great / Ultra Balls', detail: 'Higher-tier balls dramatically boost capture rate on rare and high-CP spawns.', badge: 'Ball Selector' },
+          { label: 'Razz & Nanab Berries', detail: 'Razz Berry increases catch odds; Nanab Berry calms fast-moving wild Pokémon.', badge: 'Support Items' },
+          { label: 'Target Catch Ring', detail: 'Green = Easy, Yellow = Medium, Red = Hard. Aim cleanly inside the shrinking circle!', badge: 'Aim Guide' },
+          { label: 'Free Restock Button', detail: 'Low on balls? Claim free Poké Balls anytime so your expedition never stops.', badge: 'Bag Supply' },
+        ],
+      },
+      {
+        id: 'first-move',
+        shortLabel: 'First Move',
+        phaseLabel: 'PLAY YOUR FIRST MOVE',
+        title: 'Make Your First Throw',
+        callout: 'Aim, Throw & Capture',
+        image: '/images/card-pokemon-catch.jpg',
+        description:
+          'Select a nearby Pokémon on the Radar, tap Razz Berry if it is high CP, select your Ball, and click/swipe to throw! Watch the 3 shakes and sparkle burst for a confirmed capture!',
+      },
+      {
+        id: 'rules',
+        shortLabel: 'Rules',
+        phaseLabel: 'UNDERSTAND THE RULES',
+        title: 'Permanent Catch Pokédex & Shiny Encounters',
+        callout: 'Every Catch Counts Forever',
+        image: '/images/card-pokemon-catch.jpg',
+        description:
+          'Every caught Pokémon enters My Squad & Storage with real CP and Level — ready to battle in Arena 3D, Gym Gauntlet, or trade in PokéExchange! Even if you later release a Pokémon, it stays marked Caught ✓ forever in your Catch Pokédex.',
+      },
+      {
+        id: 'winning',
+        shortLabel: 'Win & Rewards',
+        phaseLabel: 'WINNING AND REWARDS',
+        title: 'Build Your Dream Squad & Hunt Shinies',
+        callout: 'Coins, Shinies & Squad Power',
+        image: '/images/card-pokemon-catch.jpg',
+        description:
+          'Every capture rewards PokéCoins and builds your Squad Power. Watch for golden sparkle auras signaling ultra-rare Shiny encounters!',
+      },
+      {
+        id: 'ready',
+        shortLabel: 'Ready',
+        phaseLabel: 'READY TO PLAY',
+        title: 'Time to Go Catching!',
+        callout: 'Start Your Expedition',
+        image: '/images/card-pokemon-catch.jpg',
+        description: 'Grab your Poké Balls, spot your first wild spawn, and build your Active Squad!',
+        showSummary: true,
+      },
+    ],
+  },
+
+  fusion: {
+    id: 'fusion',
+    route: 'fusion',
+    title: 'PokéFusion Lab — AI Hybrid Gene Splicer',
+    summary: {
+      objective: 'Combine any two Pokémon (Primary Head 60% + Secondary Body 40%) to engineer custom hybrid Pokémon with combined stats, types, and AI artwork.',
+      winCondition: 'Create high-synergy custom hybrids, test their elemental matchups, and save your favorite creations straight into My Squad!',
+      rewards: 'Unlocks unique hybrid fighters stored in your Fusions tab with shareable artwork and DNA Crystal progression.',
+      avoidMistake: 'Check combined type weaknesses — pairing two 4× Ice-weak Dragons makes a fragile hybrid, whereas Steel + Fairy or Water + Ground creates a defensive monster!',
+    },
+    steps: [
+      {
+        id: 'intro',
+        shortLabel: 'Intro',
+        phaseLabel: 'INTRODUCTION',
+        title: 'Splice Any Two Pokémon Into a Custom Hybrid!',
+        callout: 'Genetic Containment Reactor',
+        image: '/images/card-fusion-lab.jpg',
+        pokemonSprites: [{ id: 150, name: 'Mewtwo' }, { id: 94, name: 'Gengar' }],
+        description:
+          'Welcome to the PokéFusion Lab! Load a Primary Head specimen (60% stat bias) and a Secondary Body specimen (40% stat bias) into the containment chamber, then ignite the splice reactor!',
+        flowDiagram: ['Pick Head Specimen (Left)', 'Pick Body Specimen (Right)', 'Click INITIATE FUSION', 'Save Hybrid to My Squad!'],
+      },
+      {
+        id: 'screen',
+        shortLabel: 'Screen',
+        phaseLabel: 'UNDERSTAND THE SCREEN',
+        title: 'Specimen Chambers & Central Stasis Core',
+        callout: 'Lab Controls',
+        image: '/images/card-fusion-lab.jpg',
+        description:
+          'Left chamber selects your Primary Pokémon (sets primary type & 60% stat weight); Right chamber selects your Secondary Pokémon (sets secondary type & 40% weight); Center core renders the hybrid result.',
+        highlights: [
+          { label: 'Left Head Specimen (60%)', detail: 'Search any Pokémon (or send one directly from /squad!) to form the base silhouette.', badge: 'Primary DNA' },
+          { label: 'Right Body Specimen (40%)', detail: 'Supplies wings, markings, secondary typing, and stat fusion synergy.', badge: 'Secondary DNA' },
+          { label: 'Swap & Randomize Buttons', detail: 'Flip Head/Body roles instantly or roll surprise Legendary fusions.', badge: 'Quick Tools' },
+          { label: 'Save to My Squad', detail: 'Stores your custom fused Pokémon inside your PokéBox Fusions tab!', badge: 'Keep Hybrid' },
+        ],
+      },
+      {
+        id: 'first-move',
+        shortLabel: 'First Move',
+        phaseLabel: 'PLAY YOUR FIRST MOVE',
+        title: 'Run Your First Gene Splice',
+        callout: 'Try Mewtwo + Rayquaza',
+        image: '/images/card-details-mewtwo.jpg',
+        description:
+          'Search for a Head Pokémon on the left, a Body Pokémon on the right, inspect the live preview stats & combined typing, then press INITIATE FUSION!',
+      },
+      {
+        id: 'rules',
+        shortLabel: 'Rules',
+        phaseLabel: 'UNDERSTAND THE RULES',
+        title: 'How Fusion Stats, Types & Caching Work',
+        callout: '60/40 DNA Math',
+        image: '/images/card-fusion-lab.jpg',
+        description:
+          'Your hybrid blends 60% of the Primary’s stats with 40% of the Secondary’s stats, inherits a custom hybrid name and dual-type chart, and caches generated artwork so revisiting favorite pairs is instant.',
+      },
+      {
+        id: 'winning',
+        shortLabel: 'Win & Rewards',
+        phaseLabel: 'WINNING AND REWARDS',
+        title: 'Save & Showcase Your Best Hybrids',
+        callout: 'Fusions Collection',
+        image: '/images/card-fusion-lab.jpg',
+        description:
+          'Save your favorite creations to My Squad & Storage under the Fusions tab, view their complete stat synergy, and experiment with thousands of combinations!',
+      },
+      {
+        id: 'ready',
+        shortLabel: 'Ready',
+        phaseLabel: 'READY TO PLAY',
+        title: 'Power Up the Fusion Reactor!',
+        callout: 'Ready to Splice',
+        image: '/images/card-fusion-lab.jpg',
+        description: 'Pick any two Pokémon and engineer a brand-new Legendary hybrid!',
+        showSummary: true,
+      },
+    ],
+  },
+
+  pokepacks: {
+    id: 'pokepacks',
+    route: 'pokepacks',
+    title: 'PokéPacks — Holographic Booster Packs & Binder',
+    summary: {
+      objective: 'Rip themed Pokémon TCG booster packs, hunt holographic Ultra Rare and Secret Shiny cards, and curate your Showcase Binder.',
+      winCondition: 'Complete set collections, maximize Binder Market Value, and feature your rarest card on your Trainer Profile!',
+      rewards: 'Daily Free Pack rewards, high-value collectible cards, PokéCoin salvage/market value, and Profile Card Showcase.',
+      avoidMistake: 'Always claim your Daily Free Pack first before spending PokéCoins, and lock/showcase favorite cards before salvaging duplicates!',
+    },
+    steps: [
+      {
+        id: 'intro',
+        shortLabel: 'Intro',
+        phaseLabel: 'INTRODUCTION',
+        title: 'Rip Booster Packs & Collect Holographic Cards!',
+        callout: 'Kanto Classics • Legendary Clash • Shiny Vault',
+        image: '/images/pokepacks-hero.jpg',
+        pokemonSprites: [{ id: 6, name: 'Charizard' }, { id: 384, name: 'Rayquaza' }],
+        description:
+          'Open themed booster packs with PokéCoins, Pack Tickets, or your Daily Free Pack. Flip mystery cards one by one to hunt holographic Ex, VSTAR, and Secret Shiny pulls!',
+        flowDiagram: ['Pick a Booster Pack', 'Rip Pack & Flip Mystery Cards', 'Add Pulls to Showcase Binder', 'Feature Best Card on Profile!'],
+      },
+      {
+        id: 'screen',
+        shortLabel: 'Screen',
+        phaseLabel: 'UNDERSTAND THE SCREEN',
+        title: 'PokéPacks Home, Pack Opener & Showcase Binder',
+        callout: '3 Clean Tabs',
+        image: '/images/card-pokepacks-hero.jpg',
+        description:
+          'Switch effortlessly between PokéPacks Home (choose pack sets), Open Packs (interactive card reveal stage), and Showcase Binder (filter, inspect, delete/salvage, or feature cards).',
+        highlights: [
+          { label: 'PokéCoins & Tickets Wallet', detail: 'Use either PokéCoins or Pack Tickets to rip packs anytime.', badge: 'Top Right' },
+          { label: 'Interactive Card Reveal', detail: 'Click each mystery gold-backed card to flip it with rarity glow effects.', badge: 'Open Packs' },
+          { label: 'Showcase Binder', detail: 'Filter by rarity, inspect full card art, or delete/salvage duplicates for PokéCoins.', badge: 'Collection' },
+          { label: 'Set as Profile Showcase', detail: 'Pins your proudest holographic card directly onto your Trainer Profile!', badge: 'Show Off' },
+        ],
+      },
+      {
+        id: 'first-move',
+        shortLabel: 'First Move',
+        phaseLabel: 'PLAY YOUR FIRST MOVE',
+        title: 'Rip Your First Pack!',
+        callout: 'Chase the Rainbow Glow',
+        image: '/images/pokepacks-hero.jpg',
+        description:
+          'Click "Open Packs" or select Kanto Classics, Legendary Clash, or Shiny Vault, press Rip Pack, and click each mystery card (or Reveal All) to see what you pulled!',
+      },
+      {
+        id: 'rules',
+        shortLabel: 'Rules',
+        phaseLabel: 'UNDERSTAND THE RULES',
+        title: 'Rarities, Market Value & Salvaging Duplicates',
+        callout: 'Smart Collecting',
+        image: '/images/bg-pokepacks-binder.jpg',
+        description:
+          'Cards range from Common & Holo Rare up to Ultra Rare and Secret Shiny. Extra duplicates can be safely salvaged/deleted in your Binder to recycle PokéCoins for more packs!',
+      },
+      {
+        id: 'winning',
+        shortLabel: 'Win & Rewards',
+        phaseLabel: 'WINNING AND REWARDS',
+        title: 'Build the Ultimate Showcase Binder',
+        callout: 'Binder Value & Profile Prestige',
+        image: '/images/pokepacks-hero.jpg',
+        description:
+          'Track total Binder Market Value, unique cards collected, and display your signature pull on your Trainer Profile.',
+      },
+      {
+        id: 'ready',
+        shortLabel: 'Ready',
+        phaseLabel: 'READY TO PLAY',
+        title: 'Ready to Rip Some Packs!',
+        callout: 'Good Luck on Shinies',
+        image: '/images/pokepacks-hero.jpg',
+        description: 'Open your next booster pack and hunt for Secret Rare holographic hits!',
+        showSummary: true,
+      },
+    ],
+  },
+
+  pokeexchange: {
+    id: 'pokeexchange',
+    route: 'exchange',
+    title: 'PokéExchange — GTS, 1v1 Link & Wonder Trade',
+    summary: {
+      objective: 'Trade caught Pokémon with other trainers worldwide via Global Trade Station (GTS), Direct 1v1 Link Rooms, or instant Wonder Trades.',
+      winCondition: 'Complete smart swaps, trigger instant Trade Evolutions (Haunter → Gengar, Scyther → Scizor, Kadabra → Alakazam, Machoke → Machamp!), and collect receipts.',
+      rewards: 'Instant Trade Evolutions with huge CP boosts, rare Shiny swaps, and verified digital Trade Receipts with live notifications.',
+      avoidMistake: 'Pokémon inside your Active Squad, marked Favorite, or Trade-Locked cannot be listed — remove them from squad or unlock them in /squad first!',
+    },
+    steps: [
+      {
+        id: 'intro',
+        shortLabel: 'Intro',
+        phaseLabel: 'INTRODUCTION',
+        title: 'Trade Worldwide & Trigger Trade Evolutions!',
+        callout: 'GTS • Direct 1v1 Link • Wonder Trade',
+        image: '/images/card-pokeexchange.jpg',
+        pokemonSprites: [{ id: 94, name: 'Gengar' }, { id: 212, name: 'Scizor' }, { id: 65, name: 'Alakazam' }],
+        description:
+          'PokéExchange connects trainers across accounts! Post public listings on GTS, open an encrypted 1v1 Link Room with a friend using an invite code, or launch an instant Wonder Trade.',
+        flowDiagram: ['Pick GTS, 1v1 Link, or Wonder Trade', 'Select an Eligible Caught Pokémon', 'Confirm Swap & Watch Beam Animation', 'Check Instant Evolution & Receipt!'],
+      },
+      {
+        id: 'screen',
+        shortLabel: 'Screen',
+        phaseLabel: 'UNDERSTAND THE SCREEN',
+        title: 'Four Exchange Terminal Modes',
+        callout: 'Link Terminal Overview',
+        image: '/images/bg-pokeexchange.jpg',
+        description:
+          'Top bar displays your Tradeable count, Active Trades, Trade Passes, and PokéCoins alongside "+ CREATE NEW LISTING". Switch between 4 tabs below:',
+        highlights: [
+          { label: 'Global Trade Station (GTS)', detail: 'Browse public listings from all trainers or publish your own Pokémon with Wanted Type & Min CP.', badge: 'Tab 1' },
+          { label: 'Direct 1v1 Link Trade', detail: 'Create a private Link Code, offer Pokémon side-by-side, both press MARK READY, and watch the beam swap!', badge: 'Tab 2' },
+          { label: 'Wonder Trade Portal', detail: 'Send any eligible Pokémon into the vortex and immediately receive a surprise trade!', badge: 'Tab 3' },
+          { label: 'Trade History & Receipts', detail: 'Inspect every completed trade receipt with both Pokémon images, timestamps, and evolution logs.', badge: 'Tab 4' },
+        ],
+      },
+      {
+        id: 'first-move',
+        shortLabel: 'First Move',
+        phaseLabel: 'PLAY YOUR FIRST MOVE',
+        title: 'Publish a Listing or Start a 1v1 Link',
+        callout: 'Try a Trade Evolution!',
+        image: '/images/card-pokeexchange.jpg',
+        description:
+          'Click "+ CREATE NEW LISTING" to post a Pokémon on GTS (with a live holographic preview!), or accept any open trade card using 1 Trade Pass!',
+      },
+      {
+        id: 'rules',
+        shortLabel: 'Rules',
+        phaseLabel: 'UNDERSTAND THE RULES',
+        title: 'Trade Evolution Species & Trade Safety',
+        callout: 'Instant Arrival Evolutions',
+        image: '/images/bg-pokeexchange.jpg',
+        description:
+          'Trading Haunter, Kadabra, Machoke, Graveler, Scyther, Onix, Feebas, or Porygon automatically triggers a Trade Evolution upon arrival! Both trainers receive real-time trade notifications and permanent receipts.',
+        example: {
+          heading: 'Instant Gengar Evolution',
+          body: 'You accept a GTS listing offering a CP 1,180 Haunter. The moment the swap completes, Haunter evolves straight into Gengar with boosted CP!',
+          result: 'Both trainers receive an instant toast notification & full Trade Receipt!',
+        },
+      },
+      {
+        id: 'winning',
+        shortLabel: 'Win & Rewards',
+        phaseLabel: 'WINNING AND REWARDS',
+        title: 'Complete Your Dex & Power Up Your Squad',
+        callout: 'Real Cross-Account Ownership Transfer',
+        image: '/images/card-pokeexchange.jpg',
+        description:
+          'Every received Pokémon permanently enters your PokéBox, updates your Catch Pokédex, and can immediately join your Active Squad for battles!',
+      },
+      {
+        id: 'ready',
+        shortLabel: 'Ready',
+        phaseLabel: 'READY TO PLAY',
+        title: 'Enter the Link Terminal!',
+        callout: 'Ready to Trade',
+        image: '/images/card-pokeexchange.jpg',
+        description: 'Browse open GTS swaps, link 1v1 with a friend, or test your luck in Wonder Trade!',
+        showSummary: true,
+      },
+    ],
+  },
+
+  squad: {
+    id: 'squad',
+    route: 'squad',
+    title: 'My Squad, Storage & Squad vs. Squad Battles',
+    summary: {
+      objective: 'Manage your 6-Pokémon Active Squad, power up & nickname caught Pokémon, track your Catch Pokédex, and battle Boss or Trainer Squads!',
+      winCondition: 'Build a high-CP, type-balanced 6-Pokémon Active Squad and defeat all 5 Champion Boss Squads (or rival Trainers) in 6v6 Squad Challenges.',
+      rewards: 'Win up to +1,800 PokéCoins & +480 Trainer XP per Squad Battle, plus deploy your exact squad in Arena 3D and Gym Gauntlet!',
+      avoidMistake: 'Do not leave empty slots in your Active Squad — filling all 6 slots maximizes Squad Power and gives you full counter coverage across every mode!',
+    },
+    steps: [
+      {
+        id: 'intro',
+        shortLabel: 'Intro',
+        phaseLabel: 'INTRODUCTION',
+        title: 'Command Your Caught Pokémon Army!',
+        callout: 'Active Squad (6/6) • Power Up • Squad Battles',
+        image: '/images/card-draft-squad.jpg',
+        pokemonSprites: [{ id: 150, name: 'Mewtwo' }, { id: 445, name: 'Garchomp' }, { id: 658, name: 'Greninja' }],
+        description:
+          'Every Pokémon you catch in 3D Catch, splice in Fusion Lab, or receive in PokéExchange lives here! Assign your top 6 to your Active Squad so they fight for you across the entire game.',
+        flowDiagram: ['Assign Top 6 to Active Squad', 'Power Up & Set Nicknames', 'Launch Squad vs. Squad Battle', 'Deploy to Arena 3D / Gauntlet!'],
+      },
+      {
+        id: 'screen',
+        shortLabel: 'Screen',
+        phaseLabel: 'UNDERSTAND THE SCREEN',
+        title: 'Active Squad Podiums, PokéBox & Mini Pokédex',
+        callout: 'Command Center',
+        image: '/images/card-pokemon-catch.jpg',
+        description:
+          'Top row showcases your 6 holographic Active Squad podiums. Middle section is your filterable PokéBox (up to 200 Pokémon). Bottom tracker is your permanent Catch Pokédex!',
+        highlights: [
+          { label: 'Squad vs. Squad Battle CTA', detail: 'Challenge 5 Champion Bosses (Brock → Red) or real Community Trainers 6v6 for Coins & XP!', badge: 'New Battle Mode' },
+          { label: 'Modify / Power Up', detail: 'Spend PokéCoins to level up CP, set custom Nicknames, toggle Favorites, or Lock from trades.', badge: 'Squad Care' },
+          { label: '1-Click Arena 3D / Fusion Lab', detail: 'Send any squad member straight into live 3D Arena combat or the Fusion Reactor!', badge: 'Cross-Mode Link' },
+          { label: 'Permanent Catch Pokédex', detail: 'Shows every species you have ever caught (silhouettes for uncaught) — even after releasing!', badge: 'Tracker' },
+        ],
+      },
+      {
+        id: 'first-move',
+        shortLabel: 'First Move',
+        phaseLabel: 'PLAY YOUR FIRST MOVE',
+        title: 'Fill Your 6 Slots & Test Your Squad Power',
+        callout: 'Instant 6v6 Showdown',
+        image: '/images/card-draft-squad.jpg',
+        description:
+          'Click "+ Squad" on your strongest PokéBox Pokémon until you have 6/6, power up your favorite ace, then click "Squad vs. Squad Battle" to challenge Gym Titan Brock!',
+      },
+      {
+        id: 'rules',
+        shortLabel: 'Rules',
+        phaseLabel: 'UNDERSTAND THE RULES',
+        title: 'Where Your Active Squad Appears',
+        callout: 'Connected Across Pokémon Legends',
+        image: '/images/card-draft-squad.jpg',
+        description:
+          'Your 6-Pokémon Active Squad is automatically showcased on your public Trainer Profile and Community Hub, and can be deployed in 1 click inside Arena 3D and Gym Gauntlet!',
+      },
+      {
+        id: 'winning',
+        shortLabel: 'Win & Rewards',
+        phaseLabel: 'WINNING AND REWARDS',
+        title: 'Defeat All 5 Champion Bosses & Rivals',
+        callout: 'PokéCoins, XP & Public Prestige',
+        image: '/images/card-draft-squad.jpg',
+        description:
+          'Beating Boss Squads and Community Trainers awards real PokéCoins and Trainer XP, letting you power up your squad even further to conquer Apex Legend Red!',
+      },
+      {
+        id: 'ready',
+        shortLabel: 'Ready',
+        phaseLabel: 'READY TO PLAY',
+        title: 'Assemble Your Ultimate 6!',
+        callout: 'Ready to Manage & Battle',
+        image: '/images/card-draft-squad.jpg',
+        description: 'Organize your Active Squad, power up your aces, and jump into a Squad vs. Squad Battle!',
+        showSummary: true,
+      },
+    ],
+  },
+};

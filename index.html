@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokémon Legends — Competitive Pokédex, PokéDraft, PokéRaid &amp; 3D Battle Hub</title>
+  <meta name="description"
+    content="Explore 1,025+ Pokémon across 9 generations, catch with real throw physics, draft 6v6 squads in PokéDraft, challenge 100 giant PokéRaid bosses, trade globally, and battle in 3D." />
+  <meta name="keywords"
+    content="Pokemon Legends, Pokemon Draft Arena, Pokedex, Pokemon Auction, PokeDraft, PokeRaid, 6v6 Pokemon Battle Simulator, Pokemon Team Builder" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0b1120" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="canonical" href="https://pokemon-draft-arena.vercel.app/" />
+  <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <meta property="og:site_name" content="Pokémon Legends" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pokémon Legends — Competitive Pokédex, PokéDraft &amp; 3D Battle Hub" />
+  <meta property="og:description"
+    content="Catch across 9 generations, open booster packs, trade globally, challenge 100 co-op Raid bosses, and battle 6v6 in 3D." />
+  <meta property="og:image" content="/og-banner.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pokémon Legends — Competitive Pokédex, PokéDraft &amp; 3D Battle Hub" />
+  <meta name="twitter:description"
+    content="Catch across 9 generations, draft 6v6 teams, challenge 100 co-op Raid bosses, and battle in 3D." />
+  <meta name="twitter:image" content="/og-banner.png" />
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
+  <link rel="dns-prefetch" href="https://raw.githubusercontent.com" />
+  <link rel="preconnect" href="https://pokeapi.co" crossorigin />
+  <link rel="preload" as="image" href="/assets/homepage/homepage-starters-mega-bg.jpg" fetchpriority="high" />
+  <script>
+    (function () {
+      var p = (window.location.pathname || '') + ' ' + (window.location.hash || '');
+      var bg = null;
+      var scrim = 'rgba(10,15,28,0.72)';
+      if (/\/(pokedraft|matchup|draft|draft-local|comparison)(\/|$|\?|#)/i.test(p)) {
+        bg = '/assets/pokedraft/pokedraft-ash-roster-bg.jpg';
+      } else if (/\/pokegrid(\/|$|\?|#)/i.test(p)) {
+        bg = '/assets/pokegrid/pokegrid-starters-bg.jpg';
+      } else if (/\/(pokemonauction|auction|auction-local|auction-hub)(\/|$|\?|#)/i.test(p)) {
+        bg = '/assets/auction/auction-legendary-grid-bg.jpg';
+      } else if (/\/raid(\/|$|\?|#)/i.test(p)) {
+        bg = '/assets/raid/pokeraid-tier-bg.jpg';
+      } else if (/\/exchange(\/|$|\?|#)/i.test(p)) {
+        bg = '/assets/exchange/exchange-capsule-grid.png';
+      } else if (/\/(pokepacks|packs)(\/|$|\?|#)/i.test(p)) {
+        bg = '/assets/pokepacks/pokepacks-ex-grid-bg.png';
+      } else if (/\/(fusion|lab|pokelab|onboarding)(\/|$|\?|#)/i.test(p)) {
+        bg = '/assets/lab/pokelab-three-pods-bg.png';
+      } else if (/\/(pokequiz|quiz)(\/|$|\?|#)/i.test(p)) {
+        bg = '/assets/quiz/pokequiz-dynamic-bg.jpg';
+      } else if (/\/catch(\/|$|\?|#)/i.test(p)) {
+        bg = '/assets/backgrounds/catch-starters-bg.jpg';
+        scrim = 'rgba(8,12,22,0.62)';
+      } else if (/^\s*\/?\s*(#\/?)?\s*$/.test(p)) {
+        bg = '/assets/homepage/homepage-starters-mega-bg.jpg';
+        scrim = 'rgba(10,15,28,0.56)';
+      }
+      if (bg) {
+        var l = document.createElement('link');
+        l.rel = 'preload';
+        l.as = 'image';
+        l.href = bg;
+        l.setAttribute('fetchpriority', 'high');
+        document.head.appendChild(l);
+        var s = document.createElement('style');
+        s.textContent = "html,body{background-color:#070b14;background-image:linear-gradient(180deg," + scrim + "," + scrim + "),url('" + bg + "');background-size:cover;background-position:center center;background-attachment:fixed;background-repeat:no-repeat;}";
+        document.head.appendChild(s);
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Oxanium:wght@600;700;800&family=Rajdhani:wght@600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body class="bg-[#0B0F17] text-slate-100 antialiased selection:bg-amber-400/20 selection:text-amber-300">
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>
