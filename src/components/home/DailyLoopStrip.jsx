@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Check, ChevronDown, ChevronRight, X } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, Gift, X } from 'lucide-react';
 import {
+  DAILY_LOOP_BONUS_REWARD,
   DAILY_LOOP_STEPS,
   DAILY_LOOP_UPDATED_EVENT,
+  claimDailyLoopBonus,
   readDailyLoopCollapsed,
   readDailyLoopState,
   writeDailyLoopCollapsed,
@@ -27,7 +29,7 @@ const ACCENT_STYLES = {
   },
 };
 
-export default function DailyLoopStrip({ userId = null, onLaunch }) {
+export default function DailyLoopStrip({ userId = null, onLaunch, onClaimBonus }) {
   const [loopState, setLoopState] = useState(() => readDailyLoopState(userId));
   const [collapsed, setCollapsed] = useState(() => readDailyLoopCollapsed());
 
@@ -47,6 +49,15 @@ export default function DailyLoopStrip({ userId = null, onLaunch }) {
   }, [userId]);
 
   const completedCount = DAILY_LOOP_STEPS.filter((s) => Boolean(loopState.completed?.[s.id])).length;
+  const allCompleted = completedCount === DAILY_LOOP_STEPS.length;
+  const bonusClaimed = Boolean(loopState.bonusClaimedAt);
+
+  const handleClaimBonus = () => {
+    const result = claimDailyLoopBonus(userId);
+    if (!result.claimed) return;
+    setLoopState(result.state);
+    onClaimBonus?.(result.reward || DAILY_LOOP_BONUS_REWARD);
+  };
 
   const toggleCollapsed = () => {
     playSfx('sfx-ui-select', { forceGesture: true });
@@ -61,7 +72,7 @@ export default function DailyLoopStrip({ userId = null, onLaunch }) {
     return (
       <div
         data-testid="daily-loop-strip-collapsed"
-        className="w-full flex items-center justify-between gap-2 rounded-xl border border-cyan-300/25 bg-[#0b1326]/70 backdrop-blur-md px-3 py-1.5"
+        className="w-full flex flex-wrap items-center justify-between gap-2 rounded-xl border border-cyan-300/25 bg-[#0b1326]/70 backdrop-blur-md px-3 py-1.5"
       >
         <button
           type="button"
@@ -81,6 +92,28 @@ export default function DailyLoopStrip({ userId = null, onLaunch }) {
           </span>
           <ChevronDown className="w-3.5 h-3.5 text-cyan-300" />
         </button>
+
+        {allCompleted && !bonusClaimed && (
+          <button
+            type="button"
+            data-testid="daily-loop-claim-bonus-btn"
+            onClick={handleClaimBonus}
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-gradient-to-r from-amber-400 via-yellow-300 to-orange-400 hover:brightness-110 text-slate-950 font-display text-[10px] font-black uppercase tracking-wider shadow-[0_0_16px_rgba(251,191,36,0.45)] cursor-pointer animate-pulse"
+          >
+            <Gift className="w-3.5 h-3.5 shrink-0" />
+            <span>Claim +250 Coins · +150 XP</span>
+          </button>
+        )}
+
+        {bonusClaimed && (
+          <span
+            data-testid="daily-loop-bonus-claimed"
+            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-400/40 text-[10px] font-black uppercase tracking-wider text-emerald-200"
+          >
+            <Check className="w-3 h-3 stroke-[3]" />
+            <span>Bonus Claimed</span>
+          </span>
+        )}
       </div>
     );
   }
@@ -191,16 +224,46 @@ export default function DailyLoopStrip({ userId = null, onLaunch }) {
           })}
         </div>
 
-        {/* Desktop Collapse Button */}
-        <button
-          type="button"
-          onClick={toggleCollapsed}
-          aria-label="Hide Daily Loop"
-          title="Hide Daily Loop"
-          className="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded-lg border border-white/15 bg-slate-950/70 text-slate-400 hover:text-white hover:border-white/30 transition-colors shrink-0 cursor-pointer"
-        >
-          <X className="w-3.5 h-3.5" />
-        </button>
+        {/* Completion Bonus Action or Reward Preview + Desktop Collapse Button */}
+        <div className="flex items-center justify-end gap-2 shrink-0">
+          {allCompleted && !bonusClaimed ? (
+            <button
+              type="button"
+              data-testid="daily-loop-claim-bonus-btn"
+              onClick={handleClaimBonus}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-300 to-orange-400 hover:brightness-110 text-slate-950 font-display text-[11px] font-black uppercase tracking-wider shadow-[0_0_20px_rgba(251,191,36,0.5)] ring-1 ring-amber-200/80 transition-all cursor-pointer whitespace-nowrap"
+            >
+              <Gift className="w-3.5 h-3.5 shrink-0" />
+              <span>Claim +250 Coins · +150 XP</span>
+            </button>
+          ) : bonusClaimed ? (
+            <span
+              data-testid="daily-loop-bonus-claimed"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-400/45 text-[10px] font-black uppercase tracking-wider text-emerald-200 whitespace-nowrap"
+            >
+              <Check className="w-3.5 h-3.5 stroke-[3]" />
+              <span>Daily Bonus Claimed</span>
+            </span>
+          ) : (
+            <span
+              title="Complete all 3 steps today to claim +250 PokéCoins, +150 Trainer XP, +3 Ultra Balls & +2 Razz Berries"
+              className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-500/10 border border-amber-400/30 text-[10px] font-bold text-amber-200/90 whitespace-nowrap"
+            >
+              <Gift className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+              <span>3/3: +250 Coins · +3 Ultra Balls</span>
+            </span>
+          )}
+
+          <button
+            type="button"
+            onClick={toggleCollapsed}
+            aria-label="Hide Daily Loop"
+            title="Hide Daily Loop"
+            className="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded-lg border border-white/15 bg-slate-950/70 text-slate-400 hover:text-white hover:border-white/30 transition-colors shrink-0 cursor-pointer"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
     </section>
   );

@@ -49,6 +49,15 @@ export const DAILY_LOOP_STEPS = Object.freeze([
   },
 ]);
 
+export const DAILY_LOOP_BONUS_REWARD = Object.freeze({
+  coins: 250,
+  xp: 150,
+  items: Object.freeze({
+    'ultra-ball': 3,
+    'razz-berry': 2,
+  }),
+});
+
 export function getDailyLoopUtcDayKey(date = new Date()) {
   const y = date.getUTCFullYear();
   const m = String(date.getUTCMonth() + 1).padStart(2, '0');
@@ -62,7 +71,7 @@ function getStorageKey(userId) {
 
 export function readDailyLoopState(userId = null, date = new Date()) {
   const dayKey = getDailyLoopUtcDayKey(date);
-  const empty = { dayKey, completed: {} };
+  const empty = { dayKey, completed: {}, bonusClaimedAt: null };
   if (typeof window === 'undefined') return empty;
   try {
     const raw = window.localStorage.getItem(getStorageKey(userId));
@@ -74,10 +83,16 @@ export function readDailyLoopState(userId = null, date = new Date()) {
     return {
       dayKey,
       completed: { ...parsed.completed },
+      bonusClaimedAt: parsed.bonusClaimedAt || null,
     };
   } catch {
     return empty;
   }
+}
+
+export function isDailyLoopComplete(state) {
+  if (!state || typeof state.completed !== 'object') return false;
+  return DAILY_LOOP_STEPS.every((s) => Boolean(state.completed?.[s.id]));
 }
 
 export function markDailyLoopStepCompleted(stepId, userId = null, date = new Date()) {
@@ -91,6 +106,7 @@ export function markDailyLoopStepCompleted(stepId, userId = null, date = new Dat
       ...current.completed,
       [stepId]: new Date().toISOString(),
     },
+    bonusClaimedAt: current.bonusClaimedAt || null,
   };
 
   if (typeof window !== 'undefined') {
@@ -106,6 +122,43 @@ export function markDailyLoopStepCompleted(stepId, userId = null, date = new Dat
     }
   }
   return next;
+}
+
+export function claimDailyLoopBonus(userId = null, date = new Date()) {
+  const current = readDailyLoopState(userId, date);
+  if (!isDailyLoopComplete(current)) {
+    return { claimed: false, alreadyClaimed: false, incomplete: true, state: current, reward: null };
+  }
+  if (current.bonusClaimedAt) {
+    return { claimed: false, alreadyClaimed: true, incomplete: false, state: current, reward: null };
+  }
+
+  const next = {
+    dayKey: current.dayKey,
+    completed: { ...current.completed },
+    bonusClaimedAt: new Date().toISOString(),
+  };
+
+  if (typeof window !== 'undefined') {
+    try {
+      window.localStorage.setItem(getStorageKey(userId), JSON.stringify(next));
+      window.dispatchEvent(
+        new CustomEvent(DAILY_LOOP_UPDATED_EVENT, {
+          detail: { userId: userId || 'guest', bonusClaimed: true, state: next },
+        })
+      );
+    } catch {
+      // Ignore quota errors
+    }
+  }
+
+  return {
+    claimed: true,
+    alreadyClaimed: false,
+    incomplete: false,
+    state: next,
+    reward: DAILY_LOOP_BONUS_REWARD,
+  };
 }
 
 export function readDailyLoopCollapsed() {

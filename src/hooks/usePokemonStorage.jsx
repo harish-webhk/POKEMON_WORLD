@@ -733,7 +733,7 @@ export function PokemonStorageProvider({ children }) {
       }
       return normalized;
     },
-    [registerSpeciesInDex, adjustPokeCoins]
+    [registerSpeciesInDex, adjustPokeCoins, isRegistered, user?.id]
   );
 
   const addCaughtPokemon = useCallback(

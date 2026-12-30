@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -6,7 +6,9 @@ import {
   getDailySpotlightBoss,
 } from '../src/data/dailyRaidBoard.ts';
 import {
+  DAILY_LOOP_BONUS_REWARD,
   DAILY_LOOP_STEPS,
+  claimDailyLoopBonus,
   markDailyLoopStepCompleted,
   readDailyLoopState,
 } from '../src/utils/dailyLoopTracker.js';
@@ -61,9 +63,19 @@ describe('Homepage UI Fixes, 1,025 Dex Counter & Fan-Project Disclaimer', () => 
 
 describe('Daily Loop Onboarding Strip & Cross-Mode Shared Economy', () => {
   beforeEach(() => {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      window.localStorage.clear();
-    }
+    const store = new Map();
+    vi.stubGlobal('window', {
+      localStorage: {
+        getItem: (k) => (store.has(k) ? store.get(k) : null),
+        setItem: (k, v) => store.set(k, String(v)),
+        clear: () => store.clear(),
+      },
+      dispatchEvent: () => true,
+    });
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
   });
 
   it('defines the 3 core Daily Loop steps and tracks daily completion per user', () => {
@@ -80,6 +92,41 @@ describe('Daily Loop Onboarding Strip & Cross-Mode Shared Economy', () => {
 
     const after = markDailyLoopStepCompleted('step_1_collect', 'trainer-1', day);
     expect(Boolean(after.completed.step_1_collect)).toBe(true);
+
+    // Cannot claim bonus before 3/3
+    const premature = claimDailyLoopBonus('trainer-1', day);
+    expect(premature.claimed).toBe(false);
+    expect(premature.incomplete).toBe(true);
+
+    // Complete steps 2 & 3 -> claim once idempotently
+    markDailyLoopStepCompleted('step_2_squad', 'trainer-1', day);
+    markDailyLoopStepCompleted('step_3_battle', 'trainer-1', day);
+    const firstClaim = claimDailyLoopBonus('trainer-1', day);
+    expect(firstClaim.claimed).toBe(true);
+    expect(firstClaim.reward).toEqual(DAILY_LOOP_BONUS_REWARD);
+    expect(firstClaim.reward.coins).toBe(250);
+    expect(firstClaim.reward.xp).toBe(150);
+    expect(firstClaim.reward.items['ultra-ball']).toBe(3);
+    expect(firstClaim.reward.items['razz-berry']).toBe(2);
+
+    // Second claim on same UTC day is blocked
+    const secondClaim = claimDailyLoopBonus('trainer-1', day);
+    expect(secondClaim.claimed).toBe(false);
+    expect(secondClaim.alreadyClaimed).toBe(true);
+  });
+
+  it('tracks Step 1 (Catch or Pull) reliably on both PokéPacks Supabase RPC and PokéCatch signed-in paths', () => {
+    const packsSrc = fs.readFileSync(
+      path.resolve(process.cwd(), 'src/services/pokepacksService.js'),
+      'utf8'
+    );
+    expect(packsSrc).toContain("markDailyLoopStepCompleted('step_1_collect', isRegistered && userId ? userId : null)");
+
+    const storageSrc = fs.readFileSync(
+      path.resolve(process.cwd(), 'src/hooks/usePokemonStorage.jsx'),
+      'utf8'
+    );
+    expect(storageSrc).toContain('[registerSpeciesInDex, adjustPokeCoins, isRegistered, user?.id]');
   });
 
   it('computes PokéCoins + Trainer Bag item drops for Puzzles, Trivia & Battles with crisp reward toast copy', () => {

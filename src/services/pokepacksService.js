@@ -499,6 +499,8 @@ export async function openBoosterPack({
           })
         );
         recordRecentPulledPokemonIds(pulls.map((p) => p.card?.pokemon_id));
+        markDailyLoopStepCompleted('step_1_collect', isRegistered && userId ? userId : null);
+        trackModeEvent('pack_opened', packSlug || 'pokepacks');
         return {
           source: 'supabase',
           openingId: data.opening_id,

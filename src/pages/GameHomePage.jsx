@@ -1,4 +1,5 @@
-import { lazy, Suspense, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import confetti from 'canvas-confetti';
 import {
   Bell,
   BookOpen,
@@ -41,6 +42,11 @@ import { prefetchRoute } from '../lib/routePrefetch.ts';
 import { playSound } from '../services/soundManager.js';
 import MascotImage from '../components/home/mascots/MascotImage.jsx';
 import DailyLoopStrip from '../components/home/DailyLoopStrip.jsx';
+import {
+  DAILY_LOOP_STEPS,
+  DAILY_LOOP_UPDATED_EVENT,
+  readDailyLoopState,
+} from '../utils/dailyLoopTracker.js';
 import { openFeedbackModal } from '../components/FeedbackReportModal.tsx';
 
 const HubSettingsCompanionModal = lazy(() =>
@@ -563,8 +569,9 @@ export default function GameHomePage({ onNavigate }) {
     pokecoins = 0,
     uniqueSpeciesCount = 0,
     caughtList = [],
+    grantCrossModeReward,
   } = usePokemonStorage();
-  const { bundle } = useProgression();
+  const { bundle, submitMatchResult } = useProgression();
   const { isAdmin } = useProPass();
   const { unreadCount: unreadChatCount } = useUnreadChatCount({
     userId: user?.id || null,
@@ -595,8 +602,67 @@ export default function GameHomePage({ onNavigate }) {
   const xpPct = Math.min(100, Math.max(8, Math.round((xpIntoLevel / xpForNext) * 100)));
   const totalXp = Number(bundle?.progression?.totalXp || 0);
 
+  const [dailyLoopCompletedCount, setDailyLoopCompletedCount] = useState(() => {
+    const st = readDailyLoopState(user?.id || null);
+    return DAILY_LOOP_STEPS.filter((s) => Boolean(st.completed?.[s.id])).length;
+  });
+
+  useEffect(() => {
+    const syncLoopCount = () => {
+      const st = readDailyLoopState(user?.id || null);
+      setDailyLoopCompletedCount(
+        DAILY_LOOP_STEPS.filter((s) => Boolean(st.completed?.[s.id])).length
+      );
+    };
+    syncLoopCount();
+    if (typeof window === 'undefined') return undefined;
+    window.addEventListener(DAILY_LOOP_UPDATED_EVENT, syncLoopCount);
+    window.addEventListener('storage', syncLoopCount);
+    return () => {
+      window.removeEventListener(DAILY_LOOP_UPDATED_EVENT, syncLoopCount);
+      window.removeEventListener('storage', syncLoopCount);
+    };
+  }, [user?.id]);
+
+  const handleClaimDailyLoopBonus = (reward) => {
+    const coins = Number(reward?.coins || 250);
+    const xp = Number(reward?.xp || 150);
+    const items = reward?.items || { 'ultra-ball': 3, 'razz-berry': 2 };
+
+    grantCrossModeReward?.({
+      coins,
+      xp,
+      items,
+      title: 'Daily Loop 3/3 Bonus Claimed!',
+    });
+
+    if (typeof submitMatchResult === 'function') {
+      const todayKey = new Date().toISOString().slice(0, 10);
+      submitMatchResult({
+        matchId: `daily-loop-bonus-${todayKey}`,
+        gameMode: 'daily_loop',
+        outcome: 'win',
+        xpOverride: xp,
+      }).catch(() => {});
+    }
+
+    try {
+      confetti({
+        particleCount: 55,
+        spread: 68,
+        origin: { y: 0.25 },
+        colors: ['#fbbf24', '#22d3ee', '#34d399', '#f472b6'],
+      });
+    } catch {
+      // Ignore headless/SSR canvas-confetti errors
+    }
+  };
+
   const dailyMissions = Array.isArray(bundle?.dailyMissions) ? bundle.dailyMissions : [];
-  const dailyDone = dailyMissions.filter((m) => m?.completed || m?.claimed).length;
+  const dailyDone = Math.max(
+    dailyMissions.filter((m) => m?.completed || m?.claimed).length,
+    dailyLoopCompletedCount
+  );
   const dailyTotal = Math.max(3, dailyMissions.length || 3);
   const dnaCrystals = useMemo(
     () => 1420 + caughtList.length * 5,
@@ -814,7 +880,11 @@ export default function GameHomePage({ onNavigate }) {
         </header>
 
         <div className="hidden md:flex md:flex-col md:gap-7 w-full max-w-[1680px] mx-auto">
-          <DailyLoopStrip userId={user?.id || null} onLaunch={launch} />
+          <DailyLoopStrip
+            userId={user?.id || null}
+            onLaunch={launch}
+            onClaimBonus={handleClaimDailyLoopBonus}
+          />
           <SplitHero onLaunch={launch} />
           <CategoryRow
             title="⚔ BATTLE ARENA & CO-OP RAIDS"
@@ -843,7 +913,11 @@ export default function GameHomePage({ onNavigate }) {
         </div>
         {/* Mobile Daily Loop Strip */}
         <div className="md:hidden">
-          <DailyLoopStrip userId={user?.id || null} onLaunch={launch} />
+          <DailyLoopStrip
+            userId={user?.id || null}
+            onLaunch={launch}
+            onClaimBonus={handleClaimDailyLoopBonus}
+          />
         </div>
 
         {/* FEATURED SPOTLIGHT ROW (12 cols: 6 + 3 + 3) */}
