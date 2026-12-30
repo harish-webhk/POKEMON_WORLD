@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Music, Play, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import { Music, Play, Sparkles, Volume2, VolumeX } from 'lucide-react';
 import { useAudioSettings } from '../hooks/useAudioSettings.ts';
 import { playSfx } from '../lib/audioEngine.ts';
 
@@ -84,23 +84,18 @@ export default function AudioControls({
             playSfx('sfx-ui-select', { forceGesture: true });
             setDropdownOpen((prev) => !prev);
           }}
-          className={`inline-flex items-center justify-center gap-2 min-h-[40px] px-3.5 py-2 rounded-xl backdrop-blur-md border font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
+          className={`inline-flex items-center justify-center gap-2 min-h-[38px] px-3.5 py-1.5 rounded-xl backdrop-blur-md border font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
             dropdownOpen
-              ? 'bg-slate-900/90 border-cyan-400/55 text-white shadow-[0_0_18px_rgba(34,211,238,0.18)]'
-              : 'bg-slate-900/55 hover:bg-slate-800/70 border-white/15 hover:border-white/30 text-slate-200'
+              ? 'bg-slate-900/95 border-cyan-400/55 text-white shadow-[0_0_18px_rgba(34,211,238,0.2)]'
+              : 'bg-[#162033]/85 hover:bg-slate-800/90 border-white/15 hover:border-cyan-300/40 text-slate-200'
           }`}
         >
           <Music
             className={`w-3.5 h-3.5 shrink-0 ${
-              musicActiveVisual || sfxEnabled ? 'text-slate-200' : 'text-slate-500'
+              musicActiveVisual || sfxEnabled ? 'text-fuchsia-300' : 'text-slate-500'
             }`}
           />
           <span>MUSIC &amp; SFX</span>
-          <ChevronDown
-            className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
-              dropdownOpen ? 'rotate-180 text-cyan-300' : ''
-            }`}
-          />
         </button>
 
         {dropdownOpen && (
