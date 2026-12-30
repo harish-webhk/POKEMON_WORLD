@@ -21,6 +21,7 @@ import { useAuth } from '../hooks/useAuth.jsx';
 import { useProgression } from '../hooks/useProgression.jsx';
 import { playSound } from '../services/soundManager.js';
 import GlobalSoundControl from './GlobalSoundControl.jsx';
+import PokeDropInCrest from './PokeDropInCrest.tsx';
 import TradeNotificationBell from './exchange/TradeNotificationBell.jsx';
 
 const AUCTION_ROUTES = new Set(['auction-hub', 'auction', 'lobby']);
@@ -179,17 +180,13 @@ export default function Navbar({
           onClick={() => handleNavClick(() => onNavigate('home'))}
           className="flex items-center gap-2.5 text-left cursor-pointer group shrink-0"
         >
-          <img
-            src="/images/poke-legends-mark.png"
-            alt="PokéDropIn"
-            width="38"
-            height="44"
-            decoding="async"
-            className="h-10 w-auto object-contain shrink-0 select-none drop-shadow-[0_0_10px_rgba(32,230,240,0.26)] transition-transform duration-200 group-hover:scale-105"
+          <PokeDropInCrest
+            title="PokéDropIn"
+            className="h-10 w-9 drop-shadow-[0_0_10px_rgba(34,211,238,0.34)] transition-transform duration-200 group-hover:scale-105"
           />
           <div className="leading-tight">
             <span className="block font-display text-sm sm:text-base font-extrabold tracking-tight text-slate-50">
-              {currentRoute === 'home' ? 'POKÉDROPIN' : 'PokéDropIn'}
+              PokéDropIn
             </span>
             <span className="hidden sm:block text-[9px] font-bold uppercase tracking-[0.18em] text-cyan-300/80">
               Draft · Raid · 3D

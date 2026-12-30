@@ -298,7 +298,7 @@ export async function startDonationCheckout({
         key: keyId,
         amount: orderData.amount || cleanAmount * 100,
         currency: orderData.currency || 'INR',
-        name: 'Pokémon Legends',
+        name: 'PokéDropIn',
         description: `Voluntary Support Donation (₹${cleanAmount})`,
         order_id: resolvedOrderId,
         method: {

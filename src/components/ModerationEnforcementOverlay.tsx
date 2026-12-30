@@ -8,7 +8,7 @@ import {
 } from '../lib/moderationService.ts';
 import { playSfx } from '../lib/audioEngine.ts';
 
-const SUPPORT_EMAIL = 'support@pokemonlegends.app';
+const SUPPORT_EMAIL = 'support@pokedropin.com';
 
 /**
  * Enforces active account suspensions/bans (full-screen lock) and displays

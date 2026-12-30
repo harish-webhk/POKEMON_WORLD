@@ -53,9 +53,9 @@ describe('Collapsible Esports Sidebar Navigation', () => {
     expect(html).toContain('data-testid="sidebar-toggle-btn"');
     expect(html).toContain('aria-expanded="true"');
     expect(html).toContain('aria-label="Collapse sidebar navigation"');
-    expect(html).toContain('poke-legends-logo.png');
+    expect(html).toContain('data-testid="pokedropin-crest-svg"');
     expect(html).toContain('POKÉ');
-    expect(html).toContain('DRAFT');
+    expect(html).toContain('DROPIN');
     expect(html).toContain('POKÉDRAFT · ARENA');
 
     for (const item of ESPORTS_SIDEBAR_ITEMS) {
@@ -93,9 +93,9 @@ describe('Collapsible Esports Sidebar Navigation', () => {
     expect(html).toContain('aria-label="Expand sidebar navigation"');
     expect(html).toContain('title="Expand sidebar"');
 
-    // Compact transparent crest emblem in place of expanded logo inside desktop rail
-    expect(html).toContain('poke-legends-mark.png');
-    expect(html).toContain('Poké Legends');
+    // Compact text-free SVG crest emblem in place of expanded lockup inside desktop rail
+    expect(html).toContain('data-testid="pokedropin-crest-svg"');
+    expect(html).toContain('PokéDropIn');
 
     // Every navigation icon keeps aria-label, title tooltip, and active indicator
     for (const item of ESPORTS_SIDEBAR_ITEMS) {
@@ -166,9 +166,9 @@ describe('Collapsible Esports Sidebar Navigation', () => {
     expect(sidebarSource).toContain('setMobileMenuOpen(false)');
 
     const navbarSource = readFileSync(resolve(process.cwd(), 'src/components/Navbar.jsx'), 'utf8');
-    expect(navbarSource).toContain('/images/poke-legends-mark.png');
+    expect(navbarSource).toContain('PokeDropInCrest');
 
     const indexHtml = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8');
-    expect(indexHtml).toContain('/images/poke-legends-mark.png');
+    expect(indexHtml).toContain('/icons/pokedropin-crest.svg');
   });
 });

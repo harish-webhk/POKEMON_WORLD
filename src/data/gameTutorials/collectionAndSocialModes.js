@@ -386,7 +386,7 @@ export const COLLECTION_AND_SOCIAL_TUTORIALS = {
         shortLabel: 'Rules',
         phaseLabel: 'UNDERSTAND THE RULES',
         title: 'Where Your Active Squad Appears',
-        callout: 'Connected Across Pokémon Legends',
+        callout: 'Connected Across PokéDropIn',
         image: '/images/card-draft-squad.jpg',
         description:
           'Your 6-Pokémon Active Squad is automatically showcased on your public Trainer Profile and Community Hub, and can be deployed in 1 click inside Arena 3D and Gym Gauntlet!',

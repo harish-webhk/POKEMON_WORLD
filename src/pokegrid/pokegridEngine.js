@@ -786,7 +786,7 @@ export function buildShareableGridText({
   const lines = [];
   const header =
     mode === 'daily' && puzzle?.dateKey
-      ? `Pokémon Legends • PokéGrid Daily (${puzzle.dateKey})`
+      ? `PokéDropIn • PokéGrid Daily (${puzzle.dateKey})`
       : `PokéDropIn • PokéGrid (${String(puzzle?.difficulty || 'tactical').toUpperCase()})`;
   lines.push(header);
   lines.push(`Score: ${solvedCount}/9 • Rarity: ${rarityScore} • Guesses: ${guessesUsed}/${MAX_GRID_GUESSES}`);

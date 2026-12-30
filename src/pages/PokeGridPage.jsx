@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import AudioControls from '../components/AudioControls.tsx';
 import BackButton from '../components/BackButton.jsx';
+import PokeDropInCrest from '../components/PokeDropInCrest.tsx';
 import HowItWorksButton from '../components/tutorials/HowItWorksButton.jsx';
 import {
   ColumnConditionHeader,
@@ -1284,10 +1285,9 @@ export default function PokeGridPage({ onNavigate }) {
         <header className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           {/* Left Branding */}
           <div className="flex items-center gap-3.5 min-w-0">
-            <img
-              src="/images/poke-legends-mark.png"
-              alt="PokéDropIn"
-              className="w-11 h-12 sm:w-12 sm:h-14 object-contain shrink-0 drop-shadow-[0_0_16px_rgba(250,204,21,0.35)]"
+            <PokeDropInCrest
+              title="PokéDropIn"
+              className="w-11 h-12 sm:w-12 sm:h-14 shrink-0 drop-shadow-[0_0_16px_rgba(34,211,238,0.38)]"
             />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2.5">

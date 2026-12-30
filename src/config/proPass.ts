@@ -3,7 +3,7 @@ export const UPI_ID = 'harishnarayanan626@okicici';
 export const PRO_PASS_PRICE_INR = 49;
 export const QR_IMAGE_PATH = '/images/upi-qr-harish.jpeg';
 export const UPI_DEEP_LINK =
-  'upi://pay?pa=harishnarayanan626@okicici&pn=Harish%20Builds&am=49&cu=INR&tn=PokeLegends%20Voluntary%20Support%20Donation';
+  'upi://pay?pa=harishnarayanan626@okicici&pn=Harish%20Builds&am=49&cu=INR&tn=PokeDropIn%20Voluntary%20Support%20Donation';
 
 export function normalizeUtrNumber(raw: string): string {
   return String(raw || '').replace(/[^0-9]/g, '').slice(0, 12);

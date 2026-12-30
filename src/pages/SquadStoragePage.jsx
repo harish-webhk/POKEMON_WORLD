@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import BackButton from '../components/BackButton.jsx';
 import HowItWorksButton from '../components/tutorials/HowItWorksButton.jsx';
+import PokeDropInCrest from '../components/PokeDropInCrest.tsx';
 import CatchMiniPokedex from '../components/squad/CatchMiniPokedex.jsx';
 import PokemonModifyModal from '../components/squad/PokemonModifyModal.jsx';
 import SquadVsSquadModal from '../components/squad/SquadVsSquadModal.jsx';
@@ -351,10 +352,9 @@ export default function SquadStoragePage({ onNavigate }) {
         <header className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#0d1422]/55 backdrop-blur-md px-5 py-3.5 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
           <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
             <div className="flex items-center gap-3 min-w-0">
-              <img
-                src="/images/poke-legends-mark.png"
-                alt="Poké Legends"
-                className="w-10 h-11 object-contain drop-shadow-[0_0_12px_rgba(251,191,36,0.35)] shrink-0"
+              <PokeDropInCrest
+                title="PokéDropIn"
+                className="w-10 h-11 drop-shadow-[0_0_12px_rgba(34,211,238,0.38)] shrink-0"
               />
               <div className="min-w-0">
                 <h1

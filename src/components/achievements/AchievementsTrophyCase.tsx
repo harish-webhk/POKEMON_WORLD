@@ -408,7 +408,7 @@ export default function AchievementsTrophyCase({
           <div className="rounded-2xl bg-[#070d1c]/70 border border-white/10 p-8 text-center space-y-2">
             <Award className="w-8 h-8 text-slate-500 mx-auto" />
             <p className="text-xs text-slate-300">
-              No medals match this filter yet. Play matches and explore Poké Legends to unlock more crests!
+              No medals match this filter yet. Play matches and explore PokéDropIn to unlock more crests!
             </p>
           </div>
         ) : (

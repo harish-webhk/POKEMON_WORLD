@@ -276,7 +276,7 @@ export default function PokeTradingCard({
   return (
     <div className="relative inline-flex flex-col items-center p-2.5 rounded-2xl bg-gradient-to-b from-slate-200/20 via-white/10 to-slate-300/15 border border-white/30 shadow-[0_14px_38px_rgba(0,0,0,0.52),0_0_32px_rgba(251,191,36,0.26),inset_0_1px_1px_rgba(255,255,255,0.45)] backdrop-blur-md">
       <div className="w-full flex items-center justify-between px-2 pb-1.5 text-[8px] font-mono font-bold uppercase tracking-widest text-amber-200/90">
-        <span>LEGENDS VAULT · GEM 10</span>
+        <span>POKÉDROPIN VAULT · GEM 10</span>
         <span>{card.card_number}</span>
       </div>
       {cardBody}

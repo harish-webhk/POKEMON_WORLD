@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { playSfx } from '../lib/audioEngine.ts';
 
-const SUPPORT_EMAIL = 'support@pokemonlegends.app';
+const SUPPORT_EMAIL = 'support@pokedropin.com';
 
 export default function PrivacyPolicyPage({
   onNavigate,

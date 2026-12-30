@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { useProPass } from '../context/ProPassContext.tsx';
 import AudioControls from '../components/AudioControls.tsx';
+import PokeDropInCrest from '../components/PokeDropInCrest.tsx';
 import PointerCompanion, {
   getSavedCompanionSettings,
   saveCompanionSettings,
@@ -692,10 +693,9 @@ export default function GameHomePage({ onNavigate }) {
         {/* Left: Crest + Welcome + Level/XP + Rapid Filter Pills */}
         <div className="flex flex-wrap items-center gap-3 min-w-0 pr-10 md:pr-0">
           <div className="flex items-center gap-2.5">
-            <img
-              src="/images/poke-legends-mark.png"
-              alt="PokéDropIn"
-              className="w-9 h-10 object-contain drop-shadow-[0_0_12px_rgba(251,191,36,0.4)] shrink-0"
+            <PokeDropInCrest
+              title="PokéDropIn"
+              className="w-9 h-10 drop-shadow-[0_0_12px_rgba(34,211,238,0.4)] shrink-0"
             />
             <div className="min-w-0">
               <div className="text-[9px] font-black uppercase tracking-[0.22em] text-amber-300/90 leading-none">

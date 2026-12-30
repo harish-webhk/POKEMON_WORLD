@@ -28,6 +28,7 @@ import { useAuth } from '../hooks/useAuth.jsx';
 import { usePokemonStorage } from '../hooks/usePokemonStorage.jsx';
 import { useProgression } from '../hooks/useProgression.jsx';
 import { useSidebarState } from '../hooks/useSidebarState.js';
+import PokeDropInCrest from './PokeDropInCrest.tsx';
 import { playSound } from '../services/soundManager.js';
 import GlobalSoundControl from './GlobalSoundControl.jsx';
 import TradeNotificationBell from './exchange/TradeNotificationBell.jsx';
@@ -149,26 +150,23 @@ export default function EsportsSidebar({
               }`}
             >
               {isCollapsed ? (
-                <img
-                  src="/images/poke-legends-mark.png"
-                  alt="PokéDropIn"
-                  width="44"
-                  height="51"
-                  decoding="async"
-                  className="w-10 h-auto object-contain select-none transition-transform duration-200 group-hover:scale-105 drop-shadow-[0_0_10px_rgba(32,230,240,0.28)]"
+                <PokeDropInCrest
+                  title="PokéDropIn"
+                  className="w-9 h-10 transition-transform duration-200 group-hover:scale-105 drop-shadow-[0_0_10px_rgba(34,211,238,0.34)]"
                 />
               ) : (
-                <>
-                  <img
-                    src="/images/poke-legends-logo.png"
-                    alt="PokéDropIn — Draft · Raid · 3D"
-                    width="112"
-                    height="129"
-                    decoding="async"
-                    className="w-[108px] h-auto object-contain select-none transition-transform duration-200 group-hover:scale-[1.03] drop-shadow-[0_0_14px_rgba(32,230,240,0.24)]"
+                <div className="flex flex-col items-center gap-1.5">
+                  <PokeDropInCrest
+                    title="PokéDropIn — Draft · Raid · 3D"
+                    className="w-12 h-14 transition-transform duration-200 group-hover:scale-[1.04] drop-shadow-[0_0_14px_rgba(34,211,238,0.32)]"
                   />
-                  <span className="sr-only">POKÉDROPIN — POKÉDRAFT · ARENA</span>
-                </>
+                  <span className="font-display text-sm font-black uppercase tracking-tight text-white leading-none">
+                    POKÉ<span className="text-amber-300">DROPIN</span>
+                  </span>
+                  <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-cyan-300/80">
+                    POKÉDRAFT · ARENA
+                  </span>
+                </div>
               )}
             </button>
           </div>
@@ -324,19 +322,15 @@ export default function EsportsSidebar({
         <button
           type="button"
           onClick={() => handleNav('home')}
-          aria-label="Poké Legends Home"
+          aria-label="PokéDropIn Home"
           className="inline-flex items-center gap-2 cursor-pointer group shrink-0"
         >
-          <img
-            src="/images/poke-legends-mark.png"
-            alt="Poké Legends"
-            width="36"
-            height="41"
-            decoding="async"
-            className="h-9 w-auto object-contain select-none drop-shadow-[0_0_8px_rgba(32,230,240,0.24)] transition-transform duration-200 group-hover:scale-105"
+          <PokeDropInCrest
+            title="PokéDropIn"
+            className="h-9 w-8 drop-shadow-[0_0_8px_rgba(34,211,238,0.3)] transition-transform duration-200 group-hover:scale-105"
           />
           <span className="hidden sm:inline font-display text-sm font-black uppercase tracking-tight text-white">
-            POKÉ <span className="text-amber-300">LEGENDS</span>
+            POKÉ<span className="text-amber-300">DROPIN</span>
           </span>
         </button>
 
