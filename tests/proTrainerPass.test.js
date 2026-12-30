@@ -76,7 +76,8 @@ describe('Pokémon Legends — 100% Free Edition + Voluntary Donation (/donate) 
     // All modes remain openly accessible
     expect(homeHtml).toContain('POKÉDRAFT // COMPETITIVE');
     expect(homeHtml).toContain('POKÉAUCTION // LIVE BIDDING');
-    expect(homeHtml).toContain('TRAINER PROFILE');
+    expect(homeHtml).toContain('data-testid="home-trainer-profile-btn"');
+    expect(homeHtml).toContain('MUSIC &amp; SFX');
     expect(homeHtml).toContain('FRIENDS HUB');
     expect(homeHtml).toContain('SETTINGS');
     expect(homeHtml).not.toContain('COMMUNITY HUB');
