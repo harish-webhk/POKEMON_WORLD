@@ -1,9 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Music, Play, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import React from 'react';
+import { Music, Play, Sparkles, Volume2, VolumeX } from 'lucide-react';
 import { useAudioSettings } from '../hooks/useAudioSettings.ts';
 import { playSfx } from '../lib/audioEngine.ts';
 
-export type AudioControlsVariant = 'header' | 'dropdown' | 'compact' | 'settings';
+export type AudioControlsVariant = 'header' | 'compact' | 'settings';
 
 export interface AudioControlsProps {
   variant?: AudioControlsVariant;
@@ -43,133 +43,6 @@ export default function AudioControls({
     setMusicVolume,
     setSfxVolume,
   } = useAudioSettings();
-
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    if (variant !== 'dropdown' || !dropdownOpen) return;
-    const handlePointerDown = (event: PointerEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setDropdownOpen(false);
-      }
-    };
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setDropdownOpen(false);
-    };
-    document.addEventListener('pointerdown', handlePointerDown);
-    document.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('pointerdown', handlePointerDown);
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [variant, dropdownOpen]);
-
-  if (variant === 'dropdown') {
-    const musicActiveVisual = musicEnabled && !bgmSuppressed;
-    return (
-      <div
-        ref={dropdownRef}
-        data-testid="audio-controls"
-        data-variant="dropdown"
-        className={`relative shrink-0 ${className}`}
-      >
-        <button
-          type="button"
-          data-testid="audio-dropdown-trigger"
-          aria-haspopup="true"
-          aria-expanded={dropdownOpen}
-          aria-label="Music and SFX controls"
-          onClick={() => {
-            playSfx('sfx-ui-select', { forceGesture: true });
-            setDropdownOpen((prev) => !prev);
-          }}
-          className={`inline-flex items-center justify-center gap-2 min-h-[40px] px-3.5 py-2 rounded-xl backdrop-blur-md border font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
-            dropdownOpen
-              ? 'bg-slate-900/90 border-cyan-400/55 text-white shadow-[0_0_18px_rgba(34,211,238,0.18)]'
-              : 'bg-slate-900/55 hover:bg-slate-800/70 border-white/15 hover:border-white/30 text-slate-200'
-          }`}
-        >
-          <Music
-            className={`w-3.5 h-3.5 shrink-0 ${
-              musicActiveVisual || sfxEnabled ? 'text-slate-200' : 'text-slate-500'
-            }`}
-          />
-          <span>MUSIC &amp; SFX</span>
-          <ChevronDown
-            className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
-              dropdownOpen ? 'rotate-180 text-cyan-300' : ''
-            }`}
-          />
-        </button>
-
-        {dropdownOpen && (
-          <div
-            role="menu"
-            data-testid="audio-dropdown-menu"
-            aria-label="Music and SFX toggles"
-            className="absolute right-0 top-[calc(100%+8px)] z-50 w-44 rounded-xl bg-[#0d1422]/95 backdrop-blur-xl border border-white/15 ring-1 ring-inset ring-white/10 p-2 shadow-[0_18px_44px_rgba(0,0,0,0.72)] space-y-1.5"
-          >
-            {/* Music Row */}
-            <div className="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg hover:bg-white/[0.04] transition-colors">
-              <span className="inline-flex items-center gap-2 text-xs font-semibold text-slate-200">
-                <Music className="w-3.5 h-3.5 text-slate-300 shrink-0" />
-                <span>Music</span>
-              </span>
-              <button
-                type="button"
-                role="switch"
-                data-testid="audio-toggle-music"
-                data-music-enabled={musicEnabled ? 'true' : 'false'}
-                aria-checked={musicEnabled}
-                aria-label="Toggle background music"
-                onClick={toggleMusic}
-                className={`relative inline-flex items-center w-9 h-5 rounded-full p-0.5 transition-colors cursor-pointer shrink-0 ${
-                  musicEnabled ? 'bg-cyan-400/85' : 'bg-slate-600/80'
-                }`}
-              >
-                <span
-                  className={`block w-4 h-4 rounded-full bg-white shadow transition-transform duration-200 ${
-                    musicEnabled ? 'translate-x-4' : 'translate-x-0'
-                  }`}
-                />
-              </button>
-            </div>
-
-            {/* SFX Row */}
-            <div className="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg hover:bg-white/[0.04] transition-colors">
-              <span className="inline-flex items-center gap-2 text-xs font-semibold text-slate-200">
-                {sfxEnabled ? (
-                  <Volume2 className="w-3.5 h-3.5 text-slate-300 shrink-0" />
-                ) : (
-                  <VolumeX className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                )}
-                <span>SFX</span>
-              </span>
-              <button
-                type="button"
-                role="switch"
-                data-testid="audio-toggle-sfx"
-                data-sfx-enabled={sfxEnabled ? 'true' : 'false'}
-                aria-checked={sfxEnabled}
-                aria-label="Toggle sound effects"
-                onClick={toggleSfx}
-                className={`relative inline-flex items-center w-9 h-5 rounded-full p-0.5 transition-colors cursor-pointer shrink-0 ${
-                  sfxEnabled ? 'bg-cyan-400/85' : 'bg-slate-600/80'
-                }`}
-              >
-                <span
-                  className={`block w-4 h-4 rounded-full bg-white shadow transition-transform duration-200 ${
-                    sfxEnabled ? 'translate-x-4' : 'translate-x-0'
-                  }`}
-                />
-              </button>
-            </div>
-          </div>
-        )}
-      </div>
-    );
-  }
 
   if (variant === 'settings') {
     const masterPct = Math.round(masterVolume * 100);
