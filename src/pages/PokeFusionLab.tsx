@@ -355,7 +355,7 @@ export default function PokeFusionLab({ typeMatrix, onNavigate }: PokeFusionLabP
 
   return (
     <main
-      className="relative isolate min-h-dvh bg-transparent text-slate-100 pl-mobile-nav-clearance overflow-x-hidden"
+      className="relative isolate min-h-dvh bg-transparent text-slate-100 pl-mobile-nav-clearance overflow-x-clip"
       data-generating-art={isGeneratingArt ? 'true' : 'false'}
       data-lab-phase={phase}
     >

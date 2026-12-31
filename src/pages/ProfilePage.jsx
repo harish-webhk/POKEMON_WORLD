@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   DoorOpen,
   Hash,
+  History,
   KeyRound,
   Loader2,
   LogIn,
@@ -36,6 +37,7 @@ import AchievementMedal, {
 } from '../components/achievements/AchievementMedal.tsx';
 import PublicActiveSquadCard from '../components/squad/PublicActiveSquadCard.jsx';
 import SquadVsSquadModal from '../components/squad/SquadVsSquadModal.jsx';
+import DraftHistoryPanel from '../components/draft/DraftHistoryPanel.jsx';
 import PokeTradingCard from '../components/pokepacks/PokeTradingCard.jsx';
 import { fetchTrainerGymBadges } from '../services/gauntletService.js';
 import { fetchProfileFeaturedCard } from '../services/pokepacksService.js';
@@ -79,6 +81,7 @@ export default function ProfilePage({ onNavigate }) {
   const trainerCharacter = useTrainerCharacter();
   const outfitSummary = summarizeTrainerOutfit(trainerCharacter.config);
   const [squadBattleOpen, setSquadBattleOpen] = useState(false);
+  const [showDraftHistory, setShowDraftHistory] = useState(false);
   const [stats, setStats] = useState(null);
   const [statsLoading, setStatsLoading] = useState(true);
   const [importingGuest, setImportingGuest] = useState(false);
@@ -211,18 +214,18 @@ export default function ProfilePage({ onNavigate }) {
         <div className="profile-backdrop" aria-hidden="true" />
         <div className="profile-vignette" aria-hidden="true" />
 
-        <div className="profile-content max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-          <div className="flex items-center justify-between gap-3">
+        <div className="profile-content max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-8 space-y-4 sm:space-y-6">
+          <div className="hidden md:flex items-center justify-between gap-3">
             <BackButton fallbackRoute="home" onNavigate={onNavigate} />
           </div>
 
           {/* 12-Column Responsive Split Hero: Glassmorphic Trainer Card (Left) + R3F Dual Pedestal 3D Stage (Right) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
-            <section className="lg:col-span-5 profile-hero profile-hq-card rounded-3xl border border-amber-400/50 bg-[#0A111F]/90 backdrop-blur-md overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.72)] flex flex-col justify-between">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch">
+            <section className="lg:col-span-5 profile-hero profile-hq-card rounded-2xl sm:rounded-3xl border border-amber-400/50 bg-[#0A111F]/90 backdrop-blur-md overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.72)] flex flex-col justify-between">
               <div className="profile-hq-art" aria-hidden="true" />
               <div className="profile-hq-scrim" aria-hidden="true" />
 
-              <div className="relative z-10 p-5 sm:p-6 lg:p-7 flex flex-col justify-between gap-5 h-full">
+              <div className="relative z-10 p-3.5 sm:p-6 lg:p-7 flex flex-col justify-between gap-4 sm:gap-5 h-full">
                 <div className="space-y-5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex flex-wrap items-center gap-2">
@@ -289,14 +292,14 @@ export default function ProfilePage({ onNavigate }) {
                     Playing in Guest Mode. Unlock starters, milestone Pokémon, and partner avatars through Trainer Level progression, or customize your Trainer character appearance anytime.
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={() => onNavigate('character-creator')}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#20E6F0]/15 border border-[#20E6F0]/55 hover:bg-[#20E6F0]/25 text-xs font-black uppercase tracking-wider text-[#20E6F0] cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl bg-[#20E6F0]/15 border border-[#20E6F0]/55 hover:bg-[#20E6F0]/25 text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#20E6F0] cursor-pointer"
                     >
-                      <Sparkles className="w-3.5 h-3.5" />
-                      {trainerCharacter.exists ? 'Character Studio' : 'Create Character'}
+                      <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                      <span className="truncate">{trainerCharacter.exists ? 'Character Studio' : 'Create Character'}</span>
                     </button>
                     <button
                       type="button"
@@ -304,41 +307,55 @@ export default function ProfilePage({ onNavigate }) {
                         resetGuestIdentity();
                         setSavedMessage('Generated a fresh temporary guest session.');
                       }}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700 text-xs font-bold uppercase tracking-wider text-slate-300 hover:text-white cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl bg-slate-900/80 border border-slate-700 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-300 hover:text-white cursor-pointer"
                     >
-                      <RotateCcw className="w-3.5 h-3.5" />
-                      Reset Guest
+                      <RotateCcw className="w-3.5 h-3.5 shrink-0" />
+                      <span>Reset Guest</span>
                     </button>
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-slate-700/50 flex flex-wrap items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('draft-local', 'cpu:normal')}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-xs uppercase tracking-wider shadow-[0_10px_26px_rgba(52,211,153,0.22)] transition-all cursor-pointer"
-                  >
-                    <Play className="w-4 h-4" fill="currentColor" />
-                    Play PokéDraft vs CPU
-                  </button>
+                <div className="pt-3.5 border-t border-slate-700/50 space-y-2">
+                  <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('draft-local', 'cpu:normal')}
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-xs uppercase tracking-wider shadow-[0_10px_26px_rgba(52,211,153,0.22)] transition-all cursor-pointer"
+                    >
+                      <Play className="w-4 h-4" fill="currentColor" />
+                      Play PokéDraft vs CPU
+                    </button>
 
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('register')}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider transition-colors cursor-pointer"
-                  >
-                    <UserPlus className="w-4 h-4" />
-                    Create Permanent Account
-                  </button>
+                    <button
+                      type="button"
+                      data-testid="profile-draft-history-toggle"
+                      onClick={() => setShowDraftHistory((prev) => !prev)}
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/50 text-amber-200 font-black text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                    >
+                      <History className="w-3.5 h-3.5 shrink-0" />
+                      <span>Draft History</span>
+                    </button>
+                  </div>
 
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('login')}
-                    className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#0B111E]/90 border border-slate-700 hover:border-amber-400/55 text-slate-100 font-bold text-xs transition-colors cursor-pointer"
-                  >
-                    <LogIn className="w-4 h-4 text-amber-300" />
-                    Sign In
-                  </button>
+                  <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('register')}
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[11px] sm:text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                    >
+                      <UserPlus className="w-3.5 h-3.5 shrink-0" />
+                      <span className="truncate">Create Account</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('login')}
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl bg-[#0B111E]/90 border border-slate-700 hover:border-amber-400/55 text-slate-100 font-bold text-[11px] sm:text-xs transition-colors cursor-pointer"
+                    >
+                      <LogIn className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                      <span>Sign In</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </section>
@@ -348,6 +365,25 @@ export default function ProfilePage({ onNavigate }) {
               {renderShowcaseSection(true)}
             </div>
           </div>
+
+          {showDraftHistory && (
+            <section className="rounded-2xl bg-[#0C121E]/92 border border-amber-400/35 p-3.5 sm:p-5 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="font-display text-sm sm:text-base font-black uppercase tracking-wider text-white inline-flex items-center gap-2">
+                  <History className="w-4 h-4 text-amber-300" />
+                  Draft History
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setShowDraftHistory(false)}
+                  className="text-xs font-bold text-slate-400 hover:text-white cursor-pointer"
+                >
+                  Hide
+                </button>
+              </div>
+              <DraftHistoryPanel onNavigate={onNavigate} />
+            </section>
+          )}
 
           {savedMessage && (
             <div className="rounded-xl bg-emerald-500/12 border border-emerald-500/35 px-4 py-3 text-xs font-semibold text-emerald-200 flex items-center gap-2">
@@ -656,51 +692,63 @@ export default function ProfilePage({ onNavigate }) {
                 </div>
 
                 {/* Account & Character Studio Controls */}
-                <div className="flex flex-wrap items-center gap-2 pt-1">
+                <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 pt-1">
                   <button
                     type="button"
                     onClick={() => onNavigate('character-creator')}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#20E6F0]/15 border border-[#20E6F0]/55 hover:bg-[#20E6F0]/25 text-xs font-black uppercase tracking-wider text-[#20E6F0] cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl bg-[#20E6F0]/15 border border-[#20E6F0]/55 hover:bg-[#20E6F0]/25 text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#20E6F0] cursor-pointer"
                   >
-                    <Sparkles className="w-3.5 h-3.5" />
-                    {trainerCharacter.exists ? 'Customize Character' : 'Create Character'}
+                    <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">{trainerCharacter.exists ? 'Customize' : 'Create Character'}</span>
                   </button>
                   <button
                     type="button"
                     onClick={handleSignOut}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-500/12 border border-rose-500/35 text-xs font-extrabold uppercase tracking-wider text-rose-200 hover:bg-rose-500/22 transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl bg-rose-500/12 border border-rose-500/35 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-rose-200 hover:bg-rose-500/22 transition-colors cursor-pointer"
                   >
-                    <LogOut className="w-3.5 h-3.5" />
-                    Sign Out
+                    <LogOut className="w-3.5 h-3.5 shrink-0" />
+                    <span>Sign Out</span>
                   </button>
                 </div>
               </div>
 
               {/* Integrated Lobby Action Bar */}
-              <div className="pt-4 border-t border-slate-700/50 flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('create-room')}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider shadow-[0_10px_26px_rgba(245,158,11,0.22)] transition-all cursor-pointer"
-                >
-                  <PlusSquare className="w-4 h-4" />
-                  Create Private Room
-                </button>
+              <div className="pt-3.5 border-t border-slate-700/50 space-y-2">
+                <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('create-room')}
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[11px] sm:text-xs uppercase tracking-wider shadow-[0_10px_26px_rgba(245,158,11,0.22)] transition-all cursor-pointer"
+                  >
+                    <PlusSquare className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">Private Room</span>
+                  </button>
 
-                <button
-                  type="button"
-                  onClick={() => onNavigate('join-room')}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0B111E]/90 border border-slate-700 hover:border-amber-400/55 text-slate-100 font-bold text-xs transition-colors cursor-pointer"
-                >
-                  <KeyRound className="w-4 h-4 text-amber-300" />
-                  Join by Invitation Code
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('join-room')}
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl bg-[#0B111E]/90 border border-slate-700 hover:border-amber-400/55 text-slate-100 font-bold text-[11px] sm:text-xs transition-colors cursor-pointer"
+                  >
+                    <KeyRound className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                    <span className="truncate">Join Code</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-testid="profile-draft-history-toggle"
+                    onClick={() => setShowDraftHistory((prev) => !prev)}
+                    className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/50 text-amber-200 font-black text-[11px] sm:text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                  >
+                    <History className="w-3.5 h-3.5 shrink-0" />
+                    <span>Draft History</span>
+                  </button>
+                </div>
 
                 {stats?.active_room_id && (
                   <button
                     type="button"
                     onClick={() => onNavigate(activeRoomRoute, stats.active_room_id)}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/45 text-emerald-200 font-bold text-xs hover:bg-emerald-500/25 transition-colors cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[40px] rounded-xl bg-emerald-500/15 border border-emerald-400/45 text-emerald-200 font-bold text-xs hover:bg-emerald-500/25 transition-colors cursor-pointer"
                   >
                     <DoorOpen className="w-4 h-4" />
                     <span>
@@ -718,6 +766,25 @@ export default function ProfilePage({ onNavigate }) {
             {renderShowcaseSection(true)}
           </div>
         </div>
+
+        {showDraftHistory && (
+          <section className="rounded-2xl bg-[#0C121E]/92 border border-amber-400/35 p-3.5 sm:p-5 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-display text-sm sm:text-base font-black uppercase tracking-wider text-white inline-flex items-center gap-2">
+                <History className="w-4 h-4 text-amber-300" />
+                Draft History
+              </h2>
+              <button
+                type="button"
+                onClick={() => setShowDraftHistory(false)}
+                className="text-xs font-bold text-slate-400 hover:text-white cursor-pointer"
+              >
+                Hide
+              </button>
+            </div>
+            <DraftHistoryPanel onNavigate={onNavigate} />
+          </section>
+        )}
 
         {pendingGuestMigration && (
           <div className="rounded-xl bg-cyan-500/12 border border-cyan-400/35 px-4 py-3 text-xs text-cyan-100 flex flex-wrap items-center justify-between gap-2">

@@ -997,7 +997,7 @@ export default function Arena2DLiveBattle({
     <div
       ref={containerRef}
       data-testid="arena-3d-live-battle"
-      className="min-h-dvh w-full max-w-[1440px] mx-auto px-2 sm:px-4 py-3 space-y-2.5 bg-transparent overflow-x-hidden"
+      className="min-h-dvh w-full max-w-[1440px] mx-auto px-2 sm:px-4 pt-2 sm:py-3 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-2.5 bg-transparent overflow-x-clip"
     >
       {/* TOP HUD (Frosted Glassmorphism • Softly fades during KO finisher while AudioControls stay accessible) */}
       <div
@@ -1112,7 +1112,9 @@ export default function Arena2DLiveBattle({
             {state.paused ? <Play className="w-3.5 h-3.5 text-emerald-400" /> : <Pause className="w-3.5 h-3.5" />}
             <span className="text-[9px] font-mono-num text-slate-400 hidden sm:inline">SPACE</span>
           </button>
-          <AudioControls variant="compact" iconsOnly />
+          <div className="hidden md:inline-flex">
+            <AudioControls variant="compact" iconsOnly />
+          </div>
           <button
             type="button"
             onClick={() => setShowLog((v) => !v)}

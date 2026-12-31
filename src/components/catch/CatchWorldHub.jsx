@@ -179,7 +179,7 @@ export default function CatchWorldHub({
 
   return (
     <main
-      className="relative isolate min-h-screen w-full flex-1 min-w-0 bg-transparent text-white px-4 sm:px-6 pt-3.5 pb-24 flex flex-col"
+      className="relative isolate min-h-dvh w-full flex-1 min-w-0 bg-transparent text-white px-3.5 sm:px-6 pt-3.5 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-24 flex flex-col"
       data-testid="catch-world-hub"
     >
       <PokeCatchBackdrop />

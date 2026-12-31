@@ -189,7 +189,7 @@ export default function BattlePreparationPage({
   };
 
   return (
-    <div className="relative min-h-[calc(100vh-4.5rem)] overflow-hidden">
+    <div className="relative min-h-[calc(100dvh-4.5rem)] overflow-x-clip">
       {!hideBackdrop && (
         <ArenaHeroBackdrop imageUrl="/images/bg-arena-ensemble.jpg" opacityClass="opacity-[0.22]" />
       )}

@@ -9,7 +9,8 @@ import { world2DTo3D, world3DTo2D } from './Arena3DCoordinateMap.js';
 export class Arena3DCameraController {
   constructor(aspect = 16 / 9) {
     // Extended far plane (850m) cleanly encompasses the 420m twilight skybox dome & distant floating islands
-    this.camera = new THREE.PerspectiveCamera(42, aspect, 0.2, 850);
+    const adaptiveFov = aspect < 1 ? Math.min(62, 42 + (1 - aspect) * 32) : 42;
+    this.camera = new THREE.PerspectiveCamera(adaptiveFov, aspect, 0.2, 850);
     this.camera.position.set(0, 7.2, 13.4);
     this.camera.lookAt(0, 1.0, 0);
 
@@ -28,7 +29,9 @@ export class Arena3DCameraController {
 
   resize(width, height) {
     if (!width || !height) return;
-    this.camera.aspect = width / height;
+    const aspect = width / height;
+    this.camera.aspect = aspect;
+    this.camera.fov = aspect < 1 ? Math.min(62, 42 + (1 - aspect) * 32) : 42;
     this.camera.updateProjectionMatrix();
   }
 

@@ -808,7 +808,7 @@ export function OnlineAndLocalHubView({
   return (
     <div
       data-testid="arena-3d-online-lobby"
-      className="relative min-h-dvh w-full overflow-x-hidden flex flex-col justify-between bg-cover bg-center bg-no-repeat bg-scroll md:bg-fixed"
+      className="relative min-h-dvh w-full overflow-x-clip flex flex-col justify-between bg-cover bg-center bg-no-repeat bg-scroll md:bg-fixed"
       style={{ backgroundImage: "url('/images/draft-stadium-bg.png')" }}
     >
       {/* Twilight Stadium Readability Scrim */}

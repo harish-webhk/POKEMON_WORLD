@@ -42,12 +42,14 @@ const SHOWCASE_QUALITY_MAP = {
 };
 
 function readShowcaseQuality() {
-  if (typeof window === 'undefined' || !window.localStorage) return 'high';
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+  const fallback = isMobile ? 'low' : 'high';
+  if (typeof window === 'undefined' || !window.localStorage) return fallback;
   try {
     const val = window.localStorage.getItem(QUALITY_STORAGE_KEY);
-    return SHOWCASE_QUALITY_MAP[val] ? val : 'high';
+    return SHOWCASE_QUALITY_MAP[val] ? val : fallback;
   } catch {
-    return 'high';
+    return fallback;
   }
 }
 
@@ -230,18 +232,23 @@ export default function TrainerPartner3DShowcase({
 
   const usingFallbackRenderer = !webglAvailable || renderFailed;
 
+  const effectiveDpr =
+    typeof window !== 'undefined' && window.innerWidth < 768
+      ? Math.min(qSpec.dpr, window.devicePixelRatio || 1, 1.5)
+      : qSpec.dpr;
+
   return (
     <section
       data-testid="trainer-partner-3d-showcase"
       aria-label="3D Trainer and Partner Pokémon Showcase"
-      className={`relative rounded-3xl overflow-hidden flex flex-col ${
+      className={`relative rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col ${
         embedded
-          ? 'h-full min-h-[460px] lg:min-h-[540px] bg-transparent border border-slate-800/70'
+          ? 'h-full min-h-[340px] sm:min-h-[460px] lg:min-h-[540px] bg-transparent border border-slate-800/70'
           : 'bg-[#070C17] border border-[#20E6F0]/35 shadow-[0_24px_64px_rgba(0,0,0,0.75)]'
       }`}
     >
       {/* Top Showcase HUD */}
-      <div className="relative z-10 flex flex-col gap-2.5 px-5 pt-3.5 pb-3 border-b border-slate-800/60 bg-[#080E1B]/75 backdrop-blur-md">
+      <div className="relative z-10 flex flex-col gap-2 px-3 sm:px-5 pt-2.5 sm:pt-3.5 pb-2 sm:pb-3 border-b border-slate-800/60 bg-[#080E1B]/75 backdrop-blur-md">
         {/* Row 1: Trainer Identity (Left) + Equipped Partner Pokémon (Right) */}
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
@@ -289,7 +296,7 @@ export default function TrainerPartner3DShowcase({
         </div>
 
         {/* Row 2: Quality Controls, Reset View & Customize Character */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           {!usingFallbackRenderer && (
             <>
               <div
@@ -336,7 +343,7 @@ export default function TrainerPartner3DShowcase({
       </div>
 
       {/* Full-Height Transparent React Three Fiber Canvas OR Graceful Fallback */}
-      <div className="relative flex-1 min-h-[420px] sm:min-h-[480px] overflow-hidden">
+      <div className="relative flex-1 h-[38dvh] min-h-[240px] max-h-[340px] sm:h-auto sm:min-h-[440px] sm:max-h-none overflow-hidden touch-none">
         <PokemonEnvironmentManager
           environment={pokemonEnvironment}
           reducedMotion={reducedMotion}
@@ -346,7 +353,7 @@ export default function TrainerPartner3DShowcase({
           <div className="absolute inset-0 z-10">
             <Canvas
               shadows={qSpec.shadows}
-              dpr={qSpec.dpr}
+              dpr={effectiveDpr}
               camera={{ position: [0.02, 1.08, 3.68], fov: 32, near: 0.1, far: 40 }}
               gl={{
                 alpha: true,

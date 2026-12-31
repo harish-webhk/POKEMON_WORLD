@@ -1507,25 +1507,29 @@ export default function RaidBattleScene({
     scene.background = new THREE.Color(palette.sky);
     scene.fog = new THREE.FogExp2(palette.fog, 0.015);
 
+    const aspect = Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight);
+    const adaptiveFov = aspect < 1 ? Math.min(68, 52 + (1 - aspect) * 28) : 52;
     const camera = new THREE.PerspectiveCamera(
-      52,
-      Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight),
+      adaptiveFov,
+      aspect,
       0.1,
       160
     );
 
+    const isMobileViewport = typeof window !== 'undefined' && window.innerWidth < 768;
     const renderer = new THREE.WebGLRenderer({
-      antialias: qualityMode === 'ultra',
+      antialias: qualityMode === 'ultra' && !isMobileViewport,
       powerPreference: 'high-performance',
     });
-    const maxDpr = qualityMode === 'ultra' ? 2.0 : 1.5;
+    const maxDpr = isMobileViewport ? 1.5 : qualityMode === 'ultra' ? 2.0 : 1.5;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = qualityMode === 'ultra' ? 0.96 : 1.0;
-    renderer.shadowMap.enabled = qualityMode === 'ultra';
+    renderer.shadowMap.enabled = qualityMode === 'ultra' && !isMobileViewport;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.domElement.style.touchAction = 'none';
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 

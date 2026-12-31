@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import AudioControls from '../components/AudioControls.tsx';
 import BackButton from '../components/BackButton.jsx';
+import DraftHistoryPanel from '../components/draft/DraftHistoryPanel.jsx';
 import HubSettingsCompanionModal from '../components/home/HubSettingsCompanionModal.tsx';
 import {
   getSavedCompanionSettings,
@@ -76,6 +77,7 @@ const LEADERBOARD_TABS = [
   { id: 'win_rate', label: 'Rate' },
   { id: 'gauntlet', label: 'Gauntlet' },
   { id: 'pokequiz', label: 'Quiz' },
+  { id: 'draft_history', label: 'Draft History' },
 ];
 
 const COMMUNITY_BADGE_SHOWCASE = [
@@ -343,6 +345,10 @@ export default function CommunityHubPage({ onNavigate }) {
   }, [isRegistered, user?.id]);
 
   const loadLeaderboard = useCallback(async (category) => {
+    if (category === 'draft_history') {
+      setLeaderboardLoading(false);
+      return;
+    }
     setLeaderboardLoading(true);
     try {
       const res =
@@ -586,7 +592,7 @@ export default function CommunityHubPage({ onNavigate }) {
   };
 
   return (
-    <main className="min-h-dvh w-full flex-1 min-w-0 bg-transparent text-white relative overflow-x-hidden flex flex-col">
+    <main className="min-h-dvh w-full flex-1 min-w-0 bg-transparent text-white relative overflow-x-clip flex flex-col">
       <div
         data-testid="community-scroll-container"
         className="relative z-10 flex-1 w-full max-w-[1920px] mx-auto pl-4 pr-[max(1rem,env(safe-area-inset-right))] lg:px-6 pt-[max(1rem,env(safe-area-inset-top))] pb-[calc(76px+env(safe-area-inset-bottom))] flex flex-col justify-between gap-4"
@@ -621,7 +627,9 @@ export default function CommunityHubPage({ onNavigate }) {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <AudioControls variant="header" />
+              <div className="hidden md:block">
+                <AudioControls variant="header" />
+              </div>
 
               <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-[#0d1422]/60 backdrop-blur-md border border-white/15 shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
                 <span className="w-7 h-7 rounded-full bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center shrink-0">
@@ -1384,7 +1392,9 @@ export default function CommunityHubPage({ onNavigate }) {
                   ))}
                 </div>
 
-                {leaderboardLoading ? (
+                {leaderboardTab === 'draft_history' ? (
+                  <DraftHistoryPanel onNavigate={onNavigate} compact maxItems={12} />
+                ) : leaderboardLoading ? (
                   <div className="flex items-center justify-center gap-2 py-6 text-xs text-slate-300">
                     <Loader2 className="w-4 h-4 animate-spin text-amber-300" />
                     <span>Loading rankings...</span>

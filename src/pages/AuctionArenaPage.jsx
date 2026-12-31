@@ -497,7 +497,7 @@ export default function AuctionArenaPage({ roomId, typeMatrix = null, onNavigate
   void handleStartCheck;
 
   return (
-    <div className="relative isolate min-h-dvh bg-[#070b14] pt-4 pb-6 px-4 overflow-x-hidden">
+    <div className="relative isolate min-h-dvh bg-[#070b14] pt-4 pb-6 px-3.5 sm:px-4 overflow-x-clip">
       <AuctionBackdrop />
       <div className={`relative z-20 ${isWideStage ? 'max-w-7xl' : 'max-w-4xl'} mx-auto space-y-4`}>
         <div className="flex items-center justify-between gap-3">
@@ -507,7 +507,9 @@ export default function AuctionArenaPage({ roomId, typeMatrix = null, onNavigate
             onClick={handleStepBack}
             onNavigate={onNavigate}
           />
-          <AudioControls variant="compact" />
+          <div className="hidden md:block">
+            <AudioControls variant="compact" />
+          </div>
         </div>
         <AuctionHeaderNav
           activePhase={

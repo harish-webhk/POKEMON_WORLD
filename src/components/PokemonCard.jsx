@@ -52,7 +52,7 @@ function PokemonCard({ pokemon, onSelect }) {
   return (
     <div
       onMouseEnter={() => playSound('hover')}
-      className={`group relative rounded-2xl bg-[#0d1422]/60 backdrop-blur-md border hover:bg-[#131d33]/70 ring-1 ring-inset ring-white/10 shadow-[0_10px_28px_rgba(0,0,0,0.35)] transition-all duration-200 p-3.5 sm:p-4 flex flex-col justify-between hover:-translate-y-1 ${frameTheme}`}
+      className={`group relative rounded-xl sm:rounded-2xl bg-[#0d1422]/60 backdrop-blur-md border hover:bg-[#131d33]/70 ring-1 ring-inset ring-white/10 shadow-[0_10px_28px_rgba(0,0,0,0.35)] transition-all duration-200 p-2 sm:p-4 flex flex-col justify-between sm:hover:-translate-y-1 ${frameTheme}`}
     >
       <button
         type="button"
@@ -107,7 +107,7 @@ function PokemonCard({ pokemon, onSelect }) {
 
         {/* Wide Elemental / Cosmic Spotlight Artwork Frame */}
         <div
-          className="relative my-1.5 h-36 rounded-xl border border-white/10 flex items-center justify-center overflow-hidden"
+          className="relative my-1 sm:my-1.5 h-24 sm:h-36 rounded-xl border border-white/10 flex items-center justify-center overflow-hidden"
           style={{
             background: `radial-gradient(circle at 50% 52%, ${primaryHex}38 0%, ${secondaryHex}24 44%, rgba(7, 11, 20, 0.96) 90%)`,
           }}
@@ -123,7 +123,7 @@ function PokemonCard({ pokemon, onSelect }) {
           {/* Elemental energy halo ring */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute w-28 h-28 rounded-full border opacity-45 group-hover:scale-110 group-hover:opacity-75 transition-all duration-300"
+            className="pointer-events-none absolute w-20 h-20 sm:w-28 sm:h-28 rounded-full border opacity-45 group-hover:scale-110 group-hover:opacity-75 transition-all duration-300"
             style={{
               borderColor: primaryHex,
               boxShadow: `0 0 26px ${primaryHex}45, inset 0 0 18px ${secondaryHex}28`,
@@ -137,37 +137,39 @@ function PokemonCard({ pokemon, onSelect }) {
             alt={pokemon.display_name}
             isArtworkFallback={pokemon.is_artwork_fallback}
             showFallbackBadge
-            className="relative z-10 w-32 h-32 drop-shadow-[0_10px_22px_rgba(0,0,0,0.75)] group-hover:scale-105 transition-transform duration-300"
+            className="relative z-10 w-20 h-20 sm:w-32 sm:h-32 drop-shadow-[0_10px_22px_rgba(0,0,0,0.75)] group-hover:scale-105 transition-transform duration-300"
           />
         </div>
 
-        <div className="mt-2.5">
-          <div className="flex items-baseline justify-between gap-2">
-            <h3 className="font-display text-[15px] sm:text-base font-extrabold text-white truncate group-hover:text-[#20E6F0] transition-colors">
+        <div className="mt-1.5 sm:mt-2.5">
+          <div className="flex items-baseline justify-between gap-1 sm:gap-2">
+            <h3 className="font-display text-xs sm:text-base font-extrabold text-white truncate group-hover:text-[#20E6F0] transition-colors">
               {pokemon.display_name}
             </h3>
-            <span className="font-mono-num text-xs font-extrabold text-amber-300 shrink-0">
-              BST {computedBst}
+            <span className="font-mono-num text-[10px] sm:text-xs font-extrabold text-amber-300 shrink-0">
+              {computedBst}
             </span>
           </div>
 
-          <div className="mt-0.5 flex items-center justify-between text-[11px] text-slate-400">
+          <div className="mt-0.5 flex items-center justify-between text-[10px] sm:text-[11px] text-slate-400">
             <span className="truncate">{species.genus || 'Pokémon'}</span>
-            <span className="shrink-0 ml-2 font-semibold text-slate-300">
-              Gen {species.generation_id || 1}
+            <span className="shrink-0 ml-1 sm:ml-2 font-semibold text-slate-300">
+              G{species.generation_id || 1}
             </span>
           </div>
         </div>
       </button>
 
-      <div className="mt-2.5 pt-2.5 border-t border-slate-800/85 space-y-2.5">
+      <div className="mt-2 sm:mt-2.5 pt-2 sm:pt-2.5 border-t border-slate-800/85 space-y-2 sm:space-y-2.5">
         <PokemonTypes
           primaryType={pokemon.primary_type}
           secondaryType={pokemon.secondary_type}
           size="xs"
         />
 
-        <PokemonStats stats={stats} compact />
+        <div className="hidden sm:block">
+          <PokemonStats stats={stats} compact />
+        </div>
       </div>
     </div>
   );

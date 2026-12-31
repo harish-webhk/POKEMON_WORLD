@@ -42,6 +42,8 @@ import { prefetchRoute } from '../lib/routePrefetch.ts';
 import { playSound } from '../services/soundManager.js';
 import MascotImage from '../components/home/mascots/MascotImage.jsx';
 import DailyLoopStrip from '../components/home/DailyLoopStrip.jsx';
+import DraftHistoryPanel from '../components/draft/DraftHistoryPanel.jsx';
+import { openDonateSupportModal } from '../components/DonateSupportModal.tsx';
 import {
   DAILY_LOOP_STEPS,
   DAILY_LOOP_UPDATED_EVENT,
@@ -717,7 +719,7 @@ export default function GameHomePage({ onNavigate }) {
   return (
     <div
       data-testid="home-command-hub"
-      className="home-command-hub relative w-full max-w-[1920px] mx-auto h-dvh min-h-dvh overflow-hidden flex flex-col justify-between px-3 sm:px-4 lg:px-6 pt-2.5 sm:pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] gap-2.5 sm:gap-3 text-slate-100 select-none bg-transparent"
+      className="home-command-hub relative w-full max-w-[1920px] mx-auto min-h-dvh md:h-dvh md:overflow-hidden flex flex-col justify-between px-2.5 sm:px-4 lg:px-6 pt-[calc(3.5rem+env(safe-area-inset-top))] md:pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] gap-2.5 sm:gap-3 text-slate-100 select-none bg-transparent"
     >
       {/* Locked Full-Bleed Static Kanto + Hoenn Starters & Mega Evolutions Homepage Background */}
       <div
@@ -743,13 +745,13 @@ export default function GameHomePage({ onNavigate }) {
       {/* Interactive Cursor-Tracking Any-Pokémon Companion */}
       <PointerCompanion settings={companionSettings} />
 
-      {/* 1 & 2. SCROLLABLE WORKSPACE (Header scrolls naturally — not frozen) */}
+      {/* 1 & 2. SCROLLABLE WORKSPACE (Header scrolls naturally — never frozen; zero mobile scroll trap) */}
       <main
-        className="home-command-hub-scroll flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-y-contain flex flex-col gap-y-5 md:gap-y-6 z-10 px-1 sm:px-2 md:px-4 pt-1 pb-28 md:pb-24"
+        className="home-command-hub-scroll flex-1 min-h-0 overflow-y-visible md:overflow-y-auto overflow-x-clip overscroll-y-contain flex flex-col gap-y-4 md:gap-y-6 z-10 px-0.5 sm:px-2 md:px-4 pt-1 pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pb-24"
         style={{ WebkitOverflowScrolling: 'touch' }}
       >
         {/* TOP COMMAND HEADER BAR */}
-        <header className="shrink-0 relative z-30 w-full max-w-[1680px] mx-auto flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#0d1422]/75 backdrop-blur-xl border border-cyan-300/20 ring-1 ring-inset ring-white/10 px-4 py-2 shadow-[0_12px_40px_rgba(0,0,0,0.5)]">
+        <header className="shrink-0 relative z-30 w-full max-w-[1680px] mx-auto flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 rounded-2xl bg-[#0d1422]/75 backdrop-blur-xl border border-cyan-300/20 ring-1 ring-inset ring-white/10 px-3 sm:px-4 py-2 shadow-[0_12px_40px_rgba(0,0,0,0.5)]">
           <button
             type="button"
             aria-label="Open settings"
@@ -757,13 +759,27 @@ export default function GameHomePage({ onNavigate }) {
               playSfx('sfx-ui-select', { forceGesture: true });
               setSettingsOpen(true);
             }}
-            className="absolute right-2.5 top-2.5 z-30 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-amber-400/45 bg-slate-950/75 text-amber-300 shadow-[0_0_14px_rgba(251,191,36,0.16)] md:hidden"
+            className="absolute right-2.5 top-2 z-30 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-amber-400/45 bg-slate-950/75 text-amber-300 shadow-[0_0_14px_rgba(251,191,36,0.16)] md:hidden"
           >
             <Settings className="h-4 w-4" />
           </button>
 
-          {/* Left: Single-Row Trainer Identity + Inline Divider + 4 Compact Stat Pills */}
-          <div className="flex flex-wrap items-center gap-3 min-w-0 pr-10 md:pr-0">
+          {/* Left: Desktop Left-Anchored Donate + Trainer Identity + Inline 4 Compact Stat Pills */}
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 min-w-0 pr-10 md:pr-0">
+            {/* Desktop Top-Left Donate / Support Button */}
+            <button
+              type="button"
+              data-testid="home-donate-btn"
+              onClick={() => {
+                playSfx('sfx-ui-select', { forceGesture: true });
+                openDonateSupportModal();
+              }}
+              className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[38px] rounded-xl bg-gradient-to-r from-rose-500/90 via-amber-400 to-yellow-400 hover:brightness-110 text-slate-950 font-display text-[11px] sm:text-xs font-black uppercase tracking-wider shadow-[0_0_24px_rgba(251,191,36,0.45)] ring-1 ring-amber-200/70 flex-shrink-0 whitespace-nowrap transition-all cursor-pointer"
+            >
+              <Heart className="w-3.5 h-3.5 fill-slate-950 shrink-0" />
+              <span>DONATE</span>
+            </button>
+
             <button
               type="button"
               data-testid="home-trainer-profile-btn"
@@ -774,7 +790,7 @@ export default function GameHomePage({ onNavigate }) {
             >
               <PokeDropInCrest
                 title="PokéDropIn"
-                className="w-9 h-10 drop-shadow-[0_0_12px_rgba(34,211,238,0.4)] transition-transform duration-200 group-hover:scale-105 shrink-0"
+                className="w-8 h-9 sm:w-9 sm:h-10 drop-shadow-[0_0_12px_rgba(34,211,238,0.4)] transition-transform duration-200 group-hover:scale-105 shrink-0"
               />
               <div className="min-w-0">
                 <div className="text-[9px] font-black uppercase tracking-[0.22em] text-amber-300/90 leading-none">
@@ -798,15 +814,15 @@ export default function GameHomePage({ onNavigate }) {
             </button>
 
             {/* Inline 4 Compact Stat Pills */}
-            <div className="hidden md:flex items-center gap-1.5 pl-3 border-l border-white/10">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/75 border border-amber-400/40 text-xs">
+            <div className="flex flex-wrap items-center gap-1.5 md:pl-3 md:border-l border-white/10">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/75 border border-amber-400/40 text-[11px] sm:text-xs">
                 <Coins className="w-3.5 h-3.5 text-amber-300 shrink-0" />
                 <span className="font-mono-num font-black text-amber-200">
                   {Number(pokecoins).toLocaleString()}
                 </span>
               </div>
 
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/75 border border-violet-400/40 text-xs">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/75 border border-violet-400/40 text-[11px] sm:text-xs">
                 <Dna className="w-3.5 h-3.5 text-violet-300 shrink-0" />
                 <span className="font-mono-num font-black text-violet-200">
                   {dnaCrystals.toLocaleString()}
@@ -816,7 +832,7 @@ export default function GameHomePage({ onNavigate }) {
               <button
                 type="button"
                 onClick={() => launch('squad')}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/75 hover:bg-slate-900 border border-blue-400/40 hover:border-blue-300/70 text-xs transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/75 hover:bg-slate-900 border border-blue-400/40 hover:border-blue-300/70 text-[11px] sm:text-xs transition-colors cursor-pointer"
               >
                 <span className="text-[10px] font-bold uppercase text-blue-300">SQUAD</span>
                 <span className="font-mono-num font-black text-white">
@@ -828,7 +844,7 @@ export default function GameHomePage({ onNavigate }) {
                 type="button"
                 data-testid="home-dex-counter"
                 onClick={() => launch('pokedex')}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/75 hover:bg-slate-900 border border-rose-400/40 hover:border-rose-300/70 text-xs transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/75 hover:bg-slate-900 border border-rose-400/40 hover:border-rose-300/70 text-[11px] sm:text-xs transition-colors cursor-pointer"
               >
                 <BookOpen className="w-3.5 h-3.5 text-rose-300 shrink-0" />
                 <span className="font-mono-num font-black text-white">
@@ -838,7 +854,7 @@ export default function GameHomePage({ onNavigate }) {
             </div>
           </div>
 
-          {/* Right: Single-Row Vibrant 3-Button Cluster (DONATE • MUSIC & SFX • QUICK LAUNCH) */}
+          {/* Right: Desktop Right Cluster (Admin • Music & SFX Dropdown • Quick Launch) */}
           <div className="hidden md:flex items-center gap-2 shrink-0">
             {isAdmin && (
               <button
@@ -851,17 +867,6 @@ export default function GameHomePage({ onNavigate }) {
                 <span>ADMIN</span>
               </button>
             )}
-
-            {/* Glowing Coral-to-Gold ♥ DONATE */}
-            <button
-              type="button"
-              data-testid="home-donate-btn"
-              onClick={() => launch('donate')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[38px] rounded-xl bg-gradient-to-r from-rose-500/90 via-amber-400 to-yellow-400 hover:brightness-110 text-slate-950 font-display text-[11px] sm:text-xs font-black uppercase tracking-wider shadow-[0_0_24px_rgba(251,191,36,0.45)] ring-1 ring-amber-200/70 flex-shrink-0 whitespace-nowrap transition-all cursor-pointer"
-            >
-              <Heart className="w-3.5 h-3.5 fill-slate-950 shrink-0" />
-              <span>DONATE</span>
-            </button>
 
             {/* Frosted Dark-Slate 🎵 MUSIC & SFX Dropdown */}
             <AudioControls variant="dropdown" />
@@ -932,7 +937,7 @@ export default function GameHomePage({ onNavigate }) {
             role="button"
             tabIndex={0}
             onKeyDown={(e) => e.key === 'Enter' && launch('draft-hub')}
-            className="group relative md:col-span-2 lg:col-span-2 min-h-[210px] rounded-2xl border border-cyan-300/45 hover:border-amber-300 bg-[#0d1422]/70 backdrop-blur-md p-4 flex flex-col justify-between overflow-visible shadow-[0_8px_32px_rgba(0,0,0,0.45)] transition-all hover:shadow-[0_0_32px_rgba(56,189,248,0.22)] cursor-pointer"
+            className="group relative md:col-span-2 lg:col-span-2 min-h-[145px] sm:min-h-[210px] rounded-2xl border border-cyan-300/45 hover:border-amber-300 bg-[#0d1422]/70 backdrop-blur-md p-3 sm:p-4 flex flex-col justify-between overflow-visible shadow-[0_8px_32px_rgba(0,0,0,0.45)] transition-all hover:shadow-[0_0_32px_rgba(56,189,248,0.22)] cursor-pointer"
           >
             <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none">
               <img
@@ -1014,7 +1019,7 @@ export default function GameHomePage({ onNavigate }) {
             role="button"
             tabIndex={0}
             onKeyDown={(e) => e.key === 'Enter' && launch('catch')}
-            className="order-3 group relative lg:col-span-1 min-h-[210px] rounded-2xl border border-emerald-400/45 hover:border-emerald-300 bg-[#0d1422]/70 backdrop-blur-md p-3.5 flex flex-col justify-between overflow-visible shadow-[0_8px_32px_rgba(0,0,0,0.45)] transition-all hover:shadow-[0_0_26px_rgba(52,211,153,0.28)] cursor-pointer"
+            className="order-3 group relative lg:col-span-1 min-h-[138px] sm:min-h-[210px] rounded-2xl border border-emerald-400/45 hover:border-emerald-300 bg-[#0d1422]/70 backdrop-blur-md p-3 sm:p-3.5 flex flex-col justify-between overflow-visible shadow-[0_8px_32px_rgba(0,0,0,0.45)] transition-all hover:shadow-[0_0_26px_rgba(52,211,153,0.28)] cursor-pointer"
           >
             <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none">
               <img
@@ -1063,7 +1068,7 @@ export default function GameHomePage({ onNavigate }) {
             role="button"
             tabIndex={0}
             onKeyDown={(e) => e.key === 'Enter' && launch('auction-hub')}
-            className="order-2 group relative lg:col-span-1 min-h-[210px] rounded-2xl border border-amber-400/45 hover:border-amber-300 bg-[#0d1422]/70 backdrop-blur-md p-3.5 flex flex-col justify-between overflow-visible shadow-[0_8px_32px_rgba(0,0,0,0.45)] transition-all hover:shadow-[0_0_26px_rgba(251,191,36,0.28)] cursor-pointer"
+            className="order-2 group relative lg:col-span-1 min-h-[138px] sm:min-h-[210px] rounded-2xl border border-amber-400/45 hover:border-amber-300 bg-[#0d1422]/70 backdrop-blur-md p-3 sm:p-3.5 flex flex-col justify-between overflow-visible shadow-[0_8px_32px_rgba(0,0,0,0.45)] transition-all hover:shadow-[0_0_26px_rgba(251,191,36,0.28)] cursor-pointer"
           >
             <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none">
               <img
@@ -1104,7 +1109,7 @@ export default function GameHomePage({ onNavigate }) {
 
         {/* ROW 2: PokéRaid featured beside PokéFusion and PokéGrid */}
         <section aria-label="Featured co-op modes" className="md:hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 gap-y-8 md:gap-y-10">
-        <section aria-label="PokéRaid co-op mode" className="relative md:col-span-2 lg:col-span-2 h-[196px] md:h-[210px] overflow-visible rounded-2xl border border-cyan-300/35 bg-[#07101e]/80 shadow-[0_12px_42px_rgba(0,0,0,0.5)] ring-1 ring-inset ring-amber-300/15 transition-all duration-300 hover:border-amber-300/65 hover:shadow-[0_0_30px_rgba(56,189,248,0.2)] group">
+        <section aria-label="PokéRaid co-op mode" className="relative md:col-span-2 lg:col-span-2 min-h-[145px] sm:h-[196px] md:h-[210px] overflow-visible rounded-2xl border border-cyan-300/35 bg-[#07101e]/80 shadow-[0_12px_42px_rgba(0,0,0,0.5)] ring-1 ring-inset ring-amber-300/15 transition-all duration-300 hover:border-amber-300/65 hover:shadow-[0_0_30px_rgba(56,189,248,0.2)] group">
           <div className="absolute inset-0 overflow-hidden rounded-2xl pointer-events-none">
             <img
               src="/assets/cards/pokeraid-stadium-bg.png"
@@ -1182,11 +1187,11 @@ export default function GameHomePage({ onNavigate }) {
         <ModeCard mode={GRID_MODES[0]} onLaunch={launch} loading="eager" />
         </section>
 
-        {/* ROWS 3–5: Remaining modes */}
+        {/* ROWS 3–5: Remaining modes (no flex-1 min-h-0 trap on mobile!) */}
         <section
           aria-label="All Game Modes"
           data-testid="home-all-modes-grid"
-          className="md:hidden flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 gap-y-8 md:gap-y-10"
+          className="md:hidden grid grid-cols-1 sm:grid-cols-2 gap-3.5"
         >
           {[
             GRID_MODES[1],
@@ -1203,9 +1208,34 @@ export default function GameHomePage({ onNavigate }) {
               key={mode.id}
               mode={mode}
               onLaunch={launch}
-              spanClass={mode.id === 'pokepacks' || mode.id === 'history' ? 'md:col-span-2 lg:col-span-2' : ''}
+              spanClass=""
             />
           ))}
+        </section>
+
+        {/* Mobile Inline Draft History Section (100% scrollable above bottom nav) */}
+        <section
+          aria-label="Recent Draft History"
+          data-testid="home-mobile-draft-history"
+          className="md:hidden rounded-2xl bg-[#0d1422]/72 backdrop-blur-md border border-amber-400/30 p-3.5 space-y-3 shadow-[0_8px_28px_rgba(0,0,0,0.45)]"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <div className="inline-flex items-center gap-2">
+              <History className="w-4 h-4 text-amber-300" />
+              <h2 className="font-display text-xs font-black uppercase tracking-[0.16em] text-white">
+                Draft History
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={openHistoryModal}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/45 text-[10px] font-black uppercase tracking-wider text-amber-200 cursor-pointer"
+            >
+              <span>View All</span>
+              <ChevronRight className="w-3 h-3" />
+            </button>
+          </div>
+          <DraftHistoryPanel onNavigate={launch} compact />
         </section>
 
         {/* Unofficial Fan-Project Legal Disclaimer & Legal Links (clear above desktop dock & mobile nav) */}
@@ -1507,48 +1537,13 @@ export default function GameHomePage({ onNavigate }) {
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto space-y-2 pr-1">
-              {historyLoading ? (
-                <div className="py-10 flex items-center justify-center gap-2 text-xs text-slate-400">
-                  <Loader2 className="w-4 h-4 animate-spin text-amber-300" />
-                  Loading match archive...
-                </div>
-              ) : historyError ? (
-                <div className="p-4 rounded-xl bg-rose-950/40 border border-rose-500/40 text-xs text-rose-200">
-                  {historyError}
-                </div>
-              ) : historyRooms.length === 0 ? (
-                <div className="py-10 text-center text-xs text-slate-400">
-                  No completed draft runs yet. Jump into PokéDraft or PokéAuction to record your first match!
-                </div>
-              ) : (
-                historyRooms.map((room) => (
-                  <div
-                    key={room.id}
-                    className="rounded-xl bg-slate-950/75 border border-white/10 p-3 flex items-center justify-between gap-3"
-                  >
-                    <div className="min-w-0">
-                      <div className="text-xs font-black text-white truncate">
-                        {room.room_name || room.name || 'Draft Match'}
-                      </div>
-                      <div className="text-[11px] text-slate-400">
-                        {(room.game_mode || 'draft').toUpperCase()} • {room.status || 'completed'}
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setHistoryOpen(false);
-                        launch('draft-hub');
-                      }}
-                      className="px-3 py-1 rounded-lg bg-amber-400/20 border border-amber-400/50 text-[11px] font-bold text-amber-200 cursor-pointer shrink-0"
-                    >
-                      <Swords className="w-3 h-3 inline mr-1" />
-                      Play Again
-                    </button>
-                  </div>
-                ))
-              )}
+            <div className="flex-1 overflow-y-auto pr-1">
+              <DraftHistoryPanel
+                onNavigate={(route, param) => {
+                  setHistoryOpen(false);
+                  launch(route, param);
+                }}
+              />
             </div>
           </div>
         </div>

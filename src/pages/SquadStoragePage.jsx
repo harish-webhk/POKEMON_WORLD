@@ -20,6 +20,7 @@ import {
   Trash2,
   User,
   Users,
+  X,
   Zap,
 } from 'lucide-react';
 import BackButton from '../components/BackButton.jsx';
@@ -142,6 +143,7 @@ export default function SquadStoragePage({ onNavigate }) {
   const [tradeableOnly, setTradeableOnly] = useState(false);
   const [biomeFilter, setBiomeFilter] = useState('all');
   const [editingPokemonId, setEditingPokemonId] = useState(null);
+  const [mobileActionPokemon, setMobileActionPokemon] = useState(null);
   const [confirmDeleteTarget, setConfirmDeleteTarget] = useState(null);
   const [squadBattleOpen, setSquadBattleOpen] = useState(false);
   const [toast, setToast] = useState(null);
@@ -349,48 +351,48 @@ export default function SquadStoragePage({ onNavigate }) {
         </div>
 
         {/* 1B. FROSTED GLASS HEADER & LIVE TELEMETRY BAR */}
-        <header className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#0d1422]/55 backdrop-blur-md px-5 py-3.5 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
-          <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
-            <div className="flex items-center gap-3 min-w-0">
+        <header className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#0d1422]/55 backdrop-blur-md p-3 sm:px-5 sm:py-3.5 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
+          <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 sm:gap-4">
+            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
               <PokeDropInCrest
                 title="PokéDropIn"
-                className="w-10 h-11 drop-shadow-[0_0_12px_rgba(34,211,238,0.38)] shrink-0"
+                className="w-8 h-9 sm:w-10 sm:h-11 drop-shadow-[0_0_12px_rgba(34,211,238,0.38)] shrink-0"
               />
               <div className="min-w-0">
                 <h1
                   aria-label="My Pokémon Squad & Storage"
-                  className="font-display text-xl sm:text-2xl font-black tracking-tight leading-tight text-white"
+                  className="font-display text-base sm:text-2xl font-black tracking-tight leading-tight text-white truncate"
                 >
-                  My Pokémon Squad &amp; Storage
+                  <span className="sm:hidden">My Pokémon</span>
+                  <span className="hidden sm:inline">My Pokémon Squad &amp; Storage</span>
                 </h1>
-                <p className="text-xs text-slate-300/85 mt-0.5 truncate sm:whitespace-normal">
-                  Manage, evolve, power up, fuse, and trade your caught Pokémon •{' '}
-                  <span className="text-cyan-200 font-bold">{caughtList.length} Pokémon stored</span>
+                <p className="text-[11px] sm:text-xs text-slate-300/85 mt-0.5 truncate sm:whitespace-normal">
+                  <span className="text-cyan-200 font-bold">{caughtList.length} stored</span> • Power up, fuse &amp; deploy
                 </p>
               </div>
             </div>
 
-            {/* Live Telemetry Pills */}
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950/65 border border-white/15 text-xs font-mono-num font-bold text-cyan-200">
-                <LayoutGrid className="w-3.5 h-3.5 text-cyan-300" />
-                Capacity: {caughtList.length} / {STORAGE_MAX_CAPACITY}
+            {/* Live Telemetry Pills: Compact 3-col micro-grid on mobile, inline flex on desktop */}
+            <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
+              <span className="inline-flex items-center justify-center sm:justify-start gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-slate-950/65 border border-white/15 text-[10px] sm:text-xs font-mono-num font-bold text-cyan-200 truncate">
+                <LayoutGrid className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-cyan-300 shrink-0" />
+                <span className="hidden sm:inline">Capacity:</span> {caughtList.length}/{STORAGE_MAX_CAPACITY}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950/65 border border-purple-400/35 text-xs font-mono-num font-bold text-purple-200">
-                <Dna className="w-3.5 h-3.5 text-purple-300" />
-                DNA Crystals: {dnaCrystals.toLocaleString()}
+              <span className="inline-flex items-center justify-center sm:justify-start gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-slate-950/65 border border-purple-400/35 text-[10px] sm:text-xs font-mono-num font-bold text-purple-200 truncate">
+                <Dna className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-purple-300 shrink-0" />
+                <span className="hidden sm:inline">DNA:</span> {dnaCrystals.toLocaleString()}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950/65 border border-amber-400/35 text-xs font-mono-num font-bold text-amber-200">
-                <Zap className="w-3.5 h-3.5 text-amber-300" />
-                Squad Power: {squadPower.toLocaleString()}
+              <span className="inline-flex items-center justify-center sm:justify-start gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-slate-950/65 border border-amber-400/35 text-[10px] sm:text-xs font-mono-num font-bold text-amber-200 truncate">
+                <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-300 shrink-0" />
+                <span className="hidden sm:inline">Power:</span> {squadPower.toLocaleString()}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950/65 border border-emerald-400/40 text-xs font-mono-num font-bold text-emerald-200">
-                <BookOpen className="w-3.5 h-3.5 text-emerald-300" />
-                Pokédex: {registeredSpeciesCount} Caught
+              <span className="inline-flex items-center justify-center sm:justify-start gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-slate-950/65 border border-emerald-400/40 text-[10px] sm:text-xs font-mono-num font-bold text-emerald-200 truncate">
+                <BookOpen className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-300 shrink-0" />
+                {registeredSpeciesCount} <span className="hidden sm:inline">Caught</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950/65 border border-sky-400/40 text-xs font-mono-num font-bold text-sky-200">
-                <Users className="w-3.5 h-3.5 text-sky-300" />
-                Squad: {activeSquad.length} / {ACTIVE_SQUAD_LIMIT}
+              <span className="col-span-2 sm:col-span-1 inline-flex items-center justify-center sm:justify-start gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-slate-950/65 border border-sky-400/40 text-[10px] sm:text-xs font-mono-num font-bold text-sky-200 truncate">
+                <Users className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-sky-300 shrink-0" />
+                Squad: {activeSquad.length}/{ACTIVE_SQUAD_LIMIT}
               </span>
             </div>
           </div>
@@ -403,19 +405,19 @@ export default function SquadStoragePage({ onNavigate }) {
         )}
 
         {/* 2. ACTIVE SQUAD (6 / 6) HOLOGRAPHIC PODIUM SHOWCASE CARDS */}
-        <section aria-label="Active Squad" className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+        <section aria-label="Active Squad" className="space-y-2.5 sm:space-y-3">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2">
             <h2 className="font-display text-xs sm:text-sm font-black uppercase tracking-[0.18em] text-slate-200">
               ACTIVE SQUAD ({activeSquad.length} / {ACTIVE_SQUAD_LIMIT})
             </h2>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2">
               {activeSquad.length > 0 && (
                 <>
                   <button
                     type="button"
                     data-testid="open-squad-vs-squad-btn"
                     onClick={() => setSquadBattleOpen(true)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-400 via-orange-400 to-rose-500 hover:brightness-110 text-slate-950 text-xs font-black uppercase tracking-wider shadow-[0_0_20px_rgba(251,146,60,0.32)] transition-all cursor-pointer"
+                    className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-xl sm:rounded-lg bg-gradient-to-r from-amber-400 via-orange-400 to-rose-500 hover:brightness-110 text-slate-950 text-xs font-black uppercase tracking-wider shadow-[0_0_20px_rgba(251,146,60,0.32)] transition-all cursor-pointer"
                   >
                     <Swords className="w-3.5 h-3.5" />
                     Squad vs. Squad Battle
@@ -426,25 +428,25 @@ export default function SquadStoragePage({ onNavigate }) {
                       setPendingArenaDeployPokemon(activeSquad[0]);
                       onNavigate?.('arena-3d');
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/55 text-xs font-extrabold text-cyan-200 transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 rounded-xl sm:rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/55 text-[11px] sm:text-xs font-extrabold text-cyan-200 transition-colors cursor-pointer"
                   >
-                    <Zap className="w-3.5 h-3.5" />
-                    Deploy to Arena 3D
+                    <Zap className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">Deploy Arena 3D</span>
                   </button>
                 </>
               )}
               <button
                 type="button"
                 onClick={() => onNavigate?.('catch')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/55 text-xs font-extrabold text-emerald-200 transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 rounded-xl sm:rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/55 text-[11px] sm:text-xs font-extrabold text-emerald-200 transition-colors cursor-pointer"
               >
-                <Compass className="w-3.5 h-3.5" />
-                Catch More in 3D
+                <Compass className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">Catch in 3D</span>
               </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-2.5 sm:gap-3.5">
             {activeSquad.map((p) => {
               const t1 = TYPE_STYLES[p.primary_type] || TYPE_STYLES.normal;
               const t2 = p.secondary_type ? TYPE_STYLES[p.secondary_type] || TYPE_STYLES.normal : null;
@@ -519,7 +521,7 @@ export default function SquadStoragePage({ onNavigate }) {
                     <img
                       src={p.artwork_url}
                       alt={p.display_name}
-                      className="relative z-10 w-24 h-24 object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,0.7)]"
+                      className="relative z-10 w-20 h-20 sm:w-24 sm:h-24 object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,0.7)]"
                     />
 
                     {/* Concentric Glowing Holographic Circular Podium */}
@@ -547,8 +549,27 @@ export default function SquadStoragePage({ onNavigate }) {
                     Caught: <span className="text-slate-200 font-semibold">{p.caught_biome}</span>
                   </div>
 
-                  {/* Clean 2-Row Non-Truncated Action Buttons */}
-                  <div className="space-y-1.5 text-[10px] font-bold">
+                  {/* Mobile Compact 2-Button Row (opens full 5-action Bottom Sheet) */}
+                  <div className="sm:hidden grid grid-cols-2 gap-1.5 text-[10px] font-bold">
+                    <button
+                      type="button"
+                      onClick={() => setEditingPokemonId(p.id)}
+                      className="py-2 px-2 rounded-lg bg-cyan-500/15 border border-cyan-400/50 text-cyan-100 inline-flex items-center justify-center gap-1 cursor-pointer"
+                    >
+                      <Pencil className="w-3 h-3 text-cyan-300 shrink-0" />
+                      <span>Power Up</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setMobileActionPokemon(p)}
+                      className="py-2 px-2 rounded-lg bg-slate-900/95 border border-white/15 text-slate-200 inline-flex items-center justify-center gap-1 cursor-pointer"
+                    >
+                      <span>Actions</span>
+                    </button>
+                  </div>
+
+                  {/* Desktop Clean 2-Row Non-Truncated Action Buttons */}
+                  <div className="hidden sm:block space-y-1.5 text-[10px] font-bold">
                     <div className="grid grid-cols-[1.4fr_1fr] gap-1.5">
                       <button
                         type="button"
@@ -1089,6 +1110,111 @@ export default function SquadStoragePage({ onNavigate }) {
           onRelease={releasePokemon}
           onSendToExchange={handleSendToExchange}
         />
+      )}
+
+      {/* Mobile Pokémon Quick Actions Bottom Sheet */}
+      {mobileActionPokemon && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Actions for ${mobileActionPokemon.display_name}`}
+          onClick={() => setMobileActionPokemon(null)}
+          className="sm:hidden fixed inset-0 z-[65] flex items-end bg-slate-950/80 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full rounded-t-3xl bg-[#0b1222]/98 border-t border-cyan-400/35 p-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] space-y-3 text-slate-100"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <img
+                  src={mobileActionPokemon.artwork_url}
+                  alt={mobileActionPokemon.display_name}
+                  className="w-11 h-11 object-contain rounded-xl bg-slate-900 border border-white/10 p-1 shrink-0"
+                />
+                <div className="min-w-0">
+                  <div className="font-display text-sm font-black text-white truncate">
+                    {mobileActionPokemon.nickname || mobileActionPokemon.display_name}
+                  </div>
+                  <div className="text-[11px] font-mono-num text-amber-300 font-bold">
+                    CP {Number(mobileActionPokemon.cp).toLocaleString()} · Lv.{mobileActionPokemon.level}
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMobileActionPokemon(null)}
+                aria-label="Close actions"
+                className="w-9 h-9 rounded-xl bg-slate-900 border border-white/15 flex items-center justify-center text-slate-300"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 text-xs font-bold">
+              <button
+                type="button"
+                onClick={() => {
+                  const id = mobileActionPokemon.id;
+                  setMobileActionPokemon(null);
+                  setEditingPokemonId(id);
+                }}
+                className="col-span-2 min-h-[44px] rounded-xl bg-gradient-to-r from-cyan-400 to-amber-300 text-slate-950 font-black uppercase tracking-wider inline-flex items-center justify-center gap-2"
+              >
+                <Pencil className="w-4 h-4" />
+                <span>Modify / Power Up</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const speciesId = mobileActionPokemon.species_id || mobileActionPokemon.pokemon_id;
+                  setMobileActionPokemon(null);
+                  onNavigate?.('detail', speciesId);
+                }}
+                className="min-h-[42px] rounded-xl bg-slate-900 border border-white/15 text-slate-100 inline-flex items-center justify-center gap-1.5"
+              >
+                <Eye className="w-4 h-4 text-cyan-300" />
+                <span>Details</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const target = mobileActionPokemon;
+                  setMobileActionPokemon(null);
+                  handleDeployArena2D(target);
+                }}
+                className="min-h-[42px] rounded-xl bg-emerald-950/60 border border-emerald-400/45 text-emerald-200 inline-flex items-center justify-center gap-1.5"
+              >
+                <Swords className="w-4 h-4 text-emerald-300" />
+                <span>Arena 3D</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const target = mobileActionPokemon;
+                  setMobileActionPokemon(null);
+                  handleSendToFusion(target);
+                }}
+                className="min-h-[42px] rounded-xl bg-purple-950/50 border border-purple-400/45 text-purple-200 inline-flex items-center justify-center gap-1.5"
+              >
+                <FlaskConical className="w-4 h-4 text-purple-300" />
+                <span>Fusion Lab</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const id = mobileActionPokemon.id;
+                  setMobileActionPokemon(null);
+                  removeFromSquad(id);
+                }}
+                className="min-h-[42px] rounded-xl bg-rose-950/60 border border-rose-500/50 text-rose-200 inline-flex items-center justify-center gap-1.5"
+              >
+                <Trash2 className="w-4 h-4" />
+                <span>Remove</span>
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {/* Squad vs. Squad 6v6 Challenge Arena Modal */}

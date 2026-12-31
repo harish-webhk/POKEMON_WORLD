@@ -208,7 +208,7 @@ export default function MatchSetupPage({ roomId, onNavigate }) {
   };
 
   return (
-    <div className="relative min-h-[calc(100vh-7.5rem)] overflow-hidden">
+    <div className="relative min-h-[calc(100dvh-7.5rem)] overflow-x-clip">
       <ArenaHeroBackdrop />
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6">

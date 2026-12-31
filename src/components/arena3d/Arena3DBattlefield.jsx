@@ -125,19 +125,25 @@ export default function Arena3DBattlefield({
       return undefined;
     }
 
+    const isMobileViewport = window.innerWidth < 768;
     const cappedDpr = Math.min(
       window.devicePixelRatio || 1,
-      qualityCfg.key === 'ultra' ? 2 : Math.min(1.5, qualityCfg.maxPixelRatio || 1.5)
+      isMobileViewport
+        ? 1.5
+        : qualityCfg.key === 'ultra'
+          ? 2
+          : Math.min(1.5, qualityCfg.maxPixelRatio || 1.5)
     );
     renderer.setPixelRatio(cappedDpr);
     renderer.setSize(width, height);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = qualityCfg.toneMappingExposure;
-    renderer.shadowMap.enabled = Boolean(qualityCfg.shadows);
+    renderer.shadowMap.enabled = Boolean(qualityCfg.shadows) && !isMobileViewport;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
+    renderer.domElement.style.touchAction = 'none';
     renderer.domElement.style.display = 'block';
 
     container.innerHTML = '';

@@ -1163,7 +1163,7 @@ export default function PokeGridPage({ onNavigate }) {
   }
 
   return (
-    <main className="min-h-dvh w-full flex-1 min-w-0 bg-transparent relative isolate overflow-x-hidden text-slate-100 flex flex-col">
+    <main className="min-h-dvh w-full flex-1 min-w-0 bg-transparent relative isolate overflow-x-clip text-slate-100 flex flex-col">
       <PokeGridBackdrop />
       {/* Decorative Subtle SVG Circuit Traces (Top-Right & Bottom-Left) */}
       <svg
@@ -1263,7 +1263,9 @@ export default function PokeGridPage({ onNavigate }) {
           </div>
 
           <div className="flex justify-self-end items-center gap-2 text-[11px] font-semibold text-slate-300">
-            <AudioControls variant="compact" />
+            <div className="hidden md:block">
+              <AudioControls variant="compact" />
+            </div>
             <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0d1422]/60 backdrop-blur-md border border-white/15 text-slate-100 shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
               <User className="w-3.5 h-3.5 text-cyan-300" />
               <span className="font-bold">@{trainerHandle}</span>

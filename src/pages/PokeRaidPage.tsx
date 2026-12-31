@@ -810,7 +810,7 @@ export default function PokeRaidPage({
   const isLobby = parsed.subView === 'lobby' && Boolean(room);
 
   return (
-    <main className="relative isolate min-h-dvh w-full overflow-x-hidden bg-[#070b14] px-4 sm:px-6 py-5 sm:py-7 pl-dock-clearance">
+    <main className="relative isolate min-h-dvh w-full overflow-x-clip bg-[#070b14] px-3.5 sm:px-6 py-4 sm:py-7 pl-dock-clearance">
       <RaidBackdrop />
       <div className="relative z-20 max-w-7xl mx-auto space-y-5">
         {/* Top Command Bar with inline AudioControls */}
@@ -841,7 +841,9 @@ export default function PokeRaidPage({
                 CODE: {room.room_code}
               </button>
             )}
-            <AudioControls variant="compact" />
+            <div className="hidden md:block">
+              <AudioControls variant="compact" />
+            </div>
           </div>
         </header>
 

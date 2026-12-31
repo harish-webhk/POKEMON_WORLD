@@ -63,7 +63,7 @@ export default function AuctionLobbyPanel({
   };
 
   return (
-    <div className="min-h-[calc(100vh-4.25rem)] bg-[#0A0E17] py-6 px-4 flex flex-col items-center justify-center">
+    <div className="min-h-[calc(100dvh-4.25rem)] bg-[#0A0E17] py-6 px-4 flex flex-col items-center justify-center">
       <div className="w-full max-w-xl rounded-2xl bg-[#111827] border border-slate-800/90 p-6 sm:p-7 space-y-5 shadow-2xl">
         {/* Top Row: Lobby Mode + Realtime Pill */}
         <div className="flex items-center justify-between gap-2">

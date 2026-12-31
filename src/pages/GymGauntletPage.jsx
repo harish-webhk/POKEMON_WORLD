@@ -594,7 +594,7 @@ export default function GymGauntletPage({ typeMatrix = null, onNavigate }) {
   const trainerLevel = Number(bundle?.level ?? bundle?.profile?.level ?? 1);
 
   return (
-    <main className="relative isolate min-h-dvh w-full flex-1 min-w-0 bg-transparent text-white overflow-x-hidden">
+    <main className="relative isolate min-h-dvh w-full flex-1 min-w-0 bg-transparent text-white overflow-x-clip">
       {/* Single Unified Route-Level Gauntlet Backdrop (persists across Lobby, Inspection, Lead Selection & Battles) */}
       <GauntletBackdrop />
 

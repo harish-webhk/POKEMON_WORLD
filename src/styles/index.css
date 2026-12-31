@@ -5,11 +5,10 @@
   body,
   #root {
     width: 100%;
-    min-height: 100vh;
     min-height: 100dvh;
     margin: 0;
     padding: 0;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
@@ -17,6 +16,16 @@
     background-color: #0b0f17;
     color: #f1f5f9;
     min-width: 320px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Prevent mobile iOS/Android auto-zoom when focusing inputs/selects */
+  @media (max-width: 639px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select,
+    textarea {
+      font-size: 16px;
+    }
   }
 
   @media (hover: none) {
@@ -59,7 +68,7 @@
 }
 
 /* Shared Draft Arena visual language for every route. */
-.app-shell { min-height:100vh; min-height:100dvh; background:transparent; overflow-x:hidden; }
+.app-shell { min-height:100dvh; background:transparent; overflow-x:clip; }
 .home-command-hub-scroll {
   scrollbar-width: thin;
   scrollbar-color: rgba(56,189,248,.38) transparent;
@@ -75,25 +84,22 @@
 }
 .app-shell > header:not(.home-navbar) { border-color:var(--arena-line); background:rgba(7,16,27,.88); box-shadow:0 12px 35px rgba(0,0,0,.18); }
 .app-shell > header:not(.home-navbar) button { transition:color .18s ease,background .18s ease,border-color .18s ease,transform .18s ease; }
-.app-shell > header:not(.home-navbar) button:hover { transform:translateY(-1px); }
-.app-shell section[class*="bg-\\[\\#111827\\]"] { background:var(--arena-panel); border-color:var(--arena-line); box-shadow:0 14px 38px rgba(0,0,0,.16); }
-.app-shell [class*="border-slate-800"] { border-color:var(--arena-line); }
-.app-shell input, .app-shell select, .app-shell textarea { color-scheme:dark; }
-.app-shell input:focus, .app-shell select:focus, .app-shell textarea:focus { outline:none; border-color:rgba(245,158,11,.72) !important; box-shadow:0 0 0 3px rgba(245,158,11,.12); }
-.app-shell button[class*="bg-amber-400"], .app-shell button[class*="bg-emerald-400"] { box-shadow:0 8px 22px rgba(245,158,11,.13); transition:transform .18s ease,filter .18s ease,box-shadow .18s ease; }
-.app-shell button[class*="bg-amber-400"]:hover, .app-shell button[class*="bg-emerald-400"]:hover { transform:translateY(-1px); filter:brightness(1.06); box-shadow:0 12px 28px rgba(245,158,11,.21); }
+@media (hover: hover) and (pointer: fine) {
+  .app-shell > header:not(.home-navbar) button:hover { transform:translateY(-1px); }
+  .app-shell button[class*="bg-amber-400"]:hover, .app-shell button[class*="bg-emerald-400"]:hover { transform:translateY(-1px); filter:brightness(1.06); box-shadow:0 12px 28px rgba(245,158,11,.21); }
+}
 .app-shell button[class*="rounded-xl"], .app-shell button[class*="rounded-2xl"] { transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease; }
 .app-shell button:disabled { transform:none !important; }
 .app-shell h1, .app-shell h2, .app-shell h3 { text-wrap:balance; }
 .app-shell .font-display { letter-spacing:-.025em; }
 @media (max-width:760px) {
   .app-shell > header:not(.home-navbar) > div { padding-left:1rem; padding-right:1rem; }
-  .app-shell main:not(.lobby-page) { overflow-x:hidden; }
+  .app-shell main:not(.lobby-page) { overflow-x:clip; }
 }
 
 .home-navbar { position:absolute; inset:0 0 auto; z-index:30; background:linear-gradient(180deg,rgba(8,15,28,.9),rgba(8,15,28,0)); }
 .home-navbar > div { max-width:none; padding:1.2rem 2rem; }
-.lobby-page { min-height:max(100dvh,760px); position:relative; isolation:isolate; overflow-x:hidden; background:transparent; }
+.lobby-page { min-height:100dvh; position:relative; isolation:isolate; overflow-x:clip; background:transparent; }
 .lobby-backdrop { position:absolute; inset:0; z-index:-4; background:url('/images/bg-arena-ensemble.jpg') center 38%/cover no-repeat; opacity:.14; transform:scale(1.01); }
 .lobby-cursor-shine { position:absolute; inset:0; z-index:-3; pointer-events:none; opacity:var(--home-shine-opacity,0); transition:opacity .35s ease; background:linear-gradient(108deg,transparent calc(var(--home-cursor-x,50%) - 18%),rgba(32,230,240,.08) calc(var(--home-cursor-x,50%) - 5%),rgba(255,255,255,.14) var(--home-cursor-x,50%),rgba(240,43,155,.08) calc(var(--home-cursor-x,50%) + 5%),transparent calc(var(--home-cursor-x,50%) + 18%)); mix-blend-mode:soft-light; }
 .lobby-vignette { position:absolute; inset:0; z-index:-2; pointer-events:none; background:radial-gradient(620px circle at 18% 8%,rgba(32,230,240,.10),transparent 65%),radial-gradient(640px circle at 92% 14%,rgba(251,191,36,.09),transparent 62%),linear-gradient(180deg,rgba(7,11,20,.28) 0%,rgba(7,11,20,.22) 50%,rgba(7,11,20,.45) 100%); }
@@ -346,7 +352,7 @@
 @media (max-width:640px) { .details-page > .relative.z-10 { padding-top:1.25rem; }.details-page > .relative.z-10 > .flex:first-child { align-items:stretch; }.details-page > .relative.z-10 > .flex:first-child .w-full.sm\:w-80 { width:100%; } }
 
 /* Trainer profile — Pokémon Trainer Headquarters */
-.profile-page { min-height:calc(100vh - 4.5rem); position:relative; isolation:isolate; overflow:hidden; background:#070b14; }
+.profile-page { min-height:100dvh; position:relative; isolation:isolate; overflow-x:clip; background:#070b14; }
 .profile-backdrop { position:absolute; inset:0; z-index:-3; background:url('/images/bg-pokedex-cosmos.jpg') center/cover no-repeat; opacity:.34; transform:scale(1.03); }
 .profile-vignette { position:absolute; inset:0; z-index:-2; background:radial-gradient(circle at 20% 20%,rgba(245,158,11,.08),transparent 42%),linear-gradient(180deg,rgba(7,11,20,.65) 0%,rgba(7,11,20,.92) 70%,rgba(7,11,20,.98) 100%); }
 .profile-content { position:relative; }

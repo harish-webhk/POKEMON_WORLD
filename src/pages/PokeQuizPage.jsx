@@ -495,7 +495,7 @@ export default function PokeQuizPage({ roomId: initialRoomId = null, onNavigate 
   }, [roundOutcome, hintsRevealed]);
 
   return (
-    <main className="relative isolate min-h-dvh w-full flex-1 min-w-0 bg-transparent text-white overflow-x-hidden flex flex-col">
+    <main className="relative isolate min-h-dvh w-full flex-1 min-w-0 bg-transparent text-white overflow-x-clip flex flex-col">
       <PokeQuizBackdrop />
       <div className="relative z-10 flex-1 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-5 flex flex-col justify-between gap-5">
         {/* Header & Glowing Frosted-Glass Stats Bar */}

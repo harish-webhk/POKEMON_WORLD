@@ -1052,7 +1052,7 @@ export default function PokemonCatch({ onNavigate }: PokemonCatchProps) {
       onPointerMove={handleViewfinderPointerMove}
       onPointerUp={handleViewfinderPointerUp}
       onPointerCancel={handleViewfinderPointerUp}
-      className="relative w-full min-h-[calc(100vh-56px)] lg:h-screen bg-[#050912] text-white overflow-hidden select-none cursor-grab active:cursor-grabbing"
+      className="relative w-full h-[calc(100dvh-3rem-env(safe-area-inset-top))] md:h-dvh bg-[#050912] text-white overflow-hidden select-none touch-none overscroll-contain cursor-grab active:cursor-grabbing"
     >
       {/* LAYER 1: FULL-SCREEN LIVE REAL CAMERA VIEWFINDER (when toggled on) */}
       <video
@@ -1144,7 +1144,7 @@ export default function PokemonCatch({ onNavigate }: PokemonCatchProps) {
       {/* TOP HUD BAR */}
       <header
         onPointerDown={(e) => e.stopPropagation()}
-        className="relative z-20 flex flex-wrap items-start justify-between gap-3 px-4 sm:px-6 pt-4 pointer-events-none"
+        className="relative z-20 flex flex-wrap items-start justify-between gap-2 sm:gap-3 px-2.5 sm:px-6 pt-2 sm:pt-4 pointer-events-none"
       >
         {/* Top-Left: Always-Accessible ← Back Button, How It Works, Camera Switcher, WebXR */}
         <div className="space-y-2 pointer-events-auto">
@@ -1434,7 +1434,7 @@ export default function PokemonCatch({ onNavigate }: PokemonCatchProps) {
       {!caughtRecord && (
         <div
           onPointerDown={(e) => e.stopPropagation()}
-          className="absolute bottom-4 inset-x-4 sm:inset-x-6 z-20 flex flex-col lg:flex-row items-center lg:items-end justify-between gap-3 pointer-events-none"
+          className="absolute bottom-[max(0.75rem,env(safe-area-inset-bottom))] inset-x-2.5 sm:inset-x-6 z-20 flex flex-col lg:flex-row items-center lg:items-end justify-between gap-2.5 sm:gap-3 pointer-events-none"
         >
           <div className="hidden lg:block w-[260px]" />
 

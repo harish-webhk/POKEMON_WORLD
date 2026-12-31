@@ -28,6 +28,10 @@ import FeedbackReportModal, {
   OPEN_FEEDBACK_MODAL_EVENT,
   openFeedbackModal,
 } from './components/FeedbackReportModal.tsx';
+import DonateSupportModal, {
+  DONATE_MODAL_OPEN_EVENT,
+} from './components/DonateSupportModal.tsx';
+import MobileTopBar from './components/MobileTopBar.tsx';
 import ModerationEnforcementOverlay from './components/ModerationEnforcementOverlay.tsx';
 import { trackModeEvent } from './lib/modeAnalytics.ts';
 import MobileBottomNav from './components/MobileBottomNav.jsx';
@@ -196,12 +200,18 @@ function ArenaShell() {
   const [roomMode, setRoomMode] = useState('draft');
   const [cataloguePreset, setCataloguePreset] = useState(null);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [donateModalOpen, setDonateModalOpen] = useState(false);
 
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
     const onOpenFeedback = () => setFeedbackOpen(true);
+    const onOpenDonate = () => setDonateModalOpen(true);
     window.addEventListener(OPEN_FEEDBACK_MODAL_EVENT, onOpenFeedback);
-    return () => window.removeEventListener(OPEN_FEEDBACK_MODAL_EVENT, onOpenFeedback);
+    window.addEventListener(DONATE_MODAL_OPEN_EVENT, onOpenDonate);
+    return () => {
+      window.removeEventListener(OPEN_FEEDBACK_MODAL_EVENT, onOpenFeedback);
+      window.removeEventListener(DONATE_MODAL_OPEN_EVENT, onOpenDonate);
+    };
   }, []);
 
   useEffect(() => {
@@ -626,10 +636,11 @@ function ArenaShell() {
     )}
     <div
       aria-hidden={showLoadingScreen || undefined}
-      className={`app-shell relative min-h-dvh overflow-x-hidden bg-transparent text-slate-100 ${
+      className={`app-shell relative min-h-dvh overflow-x-clip bg-transparent text-slate-100 ${
         showLoadingScreen ? 'invisible overflow-hidden max-h-dvh' : ''
       }`}
     >
+      <MobileTopBar route={route} onNavigate={navigate} />
       {/* Persistent Global Full-Bleed Wallpaper (locked per route on frame 1 so Suspense/loading never flashes a conflicting background) */}
       <div
         aria-hidden="true"
@@ -665,7 +676,15 @@ function ArenaShell() {
       />
       {route === 'home' && <GameHomePage onNavigate={navigate} />}
 
-      <div className="w-full flex-1 min-w-0 pb-24 md:pb-16">
+      <div
+        className={`w-full flex-1 min-w-0 ${
+          route === 'home'
+            ? ''
+            : ['catch', 'battle', 'arena-3d', 'raid', 'gauntlet'].includes(route)
+              ? 'pt-[calc(3rem+env(safe-area-inset-top))] md:pt-0'
+              : 'pt-[calc(3.25rem+env(safe-area-inset-top))] pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pt-0 md:pb-16'
+        }`}
+      >
       <RouteErrorBoundary routeKey={route} onGoHome={() => navigate('home')}>
       <Suspense fallback={<RouteLoadingFallback />}>
         {route === 'pokedex' && (
@@ -926,6 +945,11 @@ function ArenaShell() {
         onOpenReceipt={(receiptId) => navigate('exchange', `receipt/${receiptId}`)}
       />
       <FeedbackReportModal open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
+      <DonateSupportModal
+        open={donateModalOpen}
+        onClose={() => setDonateModalOpen(false)}
+        onNavigate={navigate}
+      />
       <ModerationEnforcementOverlay />
       <Suspense fallback={null}>
         <ProUpgradeModal onNavigate={navigate} />
@@ -949,7 +973,7 @@ function ArenaShell() {
       ].includes(route) && (
         <div
           data-testid="app-fallback-audio-controls"
-          className="fixed top-[max(0.75rem,env(safe-area-inset-top))] right-3 sm:right-4 z-[66] pointer-events-auto"
+          className="hidden md:block fixed top-[max(0.75rem,env(safe-area-inset-top))] right-4 z-[66] pointer-events-auto"
         >
           <AudioControls variant="compact" />
         </div>

@@ -376,7 +376,7 @@ export default function AuctionEntryPage({ onNavigate }) {
   );
 
   return (
-    <div className="relative isolate min-h-dvh bg-[#070b14] pt-7 sm:pt-9 px-4 flex flex-col items-center justify-start sm:justify-center overflow-x-hidden pl-dock-clearance">
+    <div className="relative isolate min-h-dvh bg-[#070b14] pt-5 sm:pt-9 px-3.5 sm:px-4 flex flex-col items-center justify-start sm:justify-center overflow-x-clip pl-dock-clearance">
       <AuctionBackdrop />
       <div className="relative z-20 w-full flex flex-col items-center">
       {screen === 'entry' && (

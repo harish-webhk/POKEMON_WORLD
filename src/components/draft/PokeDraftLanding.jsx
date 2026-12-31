@@ -7,6 +7,7 @@ import {
   Cpu,
   DoorOpen,
   Globe,
+  History,
   KeyRound,
   Loader2,
   LogOut,
@@ -25,6 +26,7 @@ import { normalizeInviteCode } from '../../services/roomService.js';
 import { isSupabaseConfigured } from '../../services/supabaseClient.js';
 import { playSound } from '../../services/soundManager.js';
 import PokeDraftBackdrop from './PokeDraftBackdrop.jsx';
+import DraftHistoryPanel from './DraftHistoryPanel.jsx';
 import BackButton from '../BackButton.jsx';
 import HowItWorksButton from '../tutorials/HowItWorksButton.jsx';
 import AudioControls from '../AudioControls.tsx';
@@ -229,6 +231,7 @@ export default function PokeDraftLanding({
   const [featuredRetryNonce, setFeaturedRetryNonce] = useState(0);
   const [localPlayerCount, setLocalPlayerCount] = useState(2);
   const [selectedMode, setSelectedMode] = useState('local'); // 'online' | 'local' | 'cpu'
+  const [historyModalOpen, setHistoryModalOpen] = useState(false);
 
   const handleRetryFeatured = useCallback(() => {
     playSound('select', { forceGesture: true });
@@ -349,10 +352,10 @@ export default function PokeDraftLanding({
   };
 
   return (
-    <div className="lobby-page relative isolate min-h-dvh overflow-x-hidden bg-[#070b14] text-slate-100">
+    <div className="lobby-page relative isolate min-h-dvh overflow-x-clip bg-[#070b14] text-slate-100">
       <PokeDraftBackdrop />
 
-      <main className="relative z-20 max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-5 pl-dock-clearance">
+      <main className="relative z-20 max-w-[1520px] mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-5 pl-dock-clearance">
         {/* HERO HEADER */}
         <header className="space-y-3">
           <div className="flex flex-wrap items-start sm:items-center justify-between gap-4">
@@ -402,7 +405,20 @@ export default function PokeDraftLanding({
                 {isConnected ? 'Connected' : 'Disconnected'}
               </span>
 
-              <div>
+              <button
+                type="button"
+                data-testid="pokedraft-history-btn"
+                onClick={() => {
+                  playSound('select', { forceGesture: true });
+                  setHistoryModalOpen(true);
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0d1422]/75 backdrop-blur-md border border-cyan-400/45 text-xs font-bold text-cyan-200 hover:bg-cyan-500/20 hover:border-cyan-300 transition-colors cursor-pointer"
+              >
+                <History className="w-3.5 h-3.5" />
+                Draft History
+              </button>
+
+              <div className="hidden md:block">
                 <AudioControls variant="compact" />
               </div>
 
@@ -412,7 +428,7 @@ export default function PokeDraftLanding({
                   playSound('navigate', { forceGesture: true });
                   onNavigate('home');
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0d1422]/60 backdrop-blur-md border border-rose-400/45 text-xs font-bold text-rose-200 hover:bg-rose-500/20 hover:border-rose-400 transition-colors cursor-pointer"
+                className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0d1422]/60 backdrop-blur-md border border-rose-400/45 text-xs font-bold text-rose-200 hover:bg-rose-500/20 hover:border-rose-400 transition-colors cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 Exit
@@ -1003,6 +1019,44 @@ export default function PokeDraftLanding({
           }
         }}
       />
+      {historyModalOpen && (
+        <div
+          className="fixed inset-0 z-[80] bg-slate-950/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4"
+          onClick={() => setHistoryModalOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Draft History"
+        >
+          <div
+            className="w-full sm:max-w-2xl max-h-[86dvh] flex flex-col rounded-t-3xl sm:rounded-2xl bg-[#0B1221] border border-cyan-400/35 shadow-2xl overflow-hidden pb-[env(safe-area-inset-bottom)]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-white/10">
+              <div className="flex items-center gap-2">
+                <History className="w-4 h-4 text-cyan-300" />
+                <h2 className="font-display text-sm sm:text-base font-black uppercase tracking-wider text-white">
+                  Draft History
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setHistoryModalOpen(false)}
+                className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-bold text-slate-300 hover:text-white cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto p-4 sm:p-5">
+              <DraftHistoryPanel
+                onNavigate={(route, param) => {
+                  setHistoryModalOpen(false);
+                  onNavigate?.(route, param);
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -314,7 +314,7 @@ export default function BattleResultsPage({
   const resolvedFallbackParam = hasRemoteRoom ? roomId : null;
 
   return (
-    <div className="relative min-h-[calc(100vh-4.25rem)] overflow-hidden">
+    <div className="relative min-h-[calc(100dvh-4.25rem)] overflow-x-clip">
       <ArenaHeroBackdrop imageUrl="/images/bg-arena-ensemble.jpg" opacityClass="opacity-[0.20]" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">

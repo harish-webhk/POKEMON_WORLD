@@ -496,7 +496,7 @@ export default function PokePacksPage({ param = null, onNavigate }) {
   );
 
   return (
-    <main className="relative isolate min-h-dvh w-full flex-1 min-w-0 bg-transparent text-slate-100 pl-mobile-nav-clearance overflow-x-hidden">
+    <main className="relative isolate min-h-dvh w-full flex-1 min-w-0 bg-transparent text-slate-100 pl-mobile-nav-clearance overflow-x-clip">
       {/* Permanent Exclusive 10-Card Mega/Primal EX Grid Background */}
       <PokePacksBackdrop />
 

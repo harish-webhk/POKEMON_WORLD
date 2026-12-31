@@ -150,7 +150,7 @@ export default function ScaleComparisonTable({
             : 'No guesses match the selected filter.'}
         </div>
       ) : (
-        <div className="overflow-x-auto pb-1">
+        <div className="w-full max-w-full overflow-x-auto pb-1">
           <div className="min-w-[640px] space-y-2">
             {/* Table Column Headers */}
             <div

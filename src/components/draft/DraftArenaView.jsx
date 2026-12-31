@@ -820,7 +820,7 @@ export default function DraftArenaView({
   return (
     <div
       data-testid="draft-arena-turn-view"
-      className="draft-arena-page min-h-dvh w-full relative isolate flex flex-col justify-between p-4 sm:p-6 overflow-x-hidden bg-[#070b14] text-slate-100"
+      className="draft-arena-page min-h-dvh w-full relative isolate flex flex-col justify-between p-3 sm:p-6 overflow-x-clip bg-[#070b14] text-slate-100"
     >
       <PokeDraftBackdrop />
 
@@ -870,8 +870,8 @@ export default function DraftArenaView({
               )}
             </div>
 
-            {/* Mobile Status Cluster (compact on < lg) */}
-            <div className="flex lg:hidden items-center gap-1.5">
+            {/* Tablet Status Cluster (mobile top bar already handles audio on < md) */}
+            <div className="hidden md:flex lg:hidden items-center gap-1.5">
               <AudioControls variant="compact" iconsOnly />
             </div>
           </div>

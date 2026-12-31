@@ -1089,7 +1089,7 @@ export default function PokeExchangePage({ param = null, onNavigate }) {
     : null;
 
   return (
-    <main className="relative isolate min-h-dvh w-full flex-1 min-w-0 bg-transparent text-slate-100 flex flex-col overflow-x-hidden">
+    <main className="relative isolate min-h-dvh w-full flex-1 min-w-0 bg-transparent text-slate-100 flex flex-col overflow-x-clip">
       <ExchangeBackdrop />
       <div className="relative z-10 w-full max-w-[1600px] mx-auto px-4 sm:px-6 pt-4 pb-6 pl-dock-clearance flex-1 space-y-4">
         {/* 1. UNIFIED FROSTED GLASS COMMAND HEADER */}
@@ -1164,7 +1164,9 @@ export default function PokeExchangePage({ param = null, onNavigate }) {
                 onOpenReceipt={(rid) => onNavigate?.('exchange', `receipt/${rid}`)}
               />
 
-              <AudioControls variant="compact" />
+              <div className="hidden md:block">
+                <AudioControls variant="compact" />
+              </div>
 
               <button
                 type="button"

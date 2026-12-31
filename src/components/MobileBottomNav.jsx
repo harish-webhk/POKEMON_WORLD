@@ -18,7 +18,19 @@ const TABS = [
   { label: 'Profile', icon: User, route: 'profile', matches: (route) => route === 'profile' },
 ];
 
+const FULLSCREEN_GAMEPLAY_ROUTES = new Set([
+  'catch',
+  'battle',
+  'arena-3d',
+  'raid',
+  'gauntlet',
+]);
+
 export default function MobileBottomNav({ route, onNavigate }) {
+  if (FULLSCREEN_GAMEPLAY_ROUTES.has(route)) {
+    return null;
+  }
+
   return (
     <nav
       aria-label="Mobile navigation"
