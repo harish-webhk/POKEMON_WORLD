@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -16,6 +17,7 @@ import {
   Swords,
   Trophy,
   Wind,
+  X,
 } from 'lucide-react';
 import AudioControls from '../components/AudioControls.tsx';
 import ArenaHeroBackdrop from '../components/ArenaHeroBackdrop.jsx';
@@ -275,8 +277,10 @@ export default function PokemonBattleArena({
     !alreadySubmittedThisRound &&
     !battle.actionLoading &&
     !isStageLocked &&
-    actingActive &&
-    !actingActive.fainted;
+    !iNeedForcedSwitch &&
+    Boolean(actingActive) &&
+    !actingActive.fainted &&
+    (actingActive.current_hp ?? 0) > 0;
   const canSubmitSwitch =
     !battle.actionLoading &&
     !isStageLocked &&
@@ -817,6 +821,23 @@ export default function PokemonBattleArena({
     setPendingSwitchSlot(slotNumber);
   };
 
+  const handleImmediateSwitch = async (e, slotNumber) => {
+    e?.stopPropagation?.();
+    if (!canSubmitSwitch || slotNumber == null) return;
+    if (submittingActionRef.current || battle.actionLoading) return;
+    submittingActionRef.current = true;
+    setSelectedMoveIndex(null);
+    setPendingSwitchSlot(slotNumber);
+    try {
+      await battle.switchPokemon(slotNumber);
+      setPendingSwitchSlot(null);
+      setShowSwitchMenu(false);
+      setShowReplacementModal(false);
+    } finally {
+      submittingActionRef.current = false;
+    }
+  };
+
   const handleConfirmSwitch = async (e) => {
     e?.stopPropagation?.();
     if (!canSubmitSwitch || pendingSwitchSlot == null) return;
@@ -827,6 +848,7 @@ export default function PokemonBattleArena({
       await battle.switchPokemon(slotToSwitch);
       setPendingSwitchSlot(null);
       setShowSwitchMenu(false);
+      setShowReplacementModal(false);
     } finally {
       submittingActionRef.current = false;
     }
@@ -1653,120 +1675,6 @@ export default function PokemonBattleArena({
               )}
             </div>
 
-            {/* IN-STAGE SWITCH POKÉMON MODAL PANEL (Strictly suppressed while KO / recall animations play) */}
-            {((showSwitchMenu && !isAnimatingTurn && !isRecalling) ||
-              (showReplacementModal && iNeedForcedSwitch && !isAnimatingTurn && !isRecalling)) && (
-              <div
-                data-testid="switch-pokemon-panel"
-                className={`pointer-events-auto absolute bottom-[10.5rem] sm:bottom-[9.25rem] inset-x-3 sm:inset-x-4 max-w-2xl mx-auto max-h-[calc(100%-11.5rem)] overflow-y-auto z-40 rounded-2xl bg-slate-950/94 backdrop-blur-xl border p-4 space-y-3 shadow-[0_24px_60px_rgba(0,0,0,0.85)] ${
-                  iNeedForcedSwitch ? 'border-rose-400/75' : 'border-teal-500/50'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <h2 className="font-display text-xs font-bold uppercase tracking-wider text-teal-300 flex items-center gap-1.5">
-                    <ArrowLeftRight className="w-3.5 h-3.5" />
-                    {iNeedForcedSwitch
-                      ? `${actingTrainerName}: Choose Replacement Pokémon`
-                      : `Switch Pokémon (${actingTrainerName})`}
-                  </h2>
-                  <span className="font-mono-num text-[11px] text-slate-400">
-                    {actingRemaining}/{actingSlots.length} Ready
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-52 overflow-y-auto pr-1">
-                  {actingSlots.map((slot) => {
-                    const isActive = actingActive?.slot_number === slot.slot_number;
-                    const isFainted = slot.fainted || slot.current_hp <= 0;
-                    const disabled = !canSubmitSwitch || isActive || isFainted;
-                    const isSelectedForSwitch = pendingSwitchSlot === slot.slot_number;
-                    const pct = Math.max(
-                      0,
-                      Math.min(100, Math.round((slot.current_hp / Math.max(1, slot.max_hp)) * 100))
-                    );
-
-                    return (
-                      <button
-                        key={slot.slot_number}
-                        type="button"
-                        data-testid={`switch-candidate-${slot.slot_number}`}
-                        aria-pressed={isSelectedForSwitch}
-                        disabled={disabled}
-                        onClick={(e) => handleSelectSwitchCandidate(e, slot.slot_number)}
-                        className={`rounded-xl border p-2 text-left flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
-                          isSelectedForSwitch
-                            ? 'bg-sky-500/20 border-sky-400 ring-2 ring-sky-400/40'
-                            : isActive
-                              ? 'bg-amber-400/15 border-amber-400/60'
-                              : isFainted
-                                ? 'bg-slate-950/70 border-slate-800/60'
-                                : 'bg-[#0B0F17] border-slate-800 hover:border-teal-400/60'
-                        }`}
-                      >
-                        <PokemonImage
-                          officialArtworkUrl={slot.artwork_url || slot.sprite}
-                          frontSpriteUrl={slot.sprite_url || slot.sprite}
-                          alt={slot.pokemon_name || slot.name}
-                          className={`w-10 h-10 shrink-0 ${isFainted ? 'grayscale' : ''}`}
-                        />
-                        <div className="min-w-0 flex-1 space-y-1">
-                          <div className="flex items-center justify-between gap-1 text-[11px]">
-                            <span className="font-bold text-slate-100 truncate">
-                              {slot.pokemon_name || slot.name}
-                            </span>
-                            <span className="font-mono-num text-[9px] text-slate-400 shrink-0">
-                              {isActive ? 'ACTIVE' : isFainted ? 'KO' : `${pct}%`}
-                            </span>
-                          </div>
-                          <div className="h-1 rounded-full bg-slate-900 overflow-hidden">
-                            <div
-                              className={`h-full ${hpBarColorClass(slot.current_hp, slot.max_hp)}`}
-                              style={{ width: `${pct}%` }}
-                            />
-                          </div>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
-                  {!iNeedForcedSwitch ? (
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e?.stopPropagation?.();
-                        setPendingSwitchSlot(null);
-                        setShowSwitchMenu(false);
-                      }}
-                      className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-semibold text-slate-300 hover:text-white cursor-pointer"
-                    >
-                      Cancel
-                    </button>
-                  ) : (
-                    <span className="text-[11px] text-rose-300 font-semibold">
-                      Select an eligible replacement
-                    </span>
-                  )}
-
-                  <button
-                    type="button"
-                    data-testid="confirm-switch-btn"
-                    disabled={!canSubmitSwitch || pendingSwitchSlot == null || battle.actionLoading}
-                    onClick={handleConfirmSwitch}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-black text-xs uppercase tracking-wider cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-                  >
-                    <ArrowLeftRight className="w-3.5 h-3.5" />
-                    <span>
-                      {selectedSwitchSlotObj
-                        ? `Confirm Switch: ${selectedSwitchSlotObj.pokemon_name || selectedSwitchSlotObj.name}`
-                        : 'Confirm Switch'}
-                    </span>
-                  </button>
-                </div>
-              </div>
-            )}
-
             </div>
 
             {/* MOBILE LANDSCAPE COMPACT TURN-BASED COMMAND TRAY (4 Moves + Confirm/Switch, NO Joystick) */}
@@ -2101,6 +2009,172 @@ export default function PokemonBattleArena({
           </div>
         )}
       </div>
+
+      {/* TOP-LEVEL FIXED Z-50 SWITCH / REPLACEMENT POKÉMON MODAL (Never clipped by landscape stage or HUD) */}
+      {(() => {
+        const shouldShowSwitchModal =
+          (showSwitchMenu && !isAnimatingTurn && !isRecalling) ||
+          (showReplacementModal && iNeedForcedSwitch && !isAnimatingTurn && !isRecalling);
+        if (!shouldShowSwitchModal) return null;
+
+        const modalContent = (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={iNeedForcedSwitch ? 'Choose Replacement Pokémon' : 'Switch Pokémon'}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-3 pointer-events-auto"
+            onClick={(e) => {
+              if (e.target === e.currentTarget && !iNeedForcedSwitch) {
+                setPendingSwitchSlot(null);
+                setShowSwitchMenu(false);
+              }
+            }}
+          >
+            <div
+              data-testid="switch-pokemon-panel"
+              className={`w-full max-w-xl max-h-[85dvh] overflow-y-auto rounded-2xl bg-[#0b1120] border p-3 flex flex-col gap-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.92)] ${
+                iNeedForcedSwitch ? 'border-rose-400/50' : 'border-cyan-400/30'
+              }`}
+            >
+              {/* Header */}
+              <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-white/10">
+                <div className="flex items-center gap-2 min-w-0">
+                  <ArrowLeftRight
+                    className={`w-4 h-4 shrink-0 ${
+                      iNeedForcedSwitch ? 'text-rose-400' : 'text-cyan-400'
+                    }`}
+                  />
+                  <h2 className="font-display text-xs sm:text-sm font-black uppercase tracking-wider text-white truncate">
+                    {iNeedForcedSwitch
+                      ? 'CHOOSE REPLACEMENT POKÉMON'
+                      : `SWITCH POKÉMON • ${actingTrainerName}`}
+                  </h2>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="font-mono-num text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-900 border border-white/10 text-emerald-300">
+                    {actingRemaining}/{actingSlots.length} Ready
+                  </span>
+                  {!iNeedForcedSwitch && (
+                    <button
+                      type="button"
+                      aria-label="Close switch menu"
+                      onClick={(e) => {
+                        e?.stopPropagation?.();
+                        setPendingSwitchSlot(null);
+                        setShowSwitchMenu(false);
+                      }}
+                      className="w-7 h-7 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white cursor-pointer"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Pokémon Bench Grid (2-col mobile landscape / 3-col wider) */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                {actingSlots.map((slot) => {
+                  const isActive = actingActive?.slot_number === slot.slot_number;
+                  const isFainted = slot.fainted || (slot.current_hp ?? 0) <= 0;
+                  const disabled = !canSubmitSwitch || isActive || isFainted || battle.actionLoading;
+                  const isReadyBench = !isActive && !isFainted;
+                  const isSelectedForSwitch = pendingSwitchSlot === slot.slot_number;
+                  const curHp = Math.max(0, Math.round(slot.current_hp ?? 0));
+                  const maxHp = Math.max(1, Math.round(slot.max_hp ?? 1));
+                  const pct = Math.max(0, Math.min(100, Math.round((curHp / maxHp) * 100)));
+                  const slotPrimaryType = slot.primary_type || slot.types?.[0] || 'normal';
+                  const slotSecondaryType = slot.secondary_type || slot.types?.[1] || null;
+                  const slotName = slot.pokemon_name || slot.name || `Slot #${slot.slot_number}`;
+
+                  return (
+                    <button
+                      key={slot.slot_number}
+                      type="button"
+                      data-testid={`switch-candidate-${slot.slot_number}`}
+                      aria-pressed={isSelectedForSwitch}
+                      disabled={disabled}
+                      onClick={(e) => handleImmediateSwitch(e, slot.slot_number)}
+                      className={`p-2.5 rounded-xl border text-left flex items-center gap-2.5 transition ${
+                        isReadyBench
+                          ? 'border-emerald-400/50 bg-emerald-950/30 hover:bg-emerald-900/45 hover:border-emerald-300/80 cursor-pointer active:scale-95'
+                          : 'border-slate-800/80 bg-slate-900/60 opacity-40 pointer-events-none'
+                      } ${isSelectedForSwitch ? 'ring-2 ring-emerald-300' : ''}`}
+                    >
+                      <PokemonImage
+                        officialArtworkUrl={slot.artwork_url || slot.sprite}
+                        frontSpriteUrl={slot.sprite_url || slot.sprite}
+                        alt={slotName}
+                        className={`w-11 h-11 shrink-0 ${isFainted ? 'grayscale' : ''}`}
+                      />
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <div className="flex items-start justify-between gap-1">
+                          <span className="text-xs font-bold text-white leading-tight break-words">
+                            {slotName}
+                          </span>
+                          {(isActive || isFainted) && (
+                            <span
+                              className={`shrink-0 px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider ${
+                                isFainted
+                                  ? 'bg-rose-500/20 text-rose-300 border border-rose-400/40'
+                                  : 'bg-amber-500/20 text-amber-200 border border-amber-400/40'
+                              }`}
+                            >
+                              {isFainted ? 'FAINTED' : 'ACTIVE'}
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-1 flex-wrap">
+                          <PokemonTypes
+                            primaryType={slotPrimaryType}
+                            secondaryType={slotSecondaryType}
+                            size="xs"
+                          />
+                        </div>
+                        <div className="space-y-0.5">
+                          <div className="h-1.5 rounded-full bg-slate-900 overflow-hidden">
+                            <div
+                              className={`h-full ${hpBarColorClass(curHp, maxHp)}`}
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                          <div className="text-[10px] font-mono-num text-slate-300 font-semibold">
+                            HP {curHp}/{maxHp}
+                          </div>
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Compact Footer Hint */}
+              <div className="flex items-center justify-between gap-2 pt-1 border-t border-white/10 text-[11px]">
+                <span className={iNeedForcedSwitch ? 'text-rose-300 font-semibold' : 'text-slate-400'}>
+                  {battle.actionLoading
+                    ? 'Sending out replacement Pokémon...'
+                    : 'Tap a ready Pokémon to switch in immediately'}
+                </span>
+                {selectedSwitchSlotObj && (
+                  <button
+                    type="button"
+                    data-testid="confirm-switch-btn"
+                    disabled={!canSubmitSwitch || pendingSwitchSlot == null || battle.actionLoading}
+                    onClick={handleConfirmSwitch}
+                    className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-emerald-400 text-slate-950 font-black text-[11px] uppercase cursor-pointer"
+                  >
+                    <ArrowLeftRight className="w-3 h-3" />
+                    <span>Send Out</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        );
+
+        return typeof document !== 'undefined'
+          ? createPortal(modalContent, document.body)
+          : modalContent;
+      })()}
     </div>
   );
 }
