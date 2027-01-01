@@ -17,11 +17,21 @@
 .upg button { cursor: pointer; }
 .upg :is(button, a, input):focus-visible { outline: 2px solid #ffe08a; outline-offset: 2px; }
 /* Backdrop: picture, light shafts from above, stadium floodlights, dust */
-.upg-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #0b1730; pointer-events: none; }
+.upg-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #091326; pointer-events: none; }
 .upg-bg > * { position: absolute; }
+.upg-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 62% at 50% 52%, rgba(9, 17, 34, 0.32) 0%, rgba(9, 17, 34, 0.12) 55%, rgba(5, 10, 22, 0.42) 100%),
+    linear-gradient(180deg, rgba(6, 12, 26, 0.34) 0%, transparent 24%, transparent 76%, rgba(6, 14, 24, 0.50) 100%);
+}
 .upg-bg-img {
   inset: -14px;
   background: center / cover no-repeat;
+  filter: saturate(1.04) contrast(1.02);
   transform: translate3d(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 5px), 0);
   transition: transform 0.35s ease-out;
 }
@@ -138,7 +148,7 @@
   width: calc(var(--u) * 757);
   margin: calc(var(--u) * 29) auto 0;
 }
-/* The box and its Pokémon tilt together, with the Pokémon nearer the viewer. Text stays flat and sharp. */
+/* The box and its PokÃ©mon tilt together, with the PokÃ©mon nearer the viewer. Text stays flat and sharp. */
 .upg-3d {
   position: absolute;
   inset: 0;
@@ -150,10 +160,13 @@
   position: absolute;
   inset: 0;
   border-radius: calc(var(--u) * 13);
-  background: linear-gradient(180deg, rgba(25, 34, 58, 0.8), rgba(17, 29, 43, 0.82) 60%, rgba(16, 30, 36, 0.84));
-  -webkit-backdrop-filter: blur(calc(var(--u) * 9));
-  backdrop-filter: blur(calc(var(--u) * 9));
-  box-shadow: calc(var(--u) * -3) 0 calc(var(--u) * 20) rgba(246, 200, 90, 0.2), 0 calc(var(--u) * 14) calc(var(--u) * 40) rgba(0, 0, 0, 0.35);
+  background: linear-gradient(180deg, rgba(16, 26, 48, 0.78), rgba(13, 24, 40, 0.83) 56%, rgba(12, 26, 36, 0.86));
+  -webkit-backdrop-filter: blur(calc(var(--u) * 11)) saturate(1.15);
+  backdrop-filter: blur(calc(var(--u) * 11)) saturate(1.15);
+  box-shadow:
+    0 0 calc(var(--u) * 34) rgba(246, 200, 90, 0.16),
+    0 calc(var(--u) * 18) calc(var(--u) * 54) rgba(3, 8, 22, 0.62),
+    inset 0 1px 0 rgba(255, 232, 175, 0.22);
 }
 .upg-glass::after {
   content: '';
@@ -165,7 +178,7 @@
   -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
-.upg-hang { position: absolute; max-width: none; pointer-events: none; user-select: none; transform: translateZ(14px); filter: drop-shadow(0 calc(var(--u) * 9) calc(var(--u) * 9) rgba(2, 6, 20, 0.6)) drop-shadow(0 0 calc(var(--u) * 12) rgba(255, 214, 130, 0.22)); }
+.upg-hang { position: absolute; max-width: none; pointer-events: none; user-select: none; transform: translateZ(14px); filter: drop-shadow(0 calc(var(--u) * 10) calc(var(--u) * 12) rgba(4, 10, 26, 0.72)) drop-shadow(0 0 calc(var(--u) * 14) rgba(255, 214, 130, 0.22)); }
 /* Offsets are measured from the panel corner in the design. */
 .upg-hang-left { left: calc(var(--u) * var(--hang) * -174); top: calc(var(--u) * var(--hang) * -45); width: calc(var(--u) * var(--hang) * 264); }
 .upg-hang-right { right: calc(var(--u) * var(--hang) * -164); top: calc(var(--u) * var(--hang) * -53); width: calc(var(--u) * var(--hang) * 270); }
