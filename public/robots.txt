@@ -1,11 +1,7 @@
 User-agent: *
 Allow: /
-Allow: /pokedex
-Allow: /pokemon
-Allow: /pokedraft
-Allow: /auction-hub
 
-# Private multiplayer sessions & auth pages are excluded from indexing
+# Private multiplayer sessions, admin & auth pages are excluded from indexing
 Disallow: /rooms/
 Disallow: /lobby/
 Disallow: /setup/
@@ -14,9 +10,14 @@ Disallow: /draft/
 Disallow: /auction/
 Disallow: /battle/
 Disallow: /battle-results/
+Disallow: /comparison/
 Disallow: /team/
 Disallow: /team-compare/
+Disallow: /friends/chat
 Disallow: /login
 Disallow: /register
 Disallow: /onboarding
 Disallow: /profile
+Disallow: /admin
+
+Sitemap: https://pokedropin.com/sitemap.xml

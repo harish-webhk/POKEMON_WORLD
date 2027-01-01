@@ -18,7 +18,7 @@ const STATIC_PUBLIC_ROUTES = [
     title: 'PokéDropIn — Competitive Pokédex, PokéDraft, PokéRaid & 3D Battle Hub',
     description:
       'Drop in and explore 1,025+ Pokémon across 9 generations, build teams in live wallet Auctions or alternating PokéDraft rooms, challenge 100 PokéRaid bosses, and battle 6v6.',
-    ogImage: `${SITE_URL}/og-banner.png`,
+    ogImage: `${SITE_URL}/pokedropin-logo.png`,
     priority: '1.0',
     changefreq: 'daily',
     heading: 'PokéDropIn',
@@ -73,7 +73,7 @@ const STATIC_PUBLIC_ROUTES = [
     title: 'Privacy Policy — PokéDropIn',
     description:
       'Plain-English Privacy Policy for PokéDropIn covering account data, gameplay storage, external donations, Supabase/Vercel/PokéAPI infrastructure, and account deletion rights.',
-    ogImage: `${SITE_URL}/og-banner.png`,
+    ogImage: `${SITE_URL}/pokedropin-logo.png`,
     priority: '0.4',
     changefreq: 'monthly',
     heading: 'Privacy Policy',
@@ -84,7 +84,7 @@ const STATIC_PUBLIC_ROUTES = [
     title: 'Terms of Service — PokéDropIn',
     description:
       'Terms of Service for PokéDropIn covering our unofficial fan project disclaimer, user conduct, virtual items, voluntary donations, and service availability.',
-    ogImage: `${SITE_URL}/og-banner.png`,
+    ogImage: `${SITE_URL}/pokedropin-logo.png`,
     priority: '0.4',
     changefreq: 'monthly',
     heading: 'Terms of Service',
