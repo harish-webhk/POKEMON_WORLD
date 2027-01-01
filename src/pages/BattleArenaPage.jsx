@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { ShieldAlert, Swords } from 'lucide-react';
 import { resolveMemberDisplayName } from '../utils/matchConfig.js';
 import MatchFlowHeader from '../components/MatchFlowHeader.jsx';
+import LoadingScreen from '../components/LoadingScreen.tsx';
 import { useAuth } from '../hooks/useAuth.jsx';
 import { useMatchSetup } from '../hooks/useMatchSetup.js';
 import { usePokemonBattle } from '../hooks/usePokemonBattle.js';
@@ -46,12 +47,7 @@ export default function BattleArenaPage({ roomId, typeMatrix, onNavigate }) {
   }
 
   if (setup.loading || teamsLoading || battle.loading) {
-    return (
-      <div className="min-h-dvh overflow-x-clip max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-4">
-        <div className="h-24 pl-glass-card animate-pulse" />
-        <div className="h-[460px] pl-glass-card animate-pulse" />
-      </div>
-    );
+    return <LoadingScreen message="PREPARING 3D BATTLEFIELD..." />;
   }
 
   if (setup.wasRemoved) {

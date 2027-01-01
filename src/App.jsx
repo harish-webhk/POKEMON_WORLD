@@ -159,12 +159,7 @@ const APP_SHELL_SIDEBAR_ROUTES = new Set([
 ]);
 
 function RouteLoadingFallback() {
-  return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-4">
-      <div className="h-12 rounded-2xl bg-[#0d1422]/60 backdrop-blur-md border border-white/15 animate-pulse" />
-      <div className="h-56 rounded-2xl bg-[#0d1422]/55 backdrop-blur-md border border-white/15 animate-pulse" />
-    </div>
-  );
+  return <LoadingScreen />;
 }
 
 function ArenaShell() {
@@ -1017,7 +1012,14 @@ function ArenaShell() {
           }`}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-300">
-            <span>PokéDropIn — Competitive Pokédex, PokéDraft, PokéRaid &amp; 3D Battle Hub</span>
+            <div className="flex items-center gap-2.5">
+              <img
+                src="/pokedropin-logo.png"
+                alt="PokéDropIn"
+                className="h-6 sm:h-7 w-auto object-contain select-none pointer-events-none shrink-0"
+              />
+              <span className="hidden sm:inline">— Competitive Pokédex, PokéDraft, PokéRaid &amp; 3D Battle Hub</span>
+            </div>
             <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-4">
               {[
                 { href: '/', route: 'home', label: 'Home' },

@@ -174,24 +174,18 @@ export default function Navbar({
   return (
     <header className={currentRoute === 'home' ? 'home-navbar' : 'border-b border-slate-800/90 bg-[#0D1320]/95 backdrop-blur sticky top-0 z-20'}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
-        {/* Native Brand Emblem */}
+        {/* PokéDropIn Wordmark Logo */}
         <button
           type="button"
           onClick={() => handleNavClick(() => onNavigate('home'))}
-          className="flex items-center gap-2.5 text-left cursor-pointer group shrink-0"
+          aria-label="PokéDropIn Home"
+          className="flex items-center gap-2 text-left cursor-pointer group shrink-0"
         >
-          <PokeDropInCrest
-            title="PokéDropIn"
-            className="h-10 w-9 drop-shadow-[0_0_10px_rgba(34,211,238,0.34)] transition-transform duration-200 group-hover:scale-105"
+          <img
+            src="/pokedropin-logo.png"
+            alt="PokéDropIn"
+            className="h-7 sm:h-8 w-auto object-contain select-none pointer-events-none drop-shadow-[0_0_10px_rgba(34,211,238,0.28)] transition-transform duration-200 group-hover:scale-[1.03]"
           />
-          <div className="leading-tight">
-            <span className="block font-display text-sm sm:text-base font-extrabold tracking-tight text-slate-50">
-              PokéDropIn
-            </span>
-            <span className="hidden sm:block text-[9px] font-bold uppercase tracking-[0.18em] text-cyan-300/80">
-              Draft · Raid · 3D
-            </span>
-          </div>
         </button>
 
         {/* Primary Compact Links (hidden on PokéDraft minimal header) */}

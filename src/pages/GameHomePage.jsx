@@ -788,9 +788,10 @@ export default function GameHomePage({ onNavigate }) {
               aria-label="Open Trainer Profile"
               className="flex items-center gap-2.5 text-left group cursor-pointer shrink-0"
             >
-              <PokeDropInCrest
-                title="PokéDropIn"
-                className="w-8 h-9 sm:w-9 sm:h-10 drop-shadow-[0_0_12px_rgba(34,211,238,0.4)] transition-transform duration-200 group-hover:scale-105 shrink-0"
+              <img
+                src="/pokedropin-logo.png"
+                alt="PokéDropIn"
+                className="h-7 sm:h-8 w-auto object-contain select-none pointer-events-none drop-shadow-[0_0_12px_rgba(34,211,238,0.34)] transition-transform duration-200 group-hover:scale-[1.03] shrink-0"
               />
               <div className="min-w-0">
                 <div className="text-[9px] font-black uppercase tracking-[0.22em] text-amber-300/90 leading-none">

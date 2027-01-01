@@ -6,13 +6,23 @@ export interface LoadingScreenProps {
   progressionLoading?: boolean;
   databaseLoading?: boolean;
   lockedBackgroundUrl?: string | null;
-  onComplete: () => void;
+  message?: string;
+  inline?: boolean;
+  onComplete?: () => void;
 }
 
+const DEFAULT_STATUS_MESSAGES = [
+  'ENTERING ARENA...',
+  'LOADING POKÉDEX DATA...',
+  'PREPARING BATTLEFIELD...',
+];
+
 /**
- * Full-screen Legendary startup loading screen (Arceus, Rayquaza, Lugia & holographic Poké Ball core),
- * or pixel-locked route background when `lockedBackgroundUrl` is supplied (e.g. PokéDraft).
- * Animates smoothly from 0% to 100% as initial app hydration finishes, then fades out cleanly.
+ * Unified animated PokéDropIn Loading / Splash Screen.
+ * Supports:
+ * 1. Initial app boot / hydration splash (when `onComplete` is provided)
+ * 2. React.Suspense fallback for lazy-loaded routes (no `onComplete`)
+ * 3. Heavy 3D battle / raid asset initialization (with optional custom `message`)
  */
 export default function LoadingScreen({
   authLoading = false,
@@ -20,113 +30,126 @@ export default function LoadingScreen({
   progressionLoading = false,
   databaseLoading = false,
   lockedBackgroundUrl = null,
+  message,
+  inline = false,
   onComplete,
 }: LoadingScreenProps) {
-  const [progress, setProgress] = useState(0);
   const [isExiting, setIsExiting] = useState(false);
+  const [msgIndex, setMsgIndex] = useState(0);
   const completedRef = useRef(false);
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
 
+  const isBootSplash = typeof onComplete === 'function';
   const isCoreReady = !authLoading && !profileLoading && !progressionLoading && !databaseLoading;
 
+  // Cycle concise status messages when no fixed `message` is provided
   useEffect(() => {
+    if (message) return undefined;
+    const tid = window.setInterval(() => {
+      setMsgIndex((prev) => (prev + 1) % DEFAULT_STATUS_MESSAGES.length);
+    }, 1500);
+    return () => window.clearInterval(tid);
+  }, [message]);
+
+  // Smooth boot splash exit once core hydration finishes
+  useEffect(() => {
+    if (!isBootSplash) return undefined;
+
     const startTs = performance.now();
-    const minDisplayMs = 850;
-    const maxWaitMs = 2600;
+    const minDisplayMs = 750;
+    const maxWaitMs = 2400;
 
     const intervalId = window.setInterval(() => {
       if (completedRef.current) return;
       const elapsed = performance.now() - startTs;
       const readyToFinish = (isCoreReady && elapsed >= minDisplayMs) || elapsed >= maxWaitMs;
 
-      setProgress((prev) => {
-        if (readyToFinish) {
-          const next = Math.min(100, prev + Math.max(8, Math.ceil((100 - prev) * 0.45)));
-          if (next >= 100 && !completedRef.current) {
-            completedRef.current = true;
-            window.clearInterval(intervalId);
-            setIsExiting(true);
-            window.setTimeout(() => {
-              onCompleteRef.current?.();
-            }, 310);
-          }
-          return next;
-        }
-        // Smooth eased climb up to 92% while waiting for hydration
-        const target = Math.min(92, Math.round((elapsed / minDisplayMs) * 88));
-        if (prev >= target) return Math.min(92, prev + 1);
-        return Math.min(92, prev + Math.max(2, Math.ceil((target - prev) * 0.32)));
-      });
-    }, 45);
+      if (readyToFinish && !completedRef.current) {
+        completedRef.current = true;
+        window.clearInterval(intervalId);
+        setIsExiting(true);
+        window.setTimeout(() => {
+          onCompleteRef.current?.();
+        }, 300);
+      }
+    }, 60);
 
     return () => {
       window.clearInterval(intervalId);
     };
-  }, [isCoreReady]);
+  }, [isBootSplash, isCoreReady]);
+
+  const activeMessage = message || DEFAULT_STATUS_MESSAGES[msgIndex];
 
   return (
     <div
       data-testid="legendary-loading-screen"
       role="status"
       aria-live="polite"
-      aria-label={`Loading PokéDropIn ${progress}%`}
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-end bg-[#070d19] overflow-hidden transition-opacity duration-300 ${
+      aria-label={activeMessage}
+      className={`${
+        inline ? 'absolute inset-0 z-40 h-full' : 'fixed inset-0 z-[100] h-[100dvh]'
+      } w-full overflow-hidden flex flex-col items-center justify-center bg-[#060b14] px-6 transition-opacity duration-300 ${
         isExiting ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      {lockedBackgroundUrl ? (
+      {/* Optional locked route wallpaper scrim */}
+      {lockedBackgroundUrl && (
         <>
           <div
             aria-hidden="true"
             data-testid="loading-locked-background"
-            className="fixed inset-0 pointer-events-none select-none"
+            className="fixed inset-0 pointer-events-none select-none opacity-25"
             style={{
-              backgroundColor: '#070b14',
+              backgroundColor: '#060b14',
               backgroundImage: `url('${lockedBackgroundUrl}')`,
               backgroundSize: 'cover',
               backgroundPosition: 'center center',
               backgroundRepeat: 'no-repeat',
               backgroundAttachment: 'fixed',
-              transform: 'none',
             }}
           />
           <div
             aria-hidden="true"
-            className="fixed inset-0 pointer-events-none select-none"
-            style={{ backgroundColor: 'rgba(10, 15, 28, 0.72)' }}
-          />
-        </>
-      ) : (
-        <>
-          {/* Full-Screen Symmetrical Legendary Triangle Artwork (centered & unclipped on desktop & 360x800 mobile) */}
-          <img
-            src="/assets/loading-screen-bg.png"
-            alt="Arceus, Rayquaza, and Lugia surrounding a holographic Poké Ball core"
-            decoding="async"
-            className="absolute inset-0 w-full h-full object-contain sm:object-cover object-center pointer-events-none select-none"
-          />
-
-          {/* Seamless Bottom Scrim so the live animated progress bar sits cleanly over the lower floor */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-40 sm:h-44 bg-gradient-to-t from-[#070d19] via-[#070d19]/98 to-transparent"
+            className="fixed inset-0 pointer-events-none select-none bg-[#060b14]/80"
           />
         </>
       )}
 
-      {/* Dynamic Progress Bar & Live Percentage (Bottom Center) */}
-      <div className="relative z-10 w-full max-w-md px-6 pb-10 flex flex-col items-center gap-2">
-        <span className="font-mono-num text-cyan-300 font-semibold tracking-wider text-sm md:text-base drop-shadow-[0_0_8px_rgba(34,211,238,0.65)]">
-          {progress}%
-        </span>
+      {/* Subtle Dual Radial Ambient Glow (Electric Cyan left + Championship Gold right) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden select-none"
+      >
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-[72%] -translate-y-1/2 w-[26rem] h-[26rem] sm:w-[36rem] sm:h-[36rem] rounded-full blur-3xl"
+          style={{ background: 'radial-gradient(circle, rgba(34,211,238,0.16) 0%, rgba(34,211,238,0) 70%)' }}
+        />
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-[28%] -translate-y-1/2 w-[26rem] h-[26rem] sm:w-[36rem] sm:h-[36rem] rounded-full blur-3xl"
+          style={{ background: 'radial-gradient(circle, rgba(245,158,11,0.13) 0%, rgba(245,158,11,0) 70%)' }}
+        />
+      </div>
 
-        <div className="w-full h-2 rounded-full bg-slate-900/80 border border-cyan-500/35 overflow-hidden backdrop-blur-sm">
-          <div
-            className="h-full bg-gradient-to-r from-cyan-500 via-sky-300 to-cyan-200 shadow-[0_0_12px_rgba(34,211,238,0.85)] transition-[width] duration-200 ease-out"
-            style={{ width: `${progress}%` }}
-          />
+      {/* Centered Animated Brand Wordmark + Shimmer Bar + Status Line */}
+      <div className="relative z-10 flex flex-col items-center justify-center text-center max-w-full">
+        <img
+          src="/pokedropin-logo.png"
+          alt="PokéDropIn"
+          decoding="async"
+          className="pokedropin-loading-logo w-56 sm:w-72 max-w-[78vw] max-h-[28dvh] h-auto object-contain select-none pointer-events-none"
+        />
+
+        {/* Glowing Indeterminate Shimmer Bar */}
+        <div className="relative w-48 sm:w-64 h-1.5 rounded-full bg-slate-800/80 overflow-hidden mt-5 border border-white/10 shadow-[0_0_16px_rgba(34,211,238,0.18)]">
+          <div className="pokedropin-loading-shimmer absolute inset-y-0 left-0 w-1/2 rounded-full bg-gradient-to-r from-cyan-400 via-sky-200 to-amber-400 shadow-[0_0_14px_rgba(34,211,238,0.75)]" />
         </div>
+
+        {/* Dynamic Status Line */}
+        <p className="text-[11px] font-semibold tracking-[0.18em] text-slate-400 uppercase mt-3 select-none">
+          {activeMessage}
+        </p>
       </div>
     </div>
   );

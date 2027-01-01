@@ -39,6 +39,7 @@ import {
 import { selectCompetitiveMoveset } from '../battle/battleDamageCalculator.js';
 import Arena3DHubBackdrop from '../components/arena2d/Arena3DHubBackdrop.jsx';
 import BackButton from '../components/BackButton.jsx';
+import LoadingScreen from '../components/LoadingScreen.tsx';
 import HowItWorksButton from '../components/tutorials/HowItWorksButton.jsx';
 import ArenaBackButton from '../components/arena2d/ArenaBackButton.jsx';
 import ArenaContinueButton from '../components/arena2d/ArenaContinueButton.jsx';
@@ -1255,18 +1256,7 @@ export default function PokemonArena2DPage({
 
   if (screen === 'battle') {
     if (hydratingSquadChallenge && !matchConfig) {
-      return (
-        <div className="min-h-dvh bg-transparent flex items-center justify-center p-4">
-          <div className="max-w-md w-full rounded-2xl bg-[#0d1422]/75 backdrop-blur-md border border-cyan-400/40 p-6 text-center space-y-3">
-            <div className="font-display text-lg font-black text-cyan-200 uppercase tracking-wider">
-              Loading 6v6 Squad Challenge...
-            </div>
-            <p className="text-xs text-slate-300">
-              Hydrating both trainer Active Squads into the 3D Arena.
-            </p>
-          </div>
-        </div>
-      );
+      return <LoadingScreen message="PREPARING 3D ARENA..." />;
     }
 
     if (!matchConfig) {

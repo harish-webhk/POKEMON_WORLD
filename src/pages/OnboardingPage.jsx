@@ -172,6 +172,11 @@ export default function OnboardingPage({ onNavigate }) {
       <div className="relative z-10 pl-glass-card p-6 sm:p-8 space-y-6">
         <div className="flex items-center justify-between gap-2">
           <BackButton fallbackRoute="profile" onNavigate={onNavigate} />
+          <img
+            src="/pokedropin-logo.png"
+            alt="PokéDropIn"
+            className="h-9 sm:h-11 w-auto object-contain select-none pointer-events-none"
+          />
         </div>
 
         <div className="space-y-1">

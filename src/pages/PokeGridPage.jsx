@@ -1287,9 +1287,10 @@ export default function PokeGridPage({ onNavigate }) {
         <header className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           {/* Left Branding */}
           <div className="flex items-center gap-3.5 min-w-0">
-            <PokeDropInCrest
-              title="PokéDropIn"
-              className="w-11 h-12 sm:w-12 sm:h-14 shrink-0 drop-shadow-[0_0_16px_rgba(34,211,238,0.38)]"
+            <img
+              src="/pokedropin-favicon.png"
+              alt="PokéDropIn"
+              className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl object-contain select-none pointer-events-none shrink-0 drop-shadow-[0_0_14px_rgba(34,211,238,0.35)]"
             />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2.5">

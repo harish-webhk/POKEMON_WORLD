@@ -2864,6 +2864,63 @@
 }
 
 /* ============================================================================
+   POKÉDROPIN ANIMATED LOADING SCREEN KEYFRAMES
+   ============================================================================ */
+@keyframes pokedropin-logo-dropin {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.95);
+    filter: drop-shadow(0 0 0 rgba(34, 211, 238, 0));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.32));
+  }
+}
+
+@keyframes pokedropin-logo-breathe {
+  0%, 100% {
+    filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.28)) drop-shadow(0 0 24px rgba(245, 158, 11, 0.14));
+  }
+  50% {
+    filter: drop-shadow(0 0 22px rgba(34, 211, 238, 0.48)) drop-shadow(0 0 32px rgba(245, 158, 11, 0.26));
+  }
+}
+
+@keyframes pokedropin-bar-shimmer {
+  0% {
+    transform: translateX(-115%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.pokedropin-loading-logo {
+  animation:
+    pokedropin-logo-dropin 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    pokedropin-logo-breathe 2.6s ease-in-out 480ms infinite;
+}
+
+.pokedropin-loading-shimmer {
+  animation: pokedropin-bar-shimmer 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pokedropin-loading-logo {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .pokedropin-loading-shimmer {
+    animation: none !important;
+    width: 100% !important;
+    transform: none !important;
+  }
+}
+
+/* ============================================================================
    MOBILE LANDSCAPE / HORIZONTAL 3D BATTLE ARENA LOCK
    (orientation: landscape) and (max-height: 540px)
    Ensures 100dvh zero-scroll fit: Top HUD + Flex-1 3D Stage + All 4 Moves visible

@@ -1229,7 +1229,11 @@ export default function PokemonBattleArena({
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                 </button>
-                <PokeDropInCrest title="PokéDropIn" className="w-4 h-5 shrink-0" />
+                <img
+                  src="/pokedropin-logo.png"
+                  alt="PokéDropIn"
+                  className="h-5 w-auto object-contain select-none pointer-events-none shrink-0"
+                />
                 <span className="font-display text-xs font-black uppercase tracking-wider text-white truncate">
                   {arenaModeBannerLabel} • ROUND #{bm?.current_round ?? 1}
                 </span>

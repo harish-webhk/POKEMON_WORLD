@@ -150,19 +150,18 @@ export default function EsportsSidebar({
               }`}
             >
               {isCollapsed ? (
-                <PokeDropInCrest
-                  title="PokéDropIn"
-                  className="w-9 h-10 transition-transform duration-200 group-hover:scale-105 drop-shadow-[0_0_10px_rgba(34,211,238,0.34)]"
+                <img
+                  src="/pokedropin-favicon.png"
+                  alt="PokéDropIn"
+                  className="w-9 h-9 rounded-lg object-contain select-none pointer-events-none transition-transform duration-200 group-hover:scale-105 drop-shadow-[0_0_10px_rgba(34,211,238,0.34)]"
                 />
               ) : (
-                <div className="flex flex-col items-center gap-1.5">
-                  <PokeDropInCrest
-                    title="PokéDropIn — Draft · Raid · 3D"
-                    className="w-12 h-14 transition-transform duration-200 group-hover:scale-[1.04] drop-shadow-[0_0_14px_rgba(34,211,238,0.32)]"
+                <div className="flex flex-col items-center gap-1.5 px-2">
+                  <img
+                    src="/pokedropin-logo.png"
+                    alt="PokéDropIn"
+                    className="h-8 w-auto max-w-full object-contain select-none pointer-events-none transition-transform duration-200 group-hover:scale-[1.03] drop-shadow-[0_0_12px_rgba(34,211,238,0.3)]"
                   />
-                  <span className="font-display text-sm font-black uppercase tracking-tight text-white leading-none">
-                    POKÉ<span className="text-amber-300">DROPIN</span>
-                  </span>
                   <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-cyan-300/80">
                     POKÉDRAFT · ARENA
                   </span>
@@ -325,13 +324,11 @@ export default function EsportsSidebar({
           aria-label="PokéDropIn Home"
           className="inline-flex items-center gap-2 cursor-pointer group shrink-0"
         >
-          <PokeDropInCrest
-            title="PokéDropIn"
-            className="h-9 w-8 drop-shadow-[0_0_8px_rgba(34,211,238,0.3)] transition-transform duration-200 group-hover:scale-105"
+          <img
+            src="/pokedropin-logo.png"
+            alt="PokéDropIn"
+            className="h-7 w-auto object-contain select-none pointer-events-none drop-shadow-[0_0_8px_rgba(34,211,238,0.28)] transition-transform duration-200 group-hover:scale-[1.03]"
           />
-          <span className="hidden sm:inline font-display text-sm font-black uppercase tracking-tight text-white">
-            POKÉ<span className="text-amber-300">DROPIN</span>
-          </span>
         </button>
 
         <div className="flex items-center gap-2">

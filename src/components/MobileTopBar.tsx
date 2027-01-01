@@ -1,7 +1,6 @@
 import React from 'react';
 import { ArrowLeft, Heart } from 'lucide-react';
 import AudioControls from './AudioControls.tsx';
-import PokeDropInCrest from './PokeDropInCrest.tsx';
 import { openDonateSupportModal } from './DonateSupportModal.tsx';
 import { useNavigationHistory } from '../hooks/useNavigationHistory.jsx';
 import { playSfx } from '../lib/audioEngine.ts';
@@ -95,12 +94,27 @@ export default function MobileTopBar({
               playSfx('sfx-ui-select', { forceGesture: true });
               onNavigate('home');
             }}
+            aria-label="PokéDropIn Home"
             className="min-w-0 flex items-center gap-1.5 text-left cursor-pointer"
           >
-            <PokeDropInCrest title="PokéDropIn" className="w-5 h-6 shrink-0" />
-            <span className="font-display text-xs font-black uppercase tracking-wide text-white truncate">
-              {title}
-            </span>
+            {isHome ? (
+              <img
+                src="/pokedropin-logo.png"
+                alt="PokéDropIn"
+                className="h-7 w-auto max-w-[140px] object-contain select-none pointer-events-none shrink-0"
+              />
+            ) : (
+              <>
+                <img
+                  src="/pokedropin-favicon.png"
+                  alt="PokéDropIn"
+                  className="w-6 h-6 rounded-md object-contain select-none pointer-events-none shrink-0"
+                />
+                <span className="font-display text-xs font-black uppercase tracking-wide text-white truncate">
+                  {title}
+                </span>
+              </>
+            )}
           </button>
         </div>
 
