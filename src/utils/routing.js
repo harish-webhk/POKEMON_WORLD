@@ -119,7 +119,10 @@ export function parseHashRoute(
     const rest = [param, subParam].filter(Boolean).join('/') || null;
     return { route: 'exchange', pokemonId: null, roomId: rest };
   }
-  if (segment === 'donate' || segment === 'support' || segment === 'upgrade' || segment === 'pro') {
+  if (segment === 'upgrade' || segment === 'pro') {
+    return { route: 'upgrade', pokemonId: null, roomId: null };
+  }
+  if (segment === 'donate' || segment === 'support') {
     return { route: 'donate', pokemonId: null, roomId: null };
   }
   if (segment === 'about' || segment === 'about-dev' || segment === 'dev') {
@@ -246,8 +249,9 @@ export function buildPathForRoute(route, param = null, slug = null) {
     case 'exchange':
       return param ? `/exchange/${param}` : '/exchange';
     case 'donate':
-    case 'upgrade':
       return '/donate';
+    case 'upgrade':
+      return '/upgrade';
     case 'about':
       return '/about';
     case 'privacy':

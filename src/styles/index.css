@@ -2799,3 +2799,18 @@
     opacity: 0 !important;
   }
 }
+
+/* Donate modal: server goal progress bar shimmer */
+@keyframes donateShimmer {
+  0% { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(250%); }
+}
+.donate-shimmer {
+  animation: donateShimmer 2.8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .donate-shimmer {
+    animation: none;
+    opacity: 0;
+  }
+}

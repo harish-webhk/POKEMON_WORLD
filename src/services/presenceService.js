@@ -22,3 +22,18 @@ export async function updateTrainerPresence(
     return { ok: false };
   }
 }
+
+/** Trainers whose 35-second heartbeat arrived in the last two minutes, or null if unknown. */
+export async function fetchOnlineTrainerCount() {
+  if (!isSupabaseConfigured() || !supabase) return null;
+  try {
+    const { count, error } = await supabase
+      .from('trainer_presence')
+      .select('trainer_id', { count: 'exact', head: true })
+      .neq('status', 'offline')
+      .gte('last_seen_at', new Date(Date.now() - 120000).toISOString());
+    return error || typeof count !== 'number' ? null : count;
+  } catch {
+    return null;
+  }
+}

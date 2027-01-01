@@ -1,1 +1,1 @@
-export { default } from './Donate.tsx';
+export { default } from './Upgrade.tsx';

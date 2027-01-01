@@ -184,10 +184,10 @@ export function buildRouteSeo(route, { pokemonId = null, pokemonDetail = null } 
       ogImage: `${origin}/og-banner.png`,
     },
     upgrade: {
-      title: `Support PokéDropIn — 100% Free & Community Supported | ${SITE_NAME}`,
+      title: `Choose Your Trainer Edition | ${SITE_NAME}`,
       description:
         'Everything in PokéDropIn is 100% free. Support server hosting and future updates with a voluntary donation.',
-      path: '/donate',
+      path: '/upgrade',
       ogImage: `${origin}/og-banner.png`,
     },
     admin: {

@@ -10,7 +10,7 @@ import { ProPassProvider } from '../src/context/ProPassContext.tsx';
 import GameHomePage from '../src/pages/GameHomePage.jsx';
 import DonatePage, { DONATION_PRESETS } from '../src/pages/Donate.tsx';
 import DonationThankYou, { resolveSupporterBadge } from '../src/components/DonationThankYou.tsx';
-import UpgradeAlias from '../src/pages/Upgrade.tsx';
+import UpgradePage from '../src/pages/Upgrade.tsx';
 import AdminPanel from '../src/pages/AdminPanel.tsx';
 import GlobalRouteNavGuard from '../src/components/GlobalRouteNavGuard.tsx';
 import {
@@ -40,20 +40,19 @@ function wrapWithProviders(node, { initialAdmin = false } = {}) {
 }
 
 describe('Pokémon Legends — 100% Free Edition + Voluntary Donation (/donate) & Global Navigation', () => {
-  it('routes /donate cleanly and redirects /upgrade to /donate', () => {
-    expect(UpgradeAlias).toBe(DonatePage);
+  it('routes /donate and /upgrade to their own screens', () => {
     expect(parseHashRoute('/donate')).toEqual({
       route: 'donate',
       pokemonId: null,
       roomId: null,
     });
     expect(parseHashRoute('/upgrade')).toEqual({
-      route: 'donate',
+      route: 'upgrade',
       pokemonId: null,
       roomId: null,
     });
     expect(buildPathForRoute('donate')).toBe('/donate');
-    expect(buildPathForRoute('upgrade')).toBe('/donate');
+    expect(buildPathForRoute('upgrade')).toBe('/upgrade');
     expect(resolveFallbackDestination('donate')).toEqual({ route: 'home', param: null });
 
     const seo = buildRouteSeo('donate');
@@ -138,6 +137,18 @@ describe('Pokémon Legends — 100% Free Edition + Voluntary Donation (/donate) 
     expect(html).toContain('text-base');
     expect(html).toContain('grid-cols-2');
     expect(html).toContain('safe-area-inset-bottom');
+  });
+
+  it('renders /upgrade with the amounts, ₹50 chosen, and no made-up online count', () => {
+    const html = renderToStaticMarkup(
+      wrapWithProviders(React.createElement(UpgradePage, { onNavigate: () => {} }))
+    );
+    expect(html).toContain('CHOOSE YOUR TRAINER EDITION');
+    for (const amt of [20, 30, 40, 50, 100, 150]) {
+      expect(html).toContain(`data-testid="upgrade-amount-${amt}"`);
+    }
+    expect(html).toContain('DONATE ₹50 NOW');
+    expect(html).not.toContain('2,415');
   });
 
   it('enforces minimum ₹20 voluntary donation in startDonationCheckout helper', async () => {

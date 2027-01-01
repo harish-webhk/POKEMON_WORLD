@@ -45,6 +45,7 @@ export const ROUTE_LOADERS = {
   squad: () => import('../pages/SquadStoragePage.jsx'),
   exchange: () => import('../pages/PokeExchangePage.jsx'),
   donate: () => import('../pages/Donate.tsx'),
+  upgrade: () => import('../pages/Upgrade.tsx'),
   about: () => import('../pages/AboutDev.tsx'),
   privacy: () => import('../pages/PrivacyPolicyPage.tsx'),
   terms: () => import('../pages/TermsOfServicePage.tsx'),

@@ -1,4 +1,17 @@
-import { PAYEE_NAME, QR_IMAGE_PATH, UPI_ID } from './proPass.ts';
+// ---------------------------------------------------------------------------
+// Donate modal settings — the Ko-fi link is still a placeholder, swap it for your own
+// (or set VITE_UPI_ID / VITE_KOFI_URL in .env, which take priority).
+// The UPI QR code is generated from the UPI ID, so it updates automatically.
+// ---------------------------------------------------------------------------
+export const DONATE_UPI_ID = 'harishnarayanan626@okicici';
+export const DONATE_KOFI_URL = 'https://ko-fi.com/yourhandle';
+export const SERVER_GOAL_INR = 3000;
+
+export const DONATE_MIN_INR = 20; // matches the donations table CHECK constraint
+export const DONATE_MAX_INR = 100000;
+
+const PLACEHOLDER_UPI_ID = 'yourupi@okaxis';
+const PLACEHOLDER_KOFI_URL = 'https://ko-fi.com/yourhandle';
 
 function readEnv(key) {
   try {
@@ -29,41 +42,38 @@ function sanitizeHttpUrl(raw) {
 }
 
 /**
- * Central donations configuration powered by Vite env vars, falling back only
- * to the verified UPI / Razorpay assets already registered in this repo.
+ * Central donate modal configuration: Vite env vars first, then the constants above.
  */
 export function getDonationConfig() {
-  const kofiUrl = sanitizeHttpUrl(readEnv('VITE_KOFI_URL'));
-  const itchUrl = sanitizeHttpUrl(readEnv('VITE_ITCH_URL'));
-  const razorpayUrl = sanitizeHttpUrl(readEnv('VITE_RAZORPAY_URL'));
-  const razorpayKeyId = readEnv('VITE_RAZORPAY_KEY_ID');
-
-  // Reuse existing repo UPI ID & local QR image if configured or present in proPass.ts
-  const envUpi = readEnv('VITE_UPI_ID');
-  const upiId = envUpi || (UPI_ID ? String(UPI_ID).trim() : null);
-
-  const envQr = readEnv('VITE_GPAY_QR_SRC');
-  const gpayQrSrc = envQr || (QR_IMAGE_PATH ? String(QR_IMAGE_PATH).trim() : null);
+  const upiId = readEnv('VITE_UPI_ID') || DONATE_UPI_ID;
+  const kofiUrl = sanitizeHttpUrl(readEnv('VITE_KOFI_URL')) || sanitizeHttpUrl(DONATE_KOFI_URL);
 
   return {
-    payeeName: readEnv('VITE_PAYEE_NAME') || PAYEE_NAME || 'PokéDropIn',
+    payeeName: readEnv('VITE_PAYEE_NAME') || 'Harish Narayanan',
     kofiUrl,
-    itchUrl,
-    razorpayUrl,
-    razorpayCheckoutReady: Boolean(razorpayKeyId),
+    kofiIsPlaceholder: kofiUrl === PLACEHOLDER_KOFI_URL,
+    itchUrl: sanitizeHttpUrl(readEnv('VITE_ITCH_URL')),
+    razorpayUrl: sanitizeHttpUrl(readEnv('VITE_RAZORPAY_URL')),
+    razorpayCheckoutReady: Boolean(readEnv('VITE_RAZORPAY_KEY_ID')),
     upiId,
-    gpayQrSrc,
+    upiIsPlaceholder: upiId === PLACEHOLDER_UPI_ID,
+    // Optional: a static QR image to show instead of the generated one
+    gpayQrSrc: readEnv('VITE_GPAY_QR_SRC'),
   };
 }
 
-export function buildUpiDeepLink({ upiId, payeeName = 'PokéDropIn', amountInr = 50 } = {}) {
+export function isValidDonationAmount(amountInr) {
+  const n = Number(amountInr);
+  return Number.isInteger(n) && n >= DONATE_MIN_INR && n <= DONATE_MAX_INR;
+}
+
+/** Leaves the amount out of the link when it is not valid, so the payer types it. */
+export function buildUpiDeepLink({ upiId, payeeName = 'PokéDropIn', amountInr } = {}) {
   if (!upiId) return null;
-  const safeAmt = Number.isFinite(Number(amountInr)) && Number(amountInr) >= 20
-    ? Math.round(Number(amountInr))
-    : 50;
+  const am = isValidDonationAmount(amountInr) ? `&am=${Number(amountInr)}` : '';
   return `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(
     payeeName
-  )}&am=${safeAmt}&cu=INR&tn=${encodeURIComponent('PokeDropIn Voluntary Support')}`;
+  )}${am}&cu=INR&tn=${encodeURIComponent('PokeDropIn Voluntary Support')}`;
 }
 
 export function hasIndiaDonationMethods(cfg) {

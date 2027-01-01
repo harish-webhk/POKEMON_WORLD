@@ -109,6 +109,7 @@ const PokemonCatchPage = lazy(ROUTE_LOADERS.catch);
 const SquadStoragePage = lazy(ROUTE_LOADERS.squad);
 const PokeExchangePage = lazy(ROUTE_LOADERS.exchange);
 const DonatePage = lazy(ROUTE_LOADERS.donate);
+const UpgradePage = lazy(ROUTE_LOADERS.upgrade);
 const AboutDevPage = lazy(ROUTE_LOADERS.about);
 const PrivacyPolicyPage = lazy(ROUTE_LOADERS.privacy);
 const TermsOfServicePage = lazy(ROUTE_LOADERS.terms);
@@ -680,6 +681,8 @@ function ArenaShell() {
         className={`w-full flex-1 min-w-0 ${
           route === 'home'
             ? ''
+            : route === 'upgrade'
+              ? 'pt-[calc(3.25rem+env(safe-area-inset-top))] pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:p-0'
             : ['catch', 'battle', 'arena-3d', 'raid', 'gauntlet'].includes(route)
               ? 'pt-[calc(3rem+env(safe-area-inset-top))] md:pt-0'
               : 'pt-[calc(3.25rem+env(safe-area-inset-top))] pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pt-0 md:pb-16'
@@ -793,9 +796,9 @@ function ArenaShell() {
           <PokeExchangePage param={exchangeParam} onNavigate={navigate} />
         )}
 
-        {(route === 'donate' || route === 'upgrade') && (
-          <DonatePage onNavigate={navigate} />
-        )}
+        {route === 'donate' && <DonatePage onNavigate={navigate} />}
+
+        {route === 'upgrade' && <UpgradePage onNavigate={navigate} />}
 
         {route === 'about' && <AboutDevPage onNavigate={navigate} />}
 
@@ -970,6 +973,7 @@ function ArenaShell() {
         'exchange',
         'pokedex',
         'detail',
+        'upgrade',
       ].includes(route) && (
         <div
           data-testid="app-fallback-audio-controls"
