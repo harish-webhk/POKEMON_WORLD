@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowLeft,
   ArrowLeftRight,
   CheckCircle2,
   Clock,
   CloudRain,
   FastForward,
+  Heart,
   LogOut,
   Radio,
   Snowflake,
@@ -20,6 +22,9 @@ import ArenaHeroBackdrop from '../components/ArenaHeroBackdrop.jsx';
 import BackButton from '../components/BackButton.jsx';
 import BattleActionLog from '../components/BattleActionLog.jsx';
 import BattleScoreboard from '../components/BattleScoreboard.jsx';
+import { openDonateSupportModal } from '../components/DonateSupportModal.tsx';
+import PokeDropInCrest from '../components/PokeDropInCrest.tsx';
+import { MobileRotatePromptOverlay } from '../components/battle/MobileLandscapeBattleOverlay.tsx';
 import { STATUS_BADGE_MAP, hpBarColorClass } from '../components/BattleTeamStatus.jsx';
 import FinisherCinematicOverlay from '../components/FinisherCinematicOverlay.tsx';
 import PokemonImage from '../components/PokemonImage.jsx';
@@ -55,6 +60,27 @@ const WEATHER_BADGES = {
   sun: { label: 'Harsh Sunlight', icon: Sun, className: 'bg-amber-500/20 text-amber-200 border-amber-400/40' },
   sandstorm: { label: 'Sandstorm', icon: Wind, className: 'bg-yellow-700/25 text-amber-200 border-yellow-600/40' },
   hail: { label: 'Hailstorm', icon: Snowflake, className: 'bg-cyan-500/20 text-cyan-200 border-cyan-400/40' },
+};
+
+const LANDSCAPE_MOVE_TINTS = {
+  fire: 'from-orange-600/80 to-red-700/85 border-orange-300/65',
+  water: 'from-sky-600/80 to-blue-700/85 border-sky-300/65',
+  electric: 'from-amber-500/80 to-yellow-700/85 border-yellow-300/65',
+  grass: 'from-emerald-600/80 to-green-700/85 border-emerald-300/65',
+  ice: 'from-cyan-500/80 to-sky-700/85 border-cyan-300/65',
+  psychic: 'from-fuchsia-600/80 to-purple-700/85 border-fuchsia-300/65',
+  fighting: 'from-rose-600/80 to-red-800/85 border-rose-300/65',
+  ghost: 'from-violet-600/80 to-indigo-800/85 border-violet-300/65',
+  dragon: 'from-indigo-600/80 to-blue-800/85 border-indigo-300/65',
+  steel: 'from-slate-500/85 to-slate-700/90 border-slate-300/65',
+  dark: 'from-zinc-700/85 to-slate-900/90 border-zinc-400/65',
+  fairy: 'from-pink-500/80 to-fuchsia-700/85 border-pink-300/65',
+  poison: 'from-purple-600/80 to-fuchsia-800/85 border-purple-300/65',
+  ground: 'from-amber-700/80 to-yellow-900/85 border-amber-400/65',
+  flying: 'from-sky-500/80 to-indigo-700/85 border-sky-300/65',
+  bug: 'from-lime-600/80 to-emerald-800/85 border-lime-300/65',
+  rock: 'from-stone-500/80 to-amber-800/85 border-stone-300/65',
+  normal: 'from-stone-500/80 to-amber-700/80 border-amber-200/60',
 };
 
 export default function PokemonBattleArena({
@@ -944,6 +970,13 @@ export default function PokemonBattleArena({
 
   return (
     <div className="battle-arena-root relative min-h-dvh overflow-x-clip">
+      {/* Turn-Based Mobile Portrait Auto-Rotate Prompt (NO joystick/gamepad) */}
+      <MobileRotatePromptOverlay
+        title="Rotate Your Phone"
+        subtitle="Play Arena Battle in landscape mode for full move visibility and unobstructed 3D combat."
+        onExitToHub={() => (onBack ? onBack() : onNavigate('home'))}
+      />
+
       {!hideBackdrop && (
         <ArenaHeroBackdrop imageUrl="/images/poke-legends-bg.png" opacityClass="opacity-[0.35]" />
       )}
@@ -1160,73 +1193,120 @@ export default function PokemonBattleArena({
               anim.screenShake ? 'animate-battle-crit-shake' : ''
             }`}
           >
-            {/* MOBILE LANDSCAPE COMPACT TOP HUD STRIP (Zero Cutoff, Zero Audio Overlap) */}
+            {/* MOBILE LANDSCAPE SINGLE SLIM TOP HEADER (h-10, merged mode & round + Donate + Audio) */}
             <div
               data-testid="battle-landscape-top-hud"
-              className="battle-landscape-only shrink-0 w-full px-3 pt-1.5 pb-1 bg-[#091124]/95 border-b border-white/10 z-30 items-center justify-between gap-2"
+              className="battle-landscape-only h-10 shrink-0 w-full px-3 bg-[#090d16]/95 border-b border-white/10 z-30 items-center justify-between gap-2"
             >
-              {/* Player HUD (Left) */}
-              <div className="flex-1 min-w-0 flex items-center gap-2">
-                <div className="min-w-0 flex-1 space-y-0.5">
-                  <div className="flex items-center justify-between gap-1.5 text-[11px] leading-tight">
-                    <span className="font-display font-extrabold text-cyan-200 truncate">
-                      {myActiveName} <span className="text-[9px] text-slate-400">Lv.{myActiveLevel}</span>
-                    </span>
-                    <span className="font-mono-num text-[10px] font-bold text-white shrink-0">
-                      {anim.displayMyHp} / {myActive?.max_hp ?? 0} HP
-                    </span>
-                  </div>
-                  <HPBarAnimation
-                    currentHp={anim.displayMyHp}
-                    maxHp={myActive?.max_hp ?? 1}
-                    heightClass="h-1.5"
-                  />
-                  <div className="text-[9px] text-slate-300 truncate leading-tight">
-                    {myAbilityName} · {myRemaining}/{mySlots.length} Ready
-                  </div>
-                </div>
-              </div>
-
-              {/* Center Controls + Single Audio Toggle */}
-              <div className="flex items-center gap-1.5 shrink-0">
-                <span className="px-2 py-0.5 rounded bg-amber-400/20 border border-amber-400/50 text-[10px] font-black text-amber-200">
-                  R#{bm?.current_round ?? 1}
-                </span>
-                <AudioControls variant="icon-dropdown" />
+              <div className="flex items-center gap-2 min-w-0">
                 <button
                   type="button"
-                  onClick={() => (onBack ? onBack() : onNavigate('home'))}
-                  className="px-2 py-1 rounded-lg bg-slate-900 border border-white/15 text-[10px] font-bold text-slate-200 cursor-pointer"
+                  aria-label="Back"
+                  onClick={() => (onBack ? onBack() : onNavigate(backFallbackRoute || 'home', backFallbackParam ?? roomId))}
+                  className="w-7 h-7 rounded-lg bg-slate-900 border border-white/15 text-cyan-200 flex items-center justify-center shrink-0 cursor-pointer"
                 >
-                  Exit
+                  <ArrowLeft className="w-3.5 h-3.5" />
                 </button>
+                <PokeDropInCrest title="PokéDropIn" className="w-4 h-5 shrink-0" />
+                <span className="font-display text-xs font-black uppercase tracking-wider text-white truncate">
+                  {arenaModeBannerLabel} • ROUND #{bm?.current_round ?? 1}
+                </span>
               </div>
 
-              {/* Opponent HUD (Right) */}
-              <div className="flex-1 min-w-0 flex items-center gap-2 text-right">
-                <div className="min-w-0 flex-1 space-y-0.5">
-                  <div className="flex items-center justify-between gap-1.5 flex-row-reverse text-[11px] leading-tight">
-                    <span className="font-display font-extrabold text-rose-200 truncate">
-                      {oppActiveName} <span className="text-[9px] text-slate-400">Lv.{oppActiveLevel}</span>
-                    </span>
-                    <span className="font-mono-num text-[10px] font-bold text-white shrink-0">
-                      {anim.displayOppHp} / {oppActive?.max_hp ?? 0} HP
-                    </span>
-                  </div>
-                  <HPBarAnimation
-                    currentHp={anim.displayOppHp}
-                    maxHp={oppActive?.max_hp ?? 1}
-                    heightClass="h-1.5"
-                    alignRight
-                  />
-                  <div className="text-[9px] text-slate-300 truncate leading-tight">
-                    {oppAbilityName} · {oppRemaining}/{oppSlots.length} Ready
-                  </div>
-                </div>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => openDonateSupportModal()}
+                  className="h-7 px-2.5 rounded-full border border-amber-400/60 bg-amber-500/15 text-amber-200 font-display text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <Heart className="w-3 h-3 fill-amber-300 text-amber-300 shrink-0" />
+                  <span>DONATE</span>
+                </button>
+                <AudioControls variant="icon-dropdown" />
               </div>
             </div>
 
             <div className="battle-arena-stage-viewport relative flex-1 min-h-0 w-full h-full">
+            {/* MOBILE LANDSCAPE FLOATING CORNER HP CARDS (Center completely open for 3D combat) */}
+            {!isFinisherActive && (
+              <div
+                data-testid="battle-landscape-corner-hp"
+                className="battle-landscape-only pointer-events-none absolute top-2 inset-x-3 z-20 items-start justify-between gap-3"
+              >
+                {myActive ? (
+                  <div className="pointer-events-auto w-[38%] max-w-[290px] p-2 rounded-xl bg-slate-900/82 backdrop-blur-md border border-cyan-400/40 flex items-center gap-2.5 shadow-xl">
+                    <div className="w-10 h-10 shrink-0 rounded-lg bg-slate-950/85 border border-cyan-400/30 p-0.5 flex items-center justify-center">
+                      <PokemonImage
+                        officialArtworkUrl={myActive.artwork_url || myActive.sprite}
+                        frontSpriteUrl={myActive.sprite_url || myActive.sprite}
+                        alt={myActiveName}
+                        className="w-full h-full"
+                        eager
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex items-center gap-1.5">
+                        <span className="px-1.5 py-0.5 rounded bg-cyan-500/20 border border-cyan-400/50 text-[8px] font-black uppercase tracking-wider text-cyan-200">
+                          YOU • {myCardStatusChip.label}
+                        </span>
+                      </div>
+                      <div className="font-display text-xs font-bold text-white whitespace-nowrap overflow-hidden text-ellipsis leading-tight">
+                        {myActiveName}
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="flex-1">
+                          <HPBarAnimation
+                            currentHp={anim.displayMyHp}
+                            maxHp={myActive.max_hp}
+                            heightClass="h-1.5"
+                          />
+                        </div>
+                        <span className="font-mono-num text-[11px] font-bold text-slate-100 shrink-0">
+                          {anim.displayMyHp} / {myActive.max_hp} HP
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                ) : <div />}
+
+                {oppActive ? (
+                  <div className="pointer-events-auto w-[38%] max-w-[290px] p-2 rounded-xl bg-slate-900/82 backdrop-blur-md border border-rose-400/40 flex items-center justify-end gap-2.5 text-right shadow-xl">
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex items-center justify-end gap-1.5">
+                        <span className="px-1.5 py-0.5 rounded bg-rose-500/20 border border-rose-400/50 text-[8px] font-black uppercase tracking-wider text-rose-200">
+                          OPPONENT • {oppCardStatusChip.label}
+                        </span>
+                      </div>
+                      <div className="font-display text-xs font-bold text-white whitespace-nowrap overflow-hidden text-ellipsis leading-tight">
+                        {oppActiveName}
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono-num text-[11px] font-bold text-slate-100 shrink-0">
+                          {anim.displayOppHp} / {oppActive.max_hp} HP
+                        </span>
+                        <div className="flex-1">
+                          <HPBarAnimation
+                            currentHp={anim.displayOppHp}
+                            maxHp={oppActive.max_hp}
+                            heightClass="h-1.5"
+                            alignRight
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div className="w-10 h-10 shrink-0 rounded-lg bg-slate-950/85 border border-rose-400/30 p-0.5 flex items-center justify-center">
+                      <PokemonImage
+                        officialArtworkUrl={oppActive.artwork_url || oppActive.sprite}
+                        frontSpriteUrl={oppActive.sprite_url || oppActive.sprite}
+                        alt={oppActiveName}
+                        className="w-full h-full"
+                        eager
+                      />
+                    </div>
+                  </div>
+                ) : <div />}
+              </div>
+            )}
             {/* Full Background Backdrop & Full-Viewport 3D WebGL Arena */}
             {!hideBackdrop && (
               <img
@@ -1268,11 +1348,11 @@ export default function PokemonBattleArena({
               </div>
             )}
 
-            {/* Top-Center Dynamic Stage Status Banner (Send-Out / Recall / Mode Context) */}
+            {/* Top-Center Dynamic Stage Status Banner (Hidden in mobile landscape since merged into top header) */}
             {!isFinisherActive && (
               <div
                 data-testid="arena-stage-status-banner"
-                className="pointer-events-none absolute top-2.5 inset-x-0 z-20 flex justify-center px-3"
+                className="hide-mobile-landscape pointer-events-none absolute top-2.5 inset-x-0 z-20 flex justify-center px-3"
               >
                 <div
                   className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full backdrop-blur-md border text-[10px] sm:text-[11px] font-black uppercase tracking-[0.16em] ${stageContextBanner.className}`}
@@ -1689,9 +1769,104 @@ export default function PokemonBattleArena({
 
             </div>
 
-            {/* DYNAMIC BOTTOM HUD DOCK INSIDE STAGE (Frosted Cyan-to-Gold Glassmorphism) */}
+            {/* MOBILE LANDSCAPE COMPACT TURN-BASED COMMAND TRAY (4 Moves + Confirm/Switch, NO Joystick) */}
             <div
-              className={`battle-arena-move-dock pointer-events-auto absolute bottom-3 sm:bottom-4 inset-x-3 sm:inset-x-4 z-20 bg-[#091124]/82 backdrop-blur-md border border-white/15 ring-1 ring-inset ring-cyan-400/15 rounded-2xl p-3 space-y-2 shadow-[0_16px_44px_rgba(0,0,0,0.75)] transition-opacity duration-200 ${
+              data-testid="battle-landscape-command-tray"
+              className={`battle-landscape-only flex-col shrink-0 px-3 py-2 bg-[#0a101d]/95 border-t border-white/10 z-30 transition-opacity duration-200 ${
+                isFinisherActive ? 'opacity-15 pointer-events-none' : 'opacity-100'
+              }`}
+            >
+              <div className="text-[10px] font-bold tracking-wider text-amber-400 uppercase mb-1.5 truncate">
+                {isStageLocked
+                  ? 'RESOLVING COMBAT...'
+                  : iNeedForcedSwitch
+                    ? `${actingTrainerName.toUpperCase()}: SELECT REPLACEMENT POKÉMON`
+                    : `ATTACKS FOR ${activeSpeakerName.toUpperCase()} • ${myMoves.length} MOVES AVAILABLE`}
+              </div>
+
+              <div className="grid grid-cols-[1fr_195px] gap-2.5 items-stretch">
+                {/* Left: 4-Column Horizontal Color-Coded Move Row */}
+                {allOutOfPp ? (
+                  <button
+                    type="button"
+                    disabled={!canSubmitMove}
+                    onClick={(e) => handleSelectMove(e, -1)}
+                    className="w-full py-2 px-3 rounded-xl border border-rose-400/60 bg-rose-600/30 text-rose-100 font-bold text-xs cursor-pointer"
+                  >
+                    Struggle (0 PP)
+                  </button>
+                ) : (
+                  <div className="grid grid-cols-4 gap-2">
+                    {myMoves.slice(0, 4).map((mv, idx) => {
+                      const isLockedMove =
+                        alreadySubmittedThisRound &&
+                        battle.myAction?.action_type === 'move' &&
+                        battle.myAction?.move_index === idx;
+                      const isSelected = !alreadySubmittedThisRound && selectedMoveIndex === idx;
+                      const noPp = (mv.pp ?? 0) <= 0;
+                      const moveTitle = mv.display_name || mv.name || `Move ${idx + 1}`;
+                      const typeKey = String(mv.type_name || 'normal').toLowerCase();
+                      const tintCls = LANDSCAPE_MOVE_TINTS[typeKey] || LANDSCAPE_MOVE_TINTS.normal;
+                      const powerLabel = mv.power != null && mv.damage_class !== 'status' ? mv.power : '--';
+
+                      return (
+                        <button
+                          key={`ls-mv-${mv.id ?? idx}-${idx}`}
+                          type="button"
+                          aria-pressed={isSelected}
+                          disabled={!canSubmitMove || noPp}
+                          onClick={(e) => handleSelectMove(e, idx)}
+                          className={`p-2 rounded-xl border bg-gradient-to-br text-left flex flex-col justify-between transition active:scale-95 cursor-pointer disabled:opacity-45 ${tintCls} ${
+                            isSelected || isLockedMove
+                              ? 'ring-2 ring-amber-300 shadow-[0_0_16px_rgba(251,191,36,0.45)] brightness-110'
+                              : ''
+                          }`}
+                        >
+                          <div className="text-[11px] font-extrabold text-white leading-tight truncate">
+                            {moveTitle}
+                          </div>
+                          <div className="text-[9px] uppercase tracking-wider text-white/90 font-bold mt-0.5">
+                            • {typeKey}
+                          </div>
+                          <div className="flex items-center justify-between text-[10px] font-semibold font-mono-num text-white/95 mt-1">
+                            <span>Pow {powerLabel}</span>
+                            <span>PP {mv.pp}/{mv.max_pp}</span>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {/* Right: Stacked Confirm Attack + Switch Pokémon */}
+                <div className="flex flex-col gap-1.5">
+                  <button
+                    type="button"
+                    disabled={!canSubmitMove || selectedMoveIndex == null || battle.actionLoading}
+                    onClick={handleConfirmMove}
+                    className="flex-1 min-h-[34px] px-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[11px] tracking-wide uppercase inline-flex items-center justify-center gap-1.5 shadow-lg cursor-pointer disabled:opacity-45"
+                  >
+                    <Swords className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">
+                      {battle.actionLoading ? 'SUBMITTING...' : 'CONFIRM ATTACK'}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={!canSubmitSwitch}
+                    onClick={handleToggleSwitchMenu}
+                    className="flex-1 min-h-[34px] px-2.5 rounded-xl bg-teal-950/90 border border-teal-400/40 text-teal-100 font-bold text-[11px] uppercase inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-45"
+                  >
+                    <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">SWITCH POKÉMON ({actingRemaining}/{actingSlots.length} READY)</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* DYNAMIC BOTTOM HUD DOCK INSIDE STAGE (Desktop & Portrait fallback) */}
+            <div
+              className={`hide-mobile-landscape battle-arena-move-dock pointer-events-auto absolute bottom-3 sm:bottom-4 inset-x-3 sm:inset-x-4 z-20 bg-[#091124]/82 backdrop-blur-md border border-white/15 ring-1 ring-inset ring-cyan-400/15 rounded-2xl p-3 space-y-2 shadow-[0_16px_44px_rgba(0,0,0,0.75)] transition-opacity duration-200 ${
                 isFinisherActive ? 'opacity-15 pointer-events-none' : 'opacity-100'
               }`}
             >

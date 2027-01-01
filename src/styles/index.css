@@ -2888,6 +2888,10 @@
 
   /* Turn-Based 3D Combat Stage (PokemonBattleArena: Draft / Auction / Gauntlet) */
   .battle-arena-root {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 45 !important;
+    background: #080d16 !important;
     height: 100dvh !important;
     min-height: 0 !important;
     max-height: 100dvh !important;
