@@ -102,5 +102,9 @@ describe('Mobile-First UX Overhaul & Donations System', () => {
     const errorBoundary = read('src/components/RouteErrorBoundary.jsx');
     expect(errorBoundary).toContain('error-boundary-details-toggle');
     expect(errorBoundary).toContain('Error Details');
+
+    const battleArena = read('src/pages/PokemonBattleArena.jsx');
+    expect(battleArena).toContain('showReplacementModal && iNeedForcedSwitch && !isAnimatingTurn && !isRecalling');
+    expect(battleArena).toContain('recallingSideBName');
   });
 });

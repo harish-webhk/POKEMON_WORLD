@@ -73,6 +73,7 @@ export default function PokemonBattleArena({
 }) {
   const [confirmLeave, setConfirmLeave] = useState(false);
   const [showSwitchMenu, setShowSwitchMenu] = useState(false);
+  const [showReplacementModal, setShowReplacementModal] = useState(false);
   const [showBattleLogModal, setShowBattleLogModal] = useState(false);
   const [stageWebglReady, setStageWebglReady] = useState(false);
   const [selectedMoveIndex, setSelectedMoveIndex] = useState(null);
@@ -169,9 +170,10 @@ export default function PokemonBattleArena({
 
   useEffect(() => {
     if (iNeedForcedSwitch) {
-      setShowSwitchMenu(true);
       setSelectedMoveIndex(null);
       setPendingSwitchSlot(null);
+    } else {
+      setShowReplacementModal(false);
     }
   }, [iNeedForcedSwitch]);
 
@@ -181,6 +183,7 @@ export default function PokemonBattleArena({
     setPendingSwitchSlot(null);
     if (!iNeedForcedSwitch) {
       setShowSwitchMenu(false);
+      setShowReplacementModal(false);
     }
     submittingActionRef.current = false;
   }, [bm?.current_round, bm?.phase, actingSide, actingActive?.slot_number, iNeedForcedSwitch]);
@@ -218,7 +221,29 @@ export default function PokemonBattleArena({
   const allOutOfPp = myMoves.length > 0 && myMoves.every((m) => (m.pp ?? 0) <= 0);
   const isBallAnimating = ballStatus.sideA !== 'idle' || ballStatus.sideB !== 'idle';
   const isFinisherActive = Boolean(finisherView && finisherView.phase !== 'none');
-  const isStageLocked = isBallAnimating || isFinisherActive || Boolean(anim.isPlaying);
+  const isPlayingKOSequence = isFinisherActive;
+  const isRecalling =
+    ballStatus.sideA === 'recalling' ||
+    ballStatus.sideA === 'fainted_recalling' ||
+    ballStatus.sideB === 'recalling' ||
+    ballStatus.sideB === 'fainted_recalling' ||
+    finisherView?.phase === 'ko_recall';
+  const isAnimatingTurn =
+    Boolean(anim.isPlaying || anim.hasPendingEvents) || isBallAnimating || isPlayingKOSequence;
+  const isStageLocked = isAnimatingTurn || isRecalling;
+
+  // Strict state gate: ONLY open "Choose Replacement Pokémon" AFTER attack, K.O. blow,
+  // HP drain, and Pokéball recall have 100% completed, followed by a clean 300ms beat.
+  useEffect(() => {
+    if (!iNeedForcedSwitch || isAnimatingTurn || isRecalling) {
+      setShowReplacementModal(false);
+      return undefined;
+    }
+    const tid = window.setTimeout(() => {
+      setShowReplacementModal(true);
+    }, 300);
+    return () => window.clearTimeout(tid);
+  }, [iNeedForcedSwitch, isAnimatingTurn, isRecalling]);
   const canSubmitMove =
     bm?.phase === 'battle' &&
     !alreadySubmittedThisRound &&
@@ -830,12 +855,37 @@ export default function PokemonBattleArena({
   const myActiveName = myActive?.pokemon_name || myActive?.name || 'Active Fighter';
   const oppActiveName = oppActive?.pokemon_name || oppActive?.name || 'Opponent';
 
+  const recallingSideAName =
+    (ballCommand?.side === 'A'
+      ? ballCommand.outgoingSlot?.pokemon_name || ballCommand.outgoingSlot?.name
+      : null) ||
+    (finisherView?.loser?.side === 'A' ? finisherView.loser.name : null) ||
+    myActiveName;
+  const recallingSideBName =
+    (ballCommand?.side === 'B'
+      ? ballCommand.outgoingSlot?.pokemon_name || ballCommand.outgoingSlot?.name
+      : null) ||
+    (finisherView?.loser?.side === 'B' ? finisherView.loser.name : null) ||
+    oppActiveName;
+
   // Top-center dynamic Stage Status Banner copy & style
   const stageContextBanner = (() => {
     if (finisherView && finisherView.phase === 'ko_recall') {
       return {
         text: `${(finisherView.loser?.name || 'POKÉMON').toUpperCase()} DEFEATED • TRAINER RECALLING!`,
         className: 'bg-rose-950/80 border-rose-400/65 text-rose-100 shadow-[0_0_24px_rgba(244,63,94,0.45)]',
+      };
+    }
+    if (ballStatus.sideA === 'fainted_recalling') {
+      return {
+        text: `${teamATrainer.toUpperCase()} RECALLING ${recallingSideAName.toUpperCase()}...`,
+        className: 'bg-rose-950/80 border-rose-400/65 text-rose-100',
+      };
+    }
+    if (ballStatus.sideB === 'fainted_recalling') {
+      return {
+        text: `${teamBTrainer.toUpperCase()} RECALLING ${recallingSideBName.toUpperCase()}...`,
+        className: 'bg-rose-950/80 border-rose-400/65 text-rose-100',
       };
     }
     if (ballStatus.sideA === 'arriving' && ballStatus.sideB === 'arriving') {
@@ -858,13 +908,13 @@ export default function PokemonBattleArena({
     }
     if (ballStatus.sideA === 'recalling') {
       return {
-        text: `${teamATrainer.toUpperCase()} RECALLING ${myActiveName.toUpperCase()}...`,
+        text: `${teamATrainer.toUpperCase()} RECALLING ${recallingSideAName.toUpperCase()}...`,
         className: 'bg-amber-950/80 border-amber-400/60 text-amber-100',
       };
     }
     if (ballStatus.sideB === 'recalling') {
       return {
-        text: `${teamBTrainer.toUpperCase()} RECALLING ${oppActiveName.toUpperCase()}...`,
+        text: `${teamBTrainer.toUpperCase()} RECALLING ${recallingSideBName.toUpperCase()}...`,
         className: 'bg-rose-950/80 border-rose-400/60 text-rose-100',
       };
     }
@@ -1454,8 +1504,9 @@ export default function PokemonBattleArena({
               )}
             </div>
 
-            {/* IN-STAGE SWITCH POKÉMON MODAL PANEL */}
-            {(showSwitchMenu || iNeedForcedSwitch) && (
+            {/* IN-STAGE SWITCH POKÉMON MODAL PANEL (Strictly suppressed while KO / recall animations play) */}
+            {((showSwitchMenu && !isAnimatingTurn && !isRecalling) ||
+              (showReplacementModal && iNeedForcedSwitch && !isAnimatingTurn && !isRecalling)) && (
               <div
                 data-testid="switch-pokemon-panel"
                 className={`pointer-events-auto absolute bottom-[10.5rem] sm:bottom-[9.25rem] inset-x-3 sm:inset-x-4 max-w-2xl mx-auto max-h-[calc(100%-11.5rem)] overflow-y-auto z-40 rounded-2xl bg-slate-950/94 backdrop-blur-xl border p-4 space-y-3 shadow-[0_24px_60px_rgba(0,0,0,0.85)] ${
