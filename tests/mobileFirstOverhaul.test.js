@@ -94,5 +94,13 @@ describe('Mobile-First UX Overhaul & Donations System', () => {
     expect(grid).toContain('max-w-[360px]');
     expect(grid).toContain('aspect-square');
     expect(arena3d).toContain('h-[36dvh]');
+    expect(arena3d).toContain('min-h-[240px]');
+    expect(arena3d).toContain('failIfMajorPerformanceCaveat: false');
+    expect(arena3d).toContain('webglcontextlost');
+    expect(arena3d).toContain('arena-3d-2d-fallback');
+
+    const errorBoundary = read('src/components/RouteErrorBoundary.jsx');
+    expect(errorBoundary).toContain('error-boundary-details-toggle');
+    expect(errorBoundary).toContain('Error Details');
   });
 });

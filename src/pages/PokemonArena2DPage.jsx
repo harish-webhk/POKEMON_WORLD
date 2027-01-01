@@ -134,19 +134,23 @@ function generateCpuOpponentTeam(teamSize = 3, excludeIds = []) {
 }
 
 function buildSavedPlayerRoster(teamSize = 3) {
-  const saved = loadSavedArenaTeams()[0];
+  const saved = loadSavedArenaTeams()?.[0];
   const baseList = saved?.roster?.length
     ? saved.roster
     : getStarterPokemonRoster().slice(0, teamSize);
-  return baseList.slice(0, teamSize).map((slot) => {
-    const p = slot?.pokemon || slot;
-    return {
-      pokemon_id: p.id,
-      pokemon: p,
-      customMoves: slot?.customMoves || selectCompetitiveMoveset(p).slice(0, 4),
-      selectedAbilityName: slot?.selectedAbilityName || p.pokemon_abilities?.[0]?.abilities?.name || null,
-    };
-  });
+  return baseList
+    .slice(0, teamSize)
+    .map((slot) => {
+      const p = slot?.pokemon || slot;
+      if (!p?.id) return null;
+      return {
+        pokemon_id: p.id,
+        pokemon: p,
+        customMoves: slot?.customMoves || selectCompetitiveMoveset(p).slice(0, 4),
+        selectedAbilityName: slot?.selectedAbilityName || p.pokemon_abilities?.[0]?.abilities?.name || null,
+      };
+    })
+    .filter(Boolean);
 }
 
 export default function PokemonArena2DPage({
@@ -158,13 +162,13 @@ export default function PokemonArena2DPage({
   const navHistory = useNavigationHistory();
   const { submitMatchResult } = useProgression();
   const {
-    activeSquad,
-    squadPower,
+    activeSquad = [],
+    squadPower = 0,
     adjustPokeCoins,
     grantCrossModeReward,
     pendingArenaDeployPokemon,
     setPendingArenaDeployPokemon,
-  } = usePokemonStorage();
+  } = usePokemonStorage() || {};
 
   const initialRestored = useMemo(() => loadArena2DNavSession(), []);
   const initialFromParam = useMemo(() => resolveArena2DScreenFromParam(param), [param]);
@@ -1516,7 +1520,7 @@ export default function PokemonArena2DPage({
               </span>
             </div>
 
-            {activeSquad.length > 0 && (
+            {Array.isArray(activeSquad) && activeSquad.length > 0 && (
               <button
                 type="button"
                 data-testid="deploy-active-squad-arena-btn"
@@ -1525,11 +1529,11 @@ export default function PokemonArena2DPage({
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="flex -space-x-2 shrink-0">
-                    {activeSquad.slice(0, 3).map((mon) => (
+                    {activeSquad.slice(0, 3).map((mon, idx) => (
                       <img
-                        key={mon.id}
-                        src={mon.artwork_url}
-                        alt={mon.nickname || mon.display_name}
+                        key={mon?.id || idx}
+                        src={mon?.artwork_url || mon?.front_default_sprite || ''}
+                        alt={mon?.nickname || mon?.display_name || 'Pokémon'}
                         className="w-7 h-7 rounded-full object-contain bg-[#091224] border border-cyan-400/55 p-0.5"
                       />
                     ))}
@@ -1539,7 +1543,7 @@ export default function PokemonArena2DPage({
                       Deploy My Active Squad ({activeSquad.length}/6)
                     </div>
                     <div className="text-[10px] font-mono-num text-amber-300 truncate">
-                      CP {squadPower.toLocaleString()} · Caught &amp; Leveled Roster
+                      CP {Number(squadPower || 0).toLocaleString()} · Caught &amp; Leveled Roster
                     </div>
                   </div>
                 </div>

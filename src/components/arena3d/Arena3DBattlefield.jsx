@@ -14,6 +14,7 @@ import { Arena3DFighterRig } from '../../three/arena3d/Arena3DPokemonManager.js'
 import { createArenaRenderChain } from '../../lib/renderChain.ts';
 import { disposeThreeHierarchy } from '../../three/materialHelpers.js';
 import Arena3DFinisherOverlay from '../Arena3DFinisherOverlay.tsx';
+import PokemonImage from '../PokemonImage.jsx';
 
 function getPopupToneClasses(tone) {
   if (tone === 'crit') return 'text-amber-300 border-amber-400/70 bg-amber-950/90 text-sm scale-110';
@@ -109,23 +110,40 @@ export default function Arena3DBattlefield({
       THREE.Cache.enabled = true;
     }
 
-    const qualityCfg = getArena3DQualityConfig(latestRef.current.quality);
-    const width = Math.max(320, container.clientWidth || 960);
-    const height = Math.max(260, container.clientHeight || 520);
+    const isMobileViewport = window.innerWidth < 768;
+    const baseQualityCfg = getArena3DQualityConfig(latestRef.current.quality);
+    const toEffectiveQuality = (qCfg) =>
+      isMobileViewport
+        ? {
+            ...qCfg,
+            maxPixelRatio: Math.min(1.5, qCfg.maxPixelRatio || 1.25),
+            shadows: false,
+            antialias: false,
+            bloom: false,
+            crowdRings: false,
+            volumetricFloodlights: false,
+            brazierLights: 0,
+            floatingIslands: false,
+          }
+        : qCfg;
+
+    const qualityCfg = toEffectiveQuality(baseQualityCfg);
+    const width = Math.max(320, container.clientWidth || (isMobileViewport ? 360 : 960));
+    const height = Math.max(240, container.clientHeight || (isMobileViewport ? 260 : 520));
 
     let renderer;
     try {
       renderer = new THREE.WebGLRenderer({
-        antialias: qualityCfg.antialias,
+        antialias: isMobileViewport ? false : Boolean(qualityCfg.antialias),
         alpha: false,
-        powerPreference: 'high-performance',
+        powerPreference: isMobileViewport ? 'default' : 'high-performance',
+        failIfMajorPerformanceCaveat: false,
       });
     } catch {
       setWebglStatus('fallback');
       return undefined;
     }
 
-    const isMobileViewport = window.innerWidth < 768;
     const cappedDpr = Math.min(
       window.devicePixelRatio || 1,
       isMobileViewport
@@ -134,55 +152,86 @@ export default function Arena3DBattlefield({
           ? 2
           : Math.min(1.5, qualityCfg.maxPixelRatio || 1.5)
     );
-    renderer.setPixelRatio(cappedDpr);
-    renderer.setSize(width, height);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = qualityCfg.toneMappingExposure;
-    renderer.shadowMap.enabled = Boolean(qualityCfg.shadows) && !isMobileViewport;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.domElement.style.width = '100%';
-    renderer.domElement.style.height = '100%';
-    renderer.domElement.style.touchAction = 'none';
-    renderer.domElement.style.display = 'block';
 
-    container.innerHTML = '';
-    container.appendChild(renderer.domElement);
+    let scene;
+    let cameraCtrl;
+    let combatVfx;
+    let renderChain;
+    let rigA;
+    let rigB;
+    let envInstance;
+    let currentEnvKey = null;
 
-    const scene = new THREE.Scene();
-    const cameraCtrl = new Arena3DCameraController(width / height);
-    const combatVfx = new Arena3DCombatEffects(scene, qualityCfg);
-    const renderChain = createArenaRenderChain({
-      renderer,
-      scene,
-      camera: cameraCtrl.camera,
-      width,
-      height,
-      qualityCfg,
-    });
-    const rigA = new Arena3DFighterRig('A');
-    const rigB = new Arena3DFighterRig('B');
-    scene.add(rigA.root, rigB.root);
+    try {
+      renderer.setPixelRatio(cappedDpr);
+      renderer.setSize(width, height);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = qualityCfg.toneMappingExposure;
+      renderer.shadowMap.enabled = Boolean(qualityCfg.shadows) && !isMobileViewport;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.domElement.style.width = '100%';
+      renderer.domElement.style.height = '100%';
+      renderer.domElement.style.touchAction = 'none';
+      renderer.domElement.style.display = 'block';
+
+      container.innerHTML = '';
+      container.appendChild(renderer.domElement);
+
+      scene = new THREE.Scene();
+      cameraCtrl = new Arena3DCameraController(width / height);
+      combatVfx = new Arena3DCombatEffects(scene, qualityCfg);
+      renderChain = createArenaRenderChain({
+        renderer,
+        scene,
+        camera: cameraCtrl.camera,
+        width,
+        height,
+        qualityCfg,
+      });
+      rigA = new Arena3DFighterRig('A');
+      rigB = new Arena3DFighterRig('B');
+      scene.add(rigA.root, rigB.root);
+
+      envInstance = buildArena3DEnvironment(
+        scene,
+        latestRef.current.environment || 'grass',
+        qualityCfg
+      );
+      currentEnvKey = `${envInstance.envKey}:${qualityCfg.key}`;
+    } catch {
+      try {
+        renderer?.dispose?.();
+      } catch {
+        // Ignore teardown failure
+      }
+      setWebglStatus('fallback');
+      return undefined;
+    }
+
+    const handleContextLost = (event) => {
+      event?.preventDefault?.();
+      setWebglStatus('fallback');
+    };
+    const handleContextRestored = () => {
+      setWebglStatus('ready');
+    };
+    renderer.domElement.addEventListener('webglcontextlost', handleContextLost, false);
+    renderer.domElement.addEventListener('webglcontextrestored', handleContextRestored, false);
 
     let pmremGen = null;
     let envRenderTarget = null;
-    import('three/examples/jsm/environments/RoomEnvironment.js')
-      .then((mod) => {
-        if (!engineRef.current || engineRef.current.disposed) return;
-        pmremGen = new THREE.PMREMGenerator(renderer);
-        envRenderTarget = pmremGen.fromScene(new mod.RoomEnvironment(), 0.04);
-        scene.environment = envRenderTarget.texture;
-        scene.environmentIntensity = 0.26;
-      })
-      .catch(() => {});
-
-    let currentEnvKey = null;
-    let envInstance = buildArena3DEnvironment(
-      scene,
-      latestRef.current.environment || 'grass',
-      qualityCfg
-    );
-    currentEnvKey = `${envInstance.envKey}:${qualityCfg.key}`;
+    if (!isMobileViewport) {
+      import('three/examples/jsm/environments/RoomEnvironment.js')
+        .then((mod) => {
+          if (!engineRef.current || engineRef.current.disposed) return;
+          pmremGen = new THREE.PMREMGenerator(renderer);
+          envRenderTarget = pmremGen.fromScene(new mod.RoomEnvironment(), 0.04);
+          scene.environment = envRenderTarget.texture;
+          scene.environmentIntensity = 0.26;
+        })
+        .catch(() => {});
+    }
 
     const handleCoverage = (side, info) => {
       setCoverageState((prev) => {
@@ -214,15 +263,15 @@ export default function Arena3DBattlefield({
         currentEnvKey = `${envInstance.envKey}:${qCfg.key}`;
       },
       applyQuality(qKey) {
-        const qCfg = getArena3DQualityConfig(qKey);
+        const qCfg = toEffectiveQuality(getArena3DQualityConfig(qKey));
         const nextDpr = Math.min(
           window.devicePixelRatio || 1,
-          qCfg.key === 'ultra' ? 2 : Math.min(1.5, qCfg.maxPixelRatio || 1.5)
+          isMobileViewport ? 1.5 : qCfg.key === 'ultra' ? 2 : Math.min(1.5, qCfg.maxPixelRatio || 1.5)
         );
         renderer.setPixelRatio(nextDpr);
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = qCfg.toneMappingExposure;
-        renderer.shadowMap.enabled = Boolean(qCfg.shadows);
+        renderer.shadowMap.enabled = Boolean(qCfg.shadows) && !isMobileViewport;
         renderChain.setQuality(qCfg);
         combatVfx.setQuality(qCfg);
         this.rebuildEnv(latestRef.current.environment || 'grass', qCfg);
@@ -346,7 +395,16 @@ export default function Arena3DBattlefield({
         dtSec: worldDtSec,
       });
 
-      renderChain.render();
+      try {
+        renderChain.render();
+      } catch {
+        setWebglStatus('fallback');
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        return;
+      }
 
       // Throttle React state sync for 3D->2D floating combat popups (~20Hz)
       popupSyncCounter += 1;
@@ -419,6 +477,8 @@ export default function Arena3DBattlefield({
         document.removeEventListener('visibilitychange', handleVisibilityChange);
       }
       if (rafId) window.cancelAnimationFrame(rafId);
+      renderer.domElement.removeEventListener('webglcontextlost', handleContextLost, false);
+      renderer.domElement.removeEventListener('webglcontextrestored', handleContextRestored, false);
       resizeObserver?.disconnect();
       renderChain.dispose();
       envInstance?.dispose?.();
@@ -453,7 +513,7 @@ export default function Arena3DBattlefield({
   return (
     <div
       data-testid="arena-3d-battlefield"
-      className="relative w-full h-[36dvh] min-h-[210px] sm:h-[460px] lg:h-[530px] rounded-2xl sm:rounded-3xl overflow-hidden border border-cyan-400/35 bg-[#050a14] shadow-[0_0_40px_rgba(6,182,212,0.18)] select-none"
+      className="relative w-full h-[36dvh] min-h-[240px] sm:h-[460px] lg:h-[530px] rounded-2xl sm:rounded-3xl overflow-hidden border border-cyan-400/35 bg-[#050a14] shadow-[0_0_40px_rgba(6,182,212,0.18)] select-none"
     >
       {/* Live WebGL 3D Stadium Canvas */}
       <div
@@ -463,20 +523,44 @@ export default function Arena3DBattlefield({
         aria-label="Pokémon 3D Arena Stadium"
       />
 
-      {/* Graceful fallback surface when running in Node/non-WebGL context */}
+      {/* Clean 2D Sprite Battle Fallback when WebGL fails or loses context on mobile */}
       {webglStatus === 'fallback' && (
         <div
-          className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 pointer-events-none"
+          data-testid="arena-3d-2d-fallback"
+          className="absolute inset-0 z-10 flex flex-col items-center justify-center px-4 py-3 pointer-events-none"
           style={{
-            background: `radial-gradient(circle at center, ${environment?.bgGradStart || '#184f2b'} 0%, #050a14 80%)`,
+            background: `radial-gradient(circle at 50% 45%, ${environment?.bgGradStart || '#184f2b'} 0%, #050a14 82%)`,
           }}
         >
-          <span className="text-xs font-black uppercase tracking-widest text-amber-300">
-            WebGL Fallback Surface
+          <span className="mb-2 px-2.5 py-0.5 rounded-full bg-slate-950/80 border border-cyan-400/40 text-[9px] font-black uppercase tracking-widest text-cyan-200">
+            2D Arena Mode
           </span>
-          <p className="text-xs text-slate-300 mt-1 max-w-sm">
-            {fighterA?.displayName || 'Player'} vs {fighterB?.displayName || 'Opponent'}
-          </p>
+          <div className="w-full max-w-md grid grid-cols-2 items-center gap-3">
+            <div className="flex flex-col items-center gap-1">
+              <PokemonImage
+                officialArtworkUrl={fighterA?.artworkUrl || fighterA?.official_artwork_url}
+                frontSpriteUrl={fighterA?.spriteUrl || fighterA?.front_default_sprite}
+                alt={fighterA?.displayName || 'Player'}
+                className="w-24 h-24 sm:w-32 sm:h-32 object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.75)]"
+                eager
+              />
+              <span className="text-xs font-black text-sky-200 truncate max-w-full">
+                {fighterA?.displayName || 'Player'}
+              </span>
+            </div>
+            <div className="flex flex-col items-center gap-1">
+              <PokemonImage
+                officialArtworkUrl={fighterB?.artworkUrl || fighterB?.official_artwork_url}
+                frontSpriteUrl={fighterB?.spriteUrl || fighterB?.front_default_sprite}
+                alt={fighterB?.displayName || 'Opponent'}
+                className="w-24 h-24 sm:w-32 sm:h-32 object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.75)]"
+                eager
+              />
+              <span className="text-xs font-black text-rose-200 truncate max-w-full">
+                {fighterB?.displayName || 'Opponent'}
+              </span>
+            </div>
+          </div>
         </div>
       )}
 

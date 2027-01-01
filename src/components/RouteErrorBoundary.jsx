@@ -1,36 +1,59 @@
 import { Component } from 'react';
-import { AlertTriangle, ArrowLeft, RotateCcw } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, ChevronDown, ChevronUp, RotateCcw } from 'lucide-react';
 
 export default class RouteErrorBoundary extends Component {
   constructor(props) {
     super(props);
-    this.state = { hasError: false, errorMessage: '' };
-  }
-
-  static getDerivedStateFromError(error) {
-    return {
-      hasError: true,
-      errorMessage:
-        import.meta.env?.DEV && error?.message
-          ? String(error.message).slice(0, 200)
-          : 'An unexpected hiccup interrupted this screen. Your saved progress is safe.',
+    this.state = {
+      hasError: false,
+      errorMessage: '',
+      rawError: '',
+      errorStack: '',
+      detailsOpen: false,
     };
   }
 
-  componentDidCatch(error) {
-    if (import.meta.env?.DEV) {
-      console.error('[ErrorBoundary]', error);
-    }
+  static getDerivedStateFromError(error) {
+    const rawMsg = error?.message ? String(error.message) : String(error || 'Unknown error');
+    const stackSnippet = error?.stack
+      ? String(error.stack).split('\n').slice(0, 5).join('\n')
+      : '';
+    return {
+      hasError: true,
+      errorMessage:
+        import.meta.env?.DEV && rawMsg
+          ? rawMsg.slice(0, 200)
+          : 'An unexpected hiccup interrupted this screen. Your saved progress is safe.',
+      rawError: rawMsg.slice(0, 320),
+      errorStack: stackSnippet.slice(0, 600),
+      detailsOpen: false,
+    };
+  }
+
+  componentDidCatch(error, info) {
+    console.error('[ErrorBoundary]', error, info?.componentStack || '');
   }
 
   componentDidUpdate(prevProps) {
     if (prevProps.routeKey !== this.props.routeKey && this.state.hasError) {
-      this.setState({ hasError: false, errorMessage: '' });
+      this.setState({
+        hasError: false,
+        errorMessage: '',
+        rawError: '',
+        errorStack: '',
+        detailsOpen: false,
+      });
     }
   }
 
   handleGoHub = () => {
-    this.setState({ hasError: false, errorMessage: '' });
+    this.setState({
+      hasError: false,
+      errorMessage: '',
+      rawError: '',
+      errorStack: '',
+      detailsOpen: false,
+    });
     if (typeof this.props.onGoHome === 'function') {
       this.props.onGoHome();
     } else if (typeof window !== 'undefined') {
@@ -62,7 +85,15 @@ export default class RouteErrorBoundary extends Component {
               <button
                 type="button"
                 data-testid="error-boundary-retry-btn"
-                onClick={() => this.setState({ hasError: false, errorMessage: '' })}
+                onClick={() =>
+                  this.setState({
+                    hasError: false,
+                    errorMessage: '',
+                    rawError: '',
+                    errorStack: '',
+                    detailsOpen: false,
+                  })
+                }
                 className="inline-flex items-center gap-1.5 px-5 py-2.5 min-h-[44px] rounded-xl bg-gradient-to-r from-cyan-400 to-sky-300 hover:brightness-110 text-slate-950 text-xs font-black uppercase tracking-wider shadow-[0_0_20px_rgba(34,211,238,0.3)] cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -78,6 +109,35 @@ export default class RouteErrorBoundary extends Component {
                 Back to Hub
               </button>
             </div>
+
+            {this.state.rawError && (
+              <div className="pt-2 border-t border-white/10 text-left">
+                <button
+                  type="button"
+                  data-testid="error-boundary-details-toggle"
+                  onClick={() =>
+                    this.setState((prev) => ({ detailsOpen: !prev.detailsOpen }))
+                  }
+                  className="mx-auto flex items-center gap-1 text-[11px] font-bold text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer"
+                >
+                  <span>Error Details</span>
+                  {this.state.detailsOpen ? (
+                    <ChevronUp className="w-3.5 h-3.5" />
+                  ) : (
+                    <ChevronDown className="w-3.5 h-3.5" />
+                  )}
+                </button>
+                {this.state.detailsOpen && (
+                  <pre
+                    data-testid="error-boundary-details-body"
+                    className="mt-2.5 p-3 rounded-xl bg-slate-950/90 border border-rose-400/25 text-[11px] font-mono text-rose-200 whitespace-pre-wrap break-words max-h-40 overflow-y-auto"
+                  >
+                    {this.state.rawError}
+                    {this.state.errorStack ? `\n\n${this.state.errorStack}` : ''}
+                  </pre>
+                )}
+              </div>
+            )}
           </div>
         </div>
       );
