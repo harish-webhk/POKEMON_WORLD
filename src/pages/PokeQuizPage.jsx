@@ -497,12 +497,12 @@ export default function PokeQuizPage({ roomId: initialRoomId = null, onNavigate 
   return (
     <main className="relative isolate min-h-dvh w-full flex-1 min-w-0 bg-transparent text-white overflow-x-clip flex flex-col">
       <PokeQuizBackdrop />
-      <div className="relative z-10 flex-1 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-5 flex flex-col justify-between gap-5">
-        {/* Header & Glowing Frosted-Glass Stats Bar */}
-        <header className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+      <div className={`relative z-10 flex-1 w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8 pt-2 md:pt-4 pb-5 flex flex-col ${phase === 'playing' ? 'justify-start md:justify-between' : 'justify-between'} gap-3 md:gap-5`}>
+        {/* Header & Glowing Frosted-Glass Stats Bar (Hidden on mobile during live quiz so all 4 choices fit on screen!) */}
+        <header className={`${phase === 'playing' ? 'hidden md:flex' : 'flex'} flex-col lg:flex-row lg:items-start justify-between gap-3 md:gap-4`}>
           <div className="space-y-2 max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#0d1422]/65 backdrop-blur-md border border-white/15 px-2 py-1 shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="hidden md:inline-flex items-center gap-2 rounded-full bg-[#0d1422]/65 backdrop-blur-md border border-white/15 px-2 py-1 shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
                 <BackButton
                   fallbackRoute="home"
                   onNavigate={onNavigate}
@@ -1106,12 +1106,12 @@ export default function PokeQuizPage({ roomId: initialRoomId = null, onNavigate 
 
         {/* 3. LIVE SILHOUETTE STAGE */}
         {phase === 'playing' && currentRound && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 md:gap-5 items-start">
             <section
               data-testid="pokequiz-stage"
               className={`${
                 mode === 'party' ? 'lg:col-span-8' : 'lg:col-span-12 max-w-3xl mx-auto w-full'
-              } rounded-3xl bg-[#0d1422]/65 backdrop-blur-md border border-white/15 p-5 sm:p-6 space-y-5 shadow-[0_8px_32px_rgba(0,0,0,0.45)]`}
+              } rounded-2xl sm:rounded-3xl bg-[#0d1422]/72 backdrop-blur-md border border-white/15 p-3.5 sm:p-6 space-y-3 sm:space-y-5 shadow-[0_8px_32px_rgba(0,0,0,0.45)]`}
             >
               {/* Top HUD */}
               <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
@@ -1158,12 +1158,12 @@ export default function PokeQuizPage({ roomId: initialRoomId = null, onNavigate 
               </div>
 
               {/* Silhouette Viewport */}
-              <div className="relative h-44 sm:h-72 rounded-2xl bg-[radial-gradient(circle_at_center,rgba(32,230,240,0.22),rgba(13,20,34,0.72)_72%)] border border-white/15 overflow-hidden flex items-center justify-center">
+              <div className="relative h-48 sm:h-64 rounded-2xl bg-[radial-gradient(circle_at_center,rgba(32,230,240,0.22),rgba(13,20,34,0.72)_72%)] border border-white/15 overflow-hidden flex items-center justify-center">
                 <img
                   src={currentRound.target.artworkUrl}
                   alt={roundOutcome ? currentRound.target.displayName : 'Mystery Pokémon silhouette'}
                   draggable={false}
-                  className="w-36 h-36 sm:w-60 sm:h-60 object-contain select-none transition-all duration-500"
+                  className="w-40 h-40 sm:w-56 sm:h-56 object-contain select-none transition-all duration-500"
                   style={{
                     transform: `scale(${silhouetteScale})`,
                     transformOrigin: `${currentRound.zoomOrigin.x}% ${currentRound.zoomOrigin.y}%`,
@@ -1220,8 +1220,8 @@ export default function PokeQuizPage({ roomId: initialRoomId = null, onNavigate 
                 )}
               </div>
 
-              {/* 4 Choice Buttons */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {/* 4 Choice Buttons (Always 2x2 grid so all 4 choices fit cleanly above bottom nav) */}
+              <div className="grid grid-cols-2 gap-2 sm:gap-3">
                 {currentRound.options.map((opt, idx) => {
                   const isTarget = opt.id === currentRound.target.id;
                   const isPicked = opt.id === selectedOptionId;
@@ -1242,16 +1242,16 @@ export default function PokeQuizPage({ roomId: initialRoomId = null, onNavigate 
                       type="button"
                       disabled={Boolean(roundOutcome)}
                       onClick={() => handleAnswer(opt.id, false)}
-                      className={`rounded-xl border px-4 py-3.5 text-left flex items-center justify-between gap-2 font-black text-sm transition-all cursor-pointer disabled:cursor-default ${btnStyle}`}
+                      className={`rounded-xl border px-3 py-3 sm:px-4 sm:py-3.5 text-left flex items-center justify-between gap-1.5 sm:gap-2 font-black text-xs sm:text-sm transition-all cursor-pointer disabled:cursor-default min-w-0 ${btnStyle}`}
                     >
-                      <span className="flex items-center gap-2.5">
-                        <span className="w-6 h-6 rounded-md bg-slate-900/90 border border-slate-700 text-[11px] font-mono flex items-center justify-center text-slate-300">
+                      <span className="flex items-center gap-2 min-w-0">
+                        <span className="w-5 h-5 sm:w-6 sm:h-6 shrink-0 rounded-md bg-slate-900/90 border border-slate-700 text-[10px] sm:text-[11px] font-mono flex items-center justify-center text-slate-300">
                           {idx + 1}
                         </span>
-                        <span>{opt.displayName}</span>
+                        <span className="truncate">{opt.displayName}</span>
                       </span>
-                      {roundOutcome && isTarget && <Check className="w-4 h-4 text-emerald-400" />}
-                      {roundOutcome && isPicked && !isTarget && <X className="w-4 h-4 text-rose-400" />}
+                      {roundOutcome && isTarget && <Check className="w-4 h-4 text-emerald-400 shrink-0" />}
+                      {roundOutcome && isPicked && !isTarget && <X className="w-4 h-4 text-rose-400 shrink-0" />}
                     </button>
                   );
                 })}
