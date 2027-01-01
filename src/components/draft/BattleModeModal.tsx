@@ -60,12 +60,12 @@ export default function BattleModeModal({
   return (
     <div
       data-testid="draft-experience-modal"
-      className="fixed inset-0 z-50 flex items-start md:items-center justify-center bg-[#070b13]/82 md:bg-[#070b13]/55 backdrop-blur-md p-2.5 sm:p-4 pt-[calc(3.5rem+env(safe-area-inset-top))] md:pt-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-4 overflow-y-auto overflow-x-clip"
+      className="fixed inset-0 z-50 flex items-start md:items-center justify-center bg-[#070b13]/85 md:bg-[#070b13]/55 backdrop-blur-md px-3 md:p-4 pt-[calc(3.75rem+env(safe-area-inset-top))] md:pt-4 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-4 overflow-y-auto overflow-x-clip"
       role="dialog"
       aria-modal="true"
       aria-labelledby="watch-mode-modal-title"
     >
-      <div className="relative md:my-auto w-full max-w-6xl rounded-2xl bg-transparent md:bg-[#0d1422]/75 md:backdrop-blur-xl md:border md:border-white/15 p-0 md:p-6 md:shadow-[0_20px_60px_rgba(0,0,0,0.7)] space-y-3 md:space-y-5 !max-w-[min(96vw,72rem)] !max-h-none md:!max-h-none !overflow-visible">
+      <div className="relative md:my-auto w-full max-w-6xl min-h-[calc(100dvh-9.25rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] md:min-h-0 flex flex-col justify-between gap-3 md:gap-5 rounded-2xl bg-transparent md:bg-[#0d1422]/75 md:backdrop-blur-xl md:border md:border-white/15 p-0 md:p-6 md:shadow-[0_20px_60px_rgba(0,0,0,0.7)] !max-w-[min(96vw,72rem)] !max-h-none md:!max-h-none !overflow-visible">
         {/* Desktop Top Header (Mobile keeps ultra-compact top bar + inline close pill) */}
         <div className="hidden md:flex items-start justify-between gap-4">
           <div className="space-y-1">
@@ -202,7 +202,7 @@ export default function BattleModeModal({
         </section>
 
         {/* MOBILE SECTION DIVIDER: SELECT BATTLE MODE */}
-        <div className="flex md:hidden items-center gap-2.5 my-2.5 px-1">
+        <div className="flex md:hidden items-center gap-2.5 px-1 shrink-0">
           <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-transparent via-amber-400/30 to-amber-400/45" />
           <span className="text-[11px] font-bold tracking-[0.15em] text-amber-400 uppercase whitespace-nowrap">
             SELECT BATTLE MODE
@@ -310,10 +310,10 @@ export default function BattleModeModal({
           </div>
         </section>
 
-        {/* Three Battle Mode Cards (Compact horizontal-thumbnail on < md, 3-col portal on md+) */}
+        {/* Three Battle Mode Cards (Screen-fitted evenly on < md, 3-col portal on md+) */}
         <div
           data-testid="battle-mode-cards-grid"
-          className="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-4"
+          className="flex-1 md:flex-initial grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4"
         >
           {/* Card 1: WATCH IN THE ARENA */}
           <div
@@ -328,7 +328,7 @@ export default function BattleModeModal({
             </div>
 
             <div className="flex md:flex-col items-center gap-3 md:gap-3.5">
-              <div className="relative w-28 h-16 md:w-full md:h-40 shrink-0 overflow-hidden rounded-lg md:rounded-xl border border-white/15 md:border-amber-400/30 bg-[#080d18]">
+              <div className="relative w-28 h-[72px] md:w-full md:h-40 shrink-0 overflow-hidden rounded-lg md:rounded-xl border border-white/15 md:border-amber-400/30 bg-[#080d18]">
                 <img
                   src={arenaBannerSrc}
                   alt="Watch in the Arena preview"
@@ -378,7 +378,7 @@ export default function BattleModeModal({
             </div>
 
             <div className="flex md:flex-col items-center gap-3 md:gap-3.5">
-              <div className="relative w-28 h-16 md:w-full md:h-40 shrink-0 overflow-hidden rounded-lg md:rounded-xl border border-white/15 md:border-amber-300/50 bg-[#080d18]">
+              <div className="relative w-28 h-[72px] md:w-full md:h-40 shrink-0 overflow-hidden rounded-lg md:rounded-xl border border-white/15 md:border-amber-300/50 bg-[#080d18]">
                 <img
                   src={autoBannerSrc}
                   alt="Auto Battle 2.5D Canvas Arena preview"
