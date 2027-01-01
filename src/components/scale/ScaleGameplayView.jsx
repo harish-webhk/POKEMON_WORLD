@@ -323,20 +323,22 @@ export default function ScaleGameplayView({
         : `Mystery Pokémon is LIGHTER than ${lastGuess.displayName} (< ${lastWeightComp?.displayValue})`;
 
   return (
-    <div className="w-full max-w-[1920px] mx-auto px-4 lg:px-6 pt-4 pb-6 space-y-4">
+    <div className="w-full max-w-[1920px] mx-auto px-3 sm:px-4 lg:px-6 pt-2 md:pt-4 pb-6 space-y-2.5 md:space-y-4">
       {/* 1. COMPACT TOP STATUS STRIP */}
-      <div className={`${GLASS_CARD} px-3.5 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5 min-w-0`}>
+      <div className={`${GLASS_CARD} px-3 sm:px-4 py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-2 min-w-0`}>
         <div className="flex flex-wrap items-center gap-2 min-w-0">
-          <BackButton
-            label="Back"
-            onClick={onExit}
-            className="!bg-white/8 !border-white/15 shrink-0"
-          />
-          <span className="px-2.5 py-1 rounded-lg bg-amber-400/18 border border-amber-400/55 text-[10px] font-black uppercase tracking-widest text-amber-200 whitespace-nowrap">
+          <div className="hidden md:inline-flex">
+            <BackButton
+              label="Back"
+              onClick={onExit}
+              className="!bg-white/8 !border-white/15 shrink-0"
+            />
+          </div>
+          <span className="hidden md:inline-flex px-2.5 py-1 rounded-lg bg-amber-400/18 border border-amber-400/55 text-[10px] font-black uppercase tracking-widest text-amber-200 whitespace-nowrap">
             POKÉMON SCALE // MYSTERY CLUES
           </span>
-          <div className="font-display text-sm sm:text-base font-black text-white whitespace-nowrap">
-            Round <span className="text-amber-300">{currentRound}</span> / {totalRounds}
+          <div className="font-display text-xs sm:text-base font-black text-white whitespace-nowrap">
+            Round <span className="text-amber-300">{currentRound}</span>/{totalRounds}
           </div>
           {mode === 'online' && realtimeStatus && (
             <RealtimeStatusBadge status={realtimeStatus} onRetry={onRetryRealtime} />
@@ -344,16 +346,16 @@ export default function ScaleGameplayView({
         </div>
 
         {/* Visual Guesses Left Dots + Player Score Pills + Inline Audio + Exit */}
-        <div className="flex flex-wrap items-center gap-2 min-w-0">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#070d1a]/65 border border-white/15 text-xs shrink-0">
-            <span className="text-[10px] font-black uppercase tracking-wider text-slate-300">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl bg-[#070d1a]/65 border border-white/15 text-[11px] sm:text-xs shrink-0">
+            <span className="hidden sm:inline text-[10px] font-black uppercase tracking-wider text-slate-300">
               Guesses Left:
             </span>
             <span className="inline-flex items-center gap-1" aria-label={`${attemptsLeft} of ${maxAttempts} guesses left`}>
               {Array.from({ length: maxAttempts }).map((_, idx) => (
                 <span
                   key={idx}
-                  className={`w-2.5 h-2.5 rounded-full transition-all ${
+                  className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full transition-all ${
                     idx < attemptsLeft
                       ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]'
                       : 'bg-white/15'
@@ -362,7 +364,7 @@ export default function ScaleGameplayView({
               ))}
             </span>
             <span className="font-mono-num font-black text-emerald-300">
-              ({attemptsLeft}/{maxAttempts})
+              {attemptsLeft}/{maxAttempts}
             </span>
           </div>
 
@@ -374,13 +376,13 @@ export default function ScaleGameplayView({
             return (
               <div
                 key={pid}
-                className={`px-2.5 py-1.5 rounded-xl border text-xs flex items-center gap-2 min-w-0 ${
+                className={`px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl border text-[11px] sm:text-xs flex items-center gap-1.5 min-w-0 ${
                   isActiveTurn
                     ? 'bg-amber-400/18 border-amber-400/60 text-white'
                     : 'bg-white/5 border-white/15 text-slate-200'
                 }`}
               >
-                <span className="font-bold truncate max-w-[110px] sm:max-w-[135px]" title={pname}>
+                <span className="hidden sm:inline font-bold truncate max-w-[110px] sm:max-w-[135px]" title={pname}>
                   {pname}{isSelf ? ' (You)' : ''}
                 </span>
                 <span className="font-mono-num font-black text-emerald-300 whitespace-nowrap">
@@ -392,13 +394,13 @@ export default function ScaleGameplayView({
 
           {timeLimitSec > 0 && phase === 'playing' && (
             <span
-              className={`px-2.5 py-1.5 rounded-xl border font-mono-num text-xs font-black inline-flex items-center gap-1 shrink-0 ${
+              className={`px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-xl border font-mono-num text-[11px] sm:text-xs font-black inline-flex items-center gap-1 shrink-0 ${
                 secsLeft <= 10
                   ? 'bg-rose-500/20 border-rose-400 text-rose-200 animate-pulse'
                   : 'bg-amber-400/15 border-amber-400/50 text-amber-200'
               }`}
             >
-              <Clock className="w-3.5 h-3.5" />
+              <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
               {secsLeft}s
             </span>
           )}
@@ -410,7 +412,7 @@ export default function ScaleGameplayView({
           <button
             type="button"
             onClick={onExit}
-            className="px-3 min-h-[38px] rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/50 text-xs font-bold text-rose-100 cursor-pointer shrink-0"
+            className="px-2.5 sm:px-3 min-h-[32px] sm:min-h-[38px] rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/50 text-[11px] sm:text-xs font-bold text-rose-100 cursor-pointer shrink-0"
           >
             Exit
           </button>
@@ -518,16 +520,16 @@ export default function ScaleGameplayView({
 
       {/* 2. ACTIVE ROUND 2-ZONE FROSTED GLASS WORKSPACE */}
       {phase === 'playing' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 md:gap-4 items-stretch">
           {/* LEFT ZONE (4 cols): Classic Progressive Clue Cards */}
           <section
             aria-label="Mystery Specimen Clues"
-            className={`lg:col-span-4 ${GLASS_CARD} p-4 sm:p-5 flex flex-col justify-between gap-3.5`}
+            className={`lg:col-span-4 ${GLASS_CARD} p-3 sm:p-5 flex flex-col justify-between gap-2.5 sm:gap-3.5`}
           >
             <div className="flex items-center justify-between gap-2">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.16em] text-amber-300">
                 <Scale className="w-3.5 h-3.5" />
-                <span>MYSTERY SPECIMEN CLUES</span>
+                <span>MYSTERY CLUES</span>
               </div>
               <span className="px-2 py-0.5 rounded-full bg-white/8 border border-white/15 text-[10px] font-bold uppercase text-emerald-300">
                 {config?.difficulty === 'easy'
@@ -538,8 +540,8 @@ export default function ScaleGameplayView({
               </span>
             </div>
 
-            {/* Mystery Specimen Holder */}
-            <div className="rounded-xl bg-[#070d1a]/65 border border-white/12 p-4 flex items-center gap-3.5">
+            {/* Mystery Specimen Holder (Desktop only — saves vertical space on mobile) */}
+            <div className="hidden md:flex rounded-xl bg-[#070d1a]/65 border border-white/12 p-4 items-center gap-3.5">
               <div className="relative w-16 h-16 rounded-2xl bg-[#0d1422]/80 border border-white/15 flex items-center justify-center shrink-0">
                 <HelpCircle className="w-8 h-8 text-amber-300/80" />
               </div>
@@ -552,7 +554,7 @@ export default function ScaleGameplayView({
             </div>
 
             {/* Classic Clue Cards: 1 Types/Stage · 2 Gen/Region · 3 Power/Speed */}
-            <div className="space-y-2" data-testid="scale-classic-clues">
+            <div className="space-y-1.5 sm:space-y-2" data-testid="scale-classic-clues">
               {CLASSIC_CLUE_SLOTS.map((slot, idx) => {
                 const clue = deduction.progressiveClues[idx];
                 const unlocked = Boolean(clue) && idx < effectiveRevealedClues;
@@ -561,13 +563,13 @@ export default function ScaleGameplayView({
                     key={slot.id}
                     data-testid={`scale-clue-${slot.id}`}
                     data-unlocked={unlocked ? 'true' : 'false'}
-                    className={`rounded-xl border px-3 py-2.5 transition-colors ${
+                    className={`rounded-xl border px-3 py-2 sm:py-2.5 transition-colors ${
                       unlocked
                         ? 'bg-emerald-500/15 border-emerald-400/50'
                         : 'bg-white/5 border-white/12'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2 mb-1">
+                    <div className="flex items-center justify-between gap-2">
                       <span
                         className={`text-[10px] font-black uppercase tracking-wider ${
                           unlocked ? 'text-emerald-300' : 'text-amber-300'
@@ -576,31 +578,31 @@ export default function ScaleGameplayView({
                         Clue {idx + 1} · {clue?.label || slot.label}
                       </span>
                       {unlocked ? (
-                        <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase text-emerald-300">
+                        <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase text-emerald-300 shrink-0">
                           <Lightbulb className="w-3 h-3 text-amber-300" /> Revealed
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase text-slate-400">
+                        <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase text-slate-400 shrink-0">
                           <Lock className="w-3 h-3" /> Locked
                         </span>
                       )}
                     </div>
-                    <div
-                      className={`leading-snug ${
-                        unlocked
-                          ? 'text-xs font-bold text-emerald-100'
-                          : 'text-[11px] text-slate-400'
-                      }`}
-                    >
-                      {unlocked ? clue.text : slot.lockedHint}
-                    </div>
+                    {unlocked ? (
+                      <div className="text-xs font-bold text-emerald-100 leading-snug mt-0.5">
+                        {clue.text}
+                      </div>
+                    ) : (
+                      <div className="hidden md:block text-[11px] text-slate-400 leading-snug mt-1">
+                        {slot.lockedHint}
+                      </div>
+                    )}
                   </div>
                 );
               })}
             </div>
 
             {/* Classic Reveal Next Clue CTA (works in Solo, 2P One-Device AND Online Friend Rooms) */}
-            <div className="space-y-1.5">
+            <div className="space-y-1">
               {deduction.progressiveClues.length > 0 &&
                 effectiveRevealedClues < deduction.progressiveClues.length && (
                   <button
@@ -616,7 +618,7 @@ export default function ScaleGameplayView({
                         onRevealClue();
                       }
                     }}
-                    className="w-full min-h-[44px] py-2.5 rounded-xl bg-white/8 hover:bg-amber-400/20 disabled:opacity-50 border border-amber-400/50 text-xs font-black uppercase tracking-wider text-amber-200 inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    className="w-full min-h-[40px] sm:min-h-[44px] py-2 sm:py-2.5 rounded-xl bg-white/8 hover:bg-amber-400/20 disabled:opacity-50 border border-amber-400/50 text-xs font-black uppercase tracking-wider text-amber-200 inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <Eye className="w-3.5 h-3.5 text-amber-300" />
                     <span>
@@ -627,16 +629,16 @@ export default function ScaleGameplayView({
                 )}
               {deduction.progressiveClues.length > 0 &&
                 effectiveRevealedClues >= deduction.progressiveClues.length && (
-                  <div className="w-full py-2.5 rounded-xl bg-emerald-500/12 border border-emerald-400/40 text-[11px] font-bold text-emerald-200 text-center">
-                    All {deduction.progressiveClues.length} classic clues revealed this round.
+                  <div className="w-full py-2 rounded-xl bg-emerald-500/12 border border-emerald-400/40 text-[11px] font-bold text-emerald-200 text-center">
+                    All {deduction.progressiveClues.length} clues revealed.
                   </div>
                 )}
               {deduction.progressiveClues.length === 0 && (
-                <div className="w-full py-2.5 px-3 rounded-xl bg-cyan-500/10 border border-cyan-400/30 text-[11px] font-semibold text-cyan-200 text-center">
-                  Syncing mystery clues from server... (Apply Migration 058 if clues remain locked.)
+                <div className="w-full py-2 px-3 rounded-xl bg-cyan-500/10 border border-cyan-400/30 text-[11px] font-semibold text-cyan-200 text-center">
+                  Syncing mystery clues from server...
                 </div>
               )}
-              <div className="text-[10px] font-semibold text-slate-400 text-center">
+              <div className="hidden md:block text-[10px] font-semibold text-slate-400 text-center">
                 Limited to {deduction.progressiveClues.length || 3} reveals per round · no score cost
               </div>
             </div>
@@ -645,18 +647,18 @@ export default function ScaleGameplayView({
           {/* RIGHT/CENTER ZONE (8 cols): Weight Scale Slider + Search + Candidate Chips */}
           <section
             aria-label="Weight Scale and Mystery Guess Console"
-            className={`lg:col-span-8 ${GLASS_CARD} p-4 sm:p-5 flex flex-col justify-between gap-4 relative z-30`}
+            className={`lg:col-span-8 ${GLASS_CARD} p-3 sm:p-5 flex flex-col justify-between gap-3 sm:gap-4 relative z-30`}
           >
             {/* Visual Weight Scale Bar */}
-            <div className="rounded-xl bg-[#070d1a]/65 border border-white/12 p-4 space-y-3">
+            <div className="rounded-xl bg-[#070d1a]/65 border border-white/12 p-3 sm:p-4 space-y-2 sm:space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="font-mono-num text-2xl sm:text-3xl font-black text-white">
+                <div className="font-mono-num text-xl sm:text-3xl font-black text-white">
                   {weightRangePct.minKg > 0 || weightRangePct.maxKg < 1000
                     ? `${weightRangePct.minKg.toFixed(1)} – ${weightRangePct.maxKg.toFixed(1)} kg`
                     : deduction.weightBracket}
                 </div>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/18 border border-amber-400/55 text-xs font-bold text-amber-200">
-                  <Scale className="w-3.5 h-3.5 text-amber-300" />
+                <span className={`${lastGuess ? 'inline-flex' : 'hidden md:inline-flex'} items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-amber-400/18 border border-amber-400/55 text-[11px] sm:text-xs font-bold text-amber-200`}>
+                  <Scale className="w-3.5 h-3.5 text-amber-300 shrink-0" />
                   <span>{lastWeightDirText}</span>
                 </span>
               </div>
@@ -746,14 +748,14 @@ export default function ScaleGameplayView({
                         ? 'Waiting for opponent to finish this round...'
                         : 'Type a Pokémon name to guess...'
                     }
-                    className="w-full min-h-[46px] pl-10 pr-4 py-3 rounded-xl bg-[#070d1a]/75 border border-white/15 focus:border-emerald-400 outline-none text-sm font-semibold text-white placeholder:text-slate-400 disabled:opacity-50"
+                    className="w-full min-h-[44px] pl-10 pr-3 py-2.5 rounded-xl bg-[#070d1a]/75 border border-white/15 focus:border-emerald-400 outline-none text-base md:text-sm font-semibold text-white placeholder:text-slate-400 disabled:opacity-50"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={!canSubmit}
                   data-testid="scale-guess-submit"
-                  className="px-5 min-h-[46px] py-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:brightness-110 disabled:opacity-45 text-slate-950 font-black text-xs uppercase tracking-wider shrink-0 cursor-pointer transition-all inline-flex items-center gap-1.5 shadow-[0_0_20px_rgba(251,191,36,0.3)]"
+                  className="px-4 sm:px-5 min-h-[44px] py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:brightness-110 disabled:opacity-45 text-slate-950 font-black text-xs uppercase tracking-wider shrink-0 cursor-pointer transition-all inline-flex items-center gap-1.5 shadow-[0_0_20px_rgba(251,191,36,0.3)]"
                 >
                   <Target className="w-4 h-4" />
                   Guess
@@ -769,7 +771,7 @@ export default function ScaleGameplayView({
               {dropdownOpen && canSubmit && suggestions.length > 0 && (
                 <div
                   data-testid="scale-suggestions-dropdown"
-                  className="absolute left-0 right-0 z-[70] mt-1 rounded-2xl bg-[#0d1422]/95 backdrop-blur-xl border border-white/20 shadow-2xl overflow-hidden max-h-72 overflow-y-auto"
+                  className="absolute left-0 right-0 bottom-full mb-1.5 md:bottom-auto md:top-full md:mt-1 z-[70] rounded-2xl bg-[#0d1422]/96 backdrop-blur-xl border border-white/20 shadow-2xl overflow-hidden max-h-60 md:max-h-72 overflow-y-auto"
                 >
                   {suggestions.map((mon, idx) => (
                     <button
