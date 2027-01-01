@@ -28,7 +28,6 @@ import { useAuth } from '../hooks/useAuth.jsx';
 import { usePokemonStorage } from '../hooks/usePokemonStorage.jsx';
 import { useProgression } from '../hooks/useProgression.jsx';
 import { useSidebarState } from '../hooks/useSidebarState.js';
-import PokeDropInCrest from './PokeDropInCrest.tsx';
 import { playSound } from '../services/soundManager.js';
 import GlobalSoundControl from './GlobalSoundControl.jsx';
 import TradeNotificationBell from './exchange/TradeNotificationBell.jsx';
@@ -151,9 +150,9 @@ export default function EsportsSidebar({
             >
               {isCollapsed ? (
                 <img
-                  src="/pokedropin-favicon.png"
+                  src="/favicon.png"
                   alt="PokéDropIn"
-                  className="w-9 h-9 rounded-lg object-contain select-none pointer-events-none transition-transform duration-200 group-hover:scale-105 drop-shadow-[0_0_10px_rgba(34,211,238,0.34)]"
+                  className="w-7 h-7 object-contain select-none pointer-events-none shrink-0 transition-transform duration-200 group-hover:scale-105 drop-shadow-[0_0_10px_rgba(34,211,238,0.34)]"
                 />
               ) : (
                 <div className="flex flex-col items-center gap-1.5 px-2">

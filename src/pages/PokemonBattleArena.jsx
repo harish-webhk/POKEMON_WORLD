@@ -25,7 +25,6 @@ import BackButton from '../components/BackButton.jsx';
 import BattleActionLog from '../components/BattleActionLog.jsx';
 import BattleScoreboard from '../components/BattleScoreboard.jsx';
 import { openDonateSupportModal } from '../components/DonateSupportModal.tsx';
-import PokeDropInCrest from '../components/PokeDropInCrest.tsx';
 import { MobileRotatePromptOverlay } from '../components/battle/MobileLandscapeBattleOverlay.tsx';
 import { STATUS_BADGE_MAP, hpBarColorClass } from '../components/BattleTeamStatus.jsx';
 import FinisherCinematicOverlay from '../components/FinisherCinematicOverlay.tsx';
@@ -1230,9 +1229,9 @@ export default function PokemonBattleArena({
                   <ArrowLeft className="w-3.5 h-3.5" />
                 </button>
                 <img
-                  src="/pokedropin-logo.png"
+                  src="/favicon.png"
                   alt="PokéDropIn"
-                  className="h-5 w-auto object-contain select-none pointer-events-none shrink-0"
+                  className="w-5 h-5 object-contain select-none pointer-events-none shrink-0"
                 />
                 <span className="font-display text-xs font-black uppercase tracking-wider text-white truncate">
                   {arenaModeBannerLabel} • ROUND #{bm?.current_round ?? 1}

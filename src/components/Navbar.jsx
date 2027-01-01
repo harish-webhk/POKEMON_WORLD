@@ -21,7 +21,6 @@ import { useAuth } from '../hooks/useAuth.jsx';
 import { useProgression } from '../hooks/useProgression.jsx';
 import { playSound } from '../services/soundManager.js';
 import GlobalSoundControl from './GlobalSoundControl.jsx';
-import PokeDropInCrest from './PokeDropInCrest.tsx';
 import TradeNotificationBell from './exchange/TradeNotificationBell.jsx';
 
 const AUCTION_ROUTES = new Set(['auction-hub', 'auction', 'lobby']);

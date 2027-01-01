@@ -25,7 +25,6 @@ import {
 } from 'lucide-react';
 import { useProPass } from '../context/ProPassContext.tsx';
 import AudioControls from '../components/AudioControls.tsx';
-import PokeDropInCrest from '../components/PokeDropInCrest.tsx';
 import PointerCompanion, {
   getSavedCompanionSettings,
   saveCompanionSettings,

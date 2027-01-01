@@ -106,9 +106,9 @@ export default function MobileTopBar({
             ) : (
               <>
                 <img
-                  src="/pokedropin-favicon.png"
+                  src="/favicon.png"
                   alt="PokéDropIn"
-                  className="w-6 h-6 rounded-md object-contain select-none pointer-events-none shrink-0"
+                  className="w-6 h-6 sm:w-7 sm:h-7 object-contain shrink-0 select-none pointer-events-none"
                 />
                 <span className="font-display text-xs font-black uppercase tracking-wide text-white truncate">
                   {title}
