@@ -170,7 +170,7 @@ export default function CatchGotchaModal({
             <img
               src={safeArtwork}
               alt={displayName}
-              className="relative z-10 w-36 h-36 sm:w-40 sm:h-40 object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.75)]"
+              className="relative z-10 w-24 h-24 sm:w-40 sm:h-40 object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.75)]"
             />
             <div
               aria-hidden="true"

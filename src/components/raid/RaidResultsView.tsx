@@ -133,7 +133,7 @@ export default function RaidResultsView({
   const bossRemPct = Math.round((safeBossRem / safeBossMax) * 100);
 
   return (
-    <main className="relative isolate min-h-dvh w-full overflow-x-hidden bg-[#070b14] px-4 sm:px-6 py-6 sm:py-8">
+    <main className="relative isolate min-h-dvh w-full overflow-x-clip bg-[#070b14] px-3 sm:px-6 pt-3 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:py-8">
       <RaidBackdrop />
       <div className="relative z-20 max-w-5xl mx-auto space-y-5">
         {/* Top Bar with inline AudioControls */}
@@ -158,11 +158,11 @@ export default function RaidResultsView({
               : 'bg-gradient-to-br from-rose-500/65 via-amber-500/35 to-rose-900/60'
           }`}
         >
-          <div className="rounded-[calc(1.5rem-1px)] bg-[#0b1326]/88 backdrop-blur-xl p-6 sm:p-8 space-y-6">
+          <div className="rounded-[calc(1.5rem-1px)] bg-[#0b1326]/88 backdrop-blur-xl p-3.5 sm:p-8 space-y-4 sm:space-y-6">
             {isVictory ? (
               <div className="flex flex-col items-center text-center space-y-5">
                 <div className="space-y-1">
-                  <div className="font-display text-3xl sm:text-5xl font-black tracking-wide text-amber-300 drop-shadow-[0_0_24px_rgba(250,204,21,0.45)]">
+                  <div className="font-display text-2xl sm:text-5xl font-black tracking-wide text-amber-300 drop-shadow-[0_0_24px_rgba(250,204,21,0.45)]">
                     VICTORY!
                   </div>
                   <div className="text-xs sm:text-sm font-black uppercase tracking-[0.28em] text-cyan-200">
@@ -188,7 +188,7 @@ export default function RaidResultsView({
                   <img
                     src={isShinyCatch ? boss.shinyArtworkUrl : boss.artworkUrl}
                     alt={boss.displayName}
-                    className="relative z-10 w-36 h-36 sm:w-44 sm:h-44 object-contain drop-shadow-[0_14px_26px_rgba(0,0,0,0.75)]"
+                    className="relative z-10 w-24 h-24 sm:w-44 sm:h-44 object-contain drop-shadow-[0_14px_26px_rgba(0,0,0,0.75)]"
                   />
                   <div className="relative z-0 -mt-3 w-44 h-6 rounded-[100%] bg-gradient-to-r from-cyan-400/30 via-amber-300/60 to-cyan-400/30 border border-amber-300/70 shadow-[0_0_28px_rgba(250,204,21,0.45)]" />
                 </div>
@@ -314,7 +314,7 @@ export default function RaidResultsView({
               /* STATE 3 — DEFEAT PANEL (No Boss Grant + Consolation Rewards) */
               <div className="flex flex-col items-center text-center space-y-5">
                 <div className="space-y-1">
-                  <div className="font-display text-3xl sm:text-5xl font-black tracking-wide text-rose-400 inline-flex items-center gap-3 drop-shadow-[0_0_24px_rgba(244,63,94,0.45)]">
+                  <div className="font-display text-2xl sm:text-5xl font-black tracking-wide text-rose-400 inline-flex items-center gap-2 sm:gap-3 drop-shadow-[0_0_24px_rgba(244,63,94,0.45)]">
                     <ShieldOff className="w-8 h-8 sm:w-10 sm:h-10 text-rose-400" />
                     DEFEAT
                   </div>

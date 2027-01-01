@@ -146,7 +146,7 @@ export default function BattleResultsScreen({
   return (
     <main
       data-testid="auto-battle-results-screen"
-      className="relative min-h-dvh w-full flex-1 min-w-0 bg-transparent text-white overflow-x-hidden flex flex-col justify-between"
+      className="relative min-h-dvh w-full flex-1 min-w-0 bg-transparent text-white overflow-x-clip pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-6 flex flex-col justify-between"
     >
       <div className="relative z-10 w-full max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 pt-3 sm:pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] flex-1 flex flex-col justify-between gap-5">
         {/* TOP COMMAND BAR */}
@@ -169,7 +169,7 @@ export default function BattleResultsScreen({
                 fallbackRoute="draft-hub"
                 label="Back"
                 onNavigate={onNavigate}
-                className="!rounded-xl !bg-[#0d1422]/65 !backdrop-blur-md !border-white/15 hover:!border-amber-400/50 !px-3 !py-1.5 !min-h-[40px] !text-xs sm:!text-sm !font-bold !text-slate-100 !flex-shrink-0 !whitespace-nowrap"
+                className="hidden md:inline-flex !rounded-xl !bg-[#0d1422]/65 !backdrop-blur-md !border-white/15 hover:!border-amber-400/50 !px-3 !py-1.5 !min-h-[40px] !text-xs sm:!text-sm !font-bold !text-slate-100 !flex-shrink-0 !whitespace-nowrap"
               />
             )}
             <button
@@ -205,7 +205,7 @@ export default function BattleResultsScreen({
 
         {/* CENTER FROSTED-GLASS VICTORY CARD */}
         <section className="w-full max-w-4xl mx-auto my-auto">
-          <div className="rounded-2xl bg-[#0d1422]/75 backdrop-blur-xl border border-amber-400/45 p-5 sm:p-8 shadow-[0_24px_72px_rgba(0,0,0,0.65),0_0_48px_rgba(251,191,36,0.16)] space-y-6">
+          <div className="rounded-2xl bg-[#0d1422]/75 backdrop-blur-xl border border-amber-400/45 p-3 sm:p-8 shadow-[0_24px_72px_rgba(0,0,0,0.65),0_0_48px_rgba(251,191,36,0.16)] space-y-3.5 sm:space-y-6">
             {/* Header & Laurel Victory Banner */}
             <div className="text-center space-y-2.5">
               <div className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-amber-400/12 border border-amber-300/50 text-[10px] sm:text-[11px] font-black uppercase tracking-[0.18em] text-amber-200">

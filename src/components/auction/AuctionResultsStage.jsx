@@ -118,7 +118,7 @@ export default function AuctionResultsStage({
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto space-y-5 text-center pt-2 pb-6">
+    <div className="w-full max-w-2xl mx-auto space-y-4 sm:space-y-5 text-center pt-2 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-6">
       {/* Match Winner Headline & Score */}
       <div className="space-y-3">
         <VictoryCelebration

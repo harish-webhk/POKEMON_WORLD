@@ -149,7 +149,7 @@ export default function Arena2DMatchResults({
     return (
       <div
         data-testid="squad-challenge-3d-results"
-        className="relative min-h-dvh w-full flex flex-col items-center justify-center px-3 sm:px-5 py-6 overflow-x-hidden animate-[fadeIn_320ms_ease-out]"
+        className="relative min-h-dvh w-full flex flex-col items-center justify-center px-3 sm:px-5 pt-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:py-6 overflow-x-clip animate-[fadeIn_320ms_ease-out]"
       >
         {/* Top-Right Decoupled Audio Controls (Single Pair, Zero Duplicates) */}
         <div className="fixed top-[max(0.75rem,env(safe-area-inset-top))] right-3 sm:right-4 z-40">
@@ -165,7 +165,7 @@ export default function Arena2DMatchResults({
           }}
         >
           <section
-            className="relative w-full rounded-[25px] bg-[rgba(10,18,38,0.52)] backdrop-blur-xl backdrop-saturate-150 p-5 sm:p-8 space-y-5 text-center overflow-hidden"
+            className="relative w-full rounded-2xl sm:rounded-[25px] bg-[rgba(10,18,38,0.52)] backdrop-blur-xl backdrop-saturate-150 p-3.5 sm:p-8 space-y-3.5 sm:space-y-5 text-center overflow-hidden"
             style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.18)' }}
           >
             {didWin && (
@@ -204,7 +204,7 @@ export default function Arena2DMatchResults({
               </div>
 
               <h1
-                className={`font-display text-4xl sm:text-5xl font-black uppercase tracking-tight ${
+                className={`font-display text-2xl sm:text-5xl font-black uppercase tracking-tight ${
                   didWin
                     ? 'bg-gradient-to-r from-cyan-300 via-amber-200 to-amber-400 bg-clip-text text-transparent drop-shadow-[0_4px_24px_rgba(251,191,36,0.35)]'
                     : 'text-rose-300 drop-shadow-[0_4px_24px_rgba(244,63,94,0.35)]'
@@ -393,7 +393,7 @@ export default function Arena2DMatchResults({
   return (
     <div
       data-testid="arena-3d-results-page"
-      className="relative min-h-dvh w-full max-w-5xl mx-auto px-3 sm:px-5 pt-14 sm:pt-6 pb-8 space-y-5 overflow-x-hidden animate-[fadeIn_320ms_ease-out]"
+      className="relative min-h-dvh w-full max-w-5xl mx-auto px-3 sm:px-5 pt-4 sm:pt-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:pb-8 space-y-3.5 sm:space-y-5 overflow-x-clip animate-[fadeIn_320ms_ease-out]"
     >
       {/* Top-Right Decoupled Audio Controls (Single Pair, Zero Duplicates) */}
       <div className="fixed top-[max(0.75rem,env(safe-area-inset-top))] right-3 sm:right-4 z-40">
@@ -477,7 +477,7 @@ export default function Arena2DMatchResults({
             )}
 
             <h1
-              className={`font-display text-3xl sm:text-5xl font-black uppercase tracking-tight leading-none ${
+              className={`font-display text-2xl sm:text-5xl font-black uppercase tracking-tight leading-none ${
                 didWin
                   ? 'bg-gradient-to-r from-white via-cyan-200 to-amber-300 bg-clip-text text-transparent drop-shadow-[0_4px_22px_rgba(34,211,238,0.35)]'
                   : 'bg-gradient-to-r from-white via-rose-200 to-fuchsia-300 bg-clip-text text-transparent drop-shadow-[0_4px_22px_rgba(244,63,94,0.35)]'

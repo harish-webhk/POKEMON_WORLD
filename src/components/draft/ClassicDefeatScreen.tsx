@@ -174,7 +174,7 @@ export default function ClassicDefeatScreen({
     <section
       data-testid="classic-battle-results"
       data-result-theme="defeat"
-      className="relative overflow-hidden rounded-3xl bg-[#0d1422]/80 backdrop-blur-xl border-2 border-red-500/50 p-5 sm:p-8 shadow-[0_0_70px_rgba(239,68,68,0.2),0_24px_64px_rgba(0,0,0,0.72)] space-y-6"
+      className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-[#0d1422]/80 backdrop-blur-xl border-2 border-red-500/50 p-3 sm:p-8 shadow-[0_0_70px_rgba(239,68,68,0.2),0_24px_64px_rgba(0,0,0,0.72)] space-y-3.5 sm:space-y-6"
     >
       {/* Moody Storm Lightning & Drifting Ash Embers */}
       <DefeatStormCanvas />
@@ -223,7 +223,7 @@ export default function ClassicDefeatScreen({
         </div>
 
         {/* Bold Silver-Crimson Headline */}
-        <h1 className="font-display text-3xl sm:text-5xl font-black uppercase tracking-tight bg-gradient-to-b from-white via-rose-100 to-rose-400 bg-clip-text text-transparent drop-shadow-[0_4px_20px_rgba(239,68,68,0.35)]">
+        <h1 className="font-display text-2xl sm:text-5xl font-black uppercase tracking-tight bg-gradient-to-b from-white via-rose-100 to-rose-400 bg-clip-text text-transparent drop-shadow-[0_4px_20px_rgba(239,68,68,0.35)]">
           {opponentWinnerName.toUpperCase()} WINS • {scoreA} — {scoreB}
         </h1>
 

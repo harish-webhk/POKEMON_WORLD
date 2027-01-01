@@ -269,7 +269,7 @@ export default function ClassicVictoryScreen({
     <section
       data-testid="classic-battle-results"
       data-result-theme="victory"
-      className="relative overflow-hidden rounded-3xl bg-[#0d1422]/75 backdrop-blur-xl border-2 border-amber-400/60 p-5 sm:p-8 shadow-[0_0_80px_rgba(251,191,36,0.22),0_24px_64px_rgba(0,0,0,0.65)] space-y-6"
+      className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-[#0d1422]/75 backdrop-blur-xl border-2 border-amber-400/60 p-3 sm:p-8 shadow-[0_0_80px_rgba(251,191,36,0.22),0_24px_64px_rgba(0,0,0,0.65)] space-y-3.5 sm:space-y-6"
     >
       {/* Volumetric Golden Spotlights & Continuous Fireworks */}
       <VictoryFireworksCanvas />
@@ -303,7 +303,7 @@ export default function ClassicVictoryScreen({
         </div>
 
         {/* Bold Metallic Gold Headline */}
-        <h1 className="font-display text-3xl sm:text-5xl font-black uppercase tracking-tight bg-gradient-to-b from-amber-100 via-amber-300 to-orange-400 bg-clip-text text-transparent drop-shadow-[0_4px_20px_rgba(251,191,36,0.4)]">
+        <h1 className="font-display text-2xl sm:text-5xl font-black uppercase tracking-tight bg-gradient-to-b from-amber-100 via-amber-300 to-orange-400 bg-clip-text text-transparent drop-shadow-[0_4px_20px_rgba(251,191,36,0.4)]">
           {isTie
             ? `TIED SHOWDOWN! ${scoreA} — ${scoreB}`
             : `${winnerName.toUpperCase()} WINS! ${scoreA} — ${scoreB}`}
@@ -321,13 +321,13 @@ export default function ClassicVictoryScreen({
                 'radial-gradient(circle, rgba(251,146,60,0.65) 0%, rgba(251,191,36,0.35) 55%, transparent 75%)',
             }}
           />
-          <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-b from-amber-500/25 to-[#0a101d]/90 border-2 border-amber-300/80 flex items-center justify-center shadow-[0_0_36px_rgba(251,146,60,0.45)] overflow-hidden p-2">
+          <div className="relative w-20 h-20 sm:w-32 sm:h-32 rounded-full bg-gradient-to-b from-amber-500/25 to-[#0a101d]/90 border-2 border-amber-300/80 flex items-center justify-center shadow-[0_0_36px_rgba(251,146,60,0.45)] overflow-hidden p-1.5 sm:p-2">
             {mvpArtwork ? (
               <PokemonImage
                 officialArtworkUrl={mvpArtwork}
                 frontSpriteUrl={mvpMon?.sprite_url || mvpMon?.front_default_sprite}
                 alt={mvpName}
-                className="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.75)]"
+                className="w-16 h-16 sm:w-28 sm:h-28 object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.75)]"
                 eager
               />
             ) : (

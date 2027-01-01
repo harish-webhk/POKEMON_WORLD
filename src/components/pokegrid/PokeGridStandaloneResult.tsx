@@ -199,7 +199,7 @@ export default function PokeGridStandaloneResult({
     <main
       data-testid={isVictory ? 'pokegrid-standalone-victory' : 'pokegrid-standalone-defeat'}
       data-outcome={outcome}
-      className="relative isolate min-h-dvh w-full flex flex-col justify-between overflow-x-hidden bg-[#070b14] text-slate-100"
+      className="relative isolate min-h-dvh w-full flex flex-col justify-between overflow-x-clip pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-0 bg-[#070b14] text-slate-100"
     >
       <PokeGridBackdrop tone={isVictory ? 'victory' : 'defeat'} />
 
@@ -242,7 +242,7 @@ export default function PokeGridStandaloneResult({
         {isVictory ? (
           <section
             aria-label="PokéGrid Victory Summary"
-            className="relative w-full max-w-md sm:max-w-[500px] bg-[#0d1422]/68 backdrop-blur-xl border border-amber-400/45 rounded-3xl p-6 sm:p-7 shadow-[0_0_55px_rgba(251,191,36,0.20),0_18px_45px_rgba(0,0,0,0.5)] ring-1 ring-inset ring-white/10 text-center overflow-hidden"
+            className="relative w-full max-w-md sm:max-w-[500px] bg-[#0d1422]/68 backdrop-blur-xl border border-amber-400/45 rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-[0_0_55px_rgba(251,191,36,0.20),0_18px_45px_rgba(0,0,0,0.5)] ring-1 ring-inset ring-white/10 text-center overflow-hidden"
           >
             {/* Subtle CSS Spark/Confetti Accents (respects prefers-reduced-motion) */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -428,7 +428,7 @@ export default function PokeGridStandaloneResult({
         ) : (
           <section
             aria-label="PokéGrid Defeat Summary"
-            className="relative w-full max-w-md sm:max-w-[500px] bg-[#120d17]/72 backdrop-blur-xl border border-rose-400/45 rounded-3xl p-6 sm:p-7 shadow-[0_0_50px_rgba(244,63,94,0.18),0_18px_45px_rgba(0,0,0,0.55)] ring-1 ring-inset ring-white/10 text-center overflow-hidden"
+            className="relative w-full max-w-md sm:max-w-[500px] bg-[#120d17]/72 backdrop-blur-xl border border-rose-400/45 rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-[0_0_50px_rgba(244,63,94,0.18),0_18px_45px_rgba(0,0,0,0.55)] ring-1 ring-inset ring-white/10 text-center overflow-hidden"
           >
             {/* 1. Cracked-Shield Fractured-Grid Emblem */}
             <div className="relative z-10 flex flex-col items-center">

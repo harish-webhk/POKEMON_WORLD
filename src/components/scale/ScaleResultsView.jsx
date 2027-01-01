@@ -45,8 +45,8 @@ export default function ScaleResultsView({
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-6 space-y-6">
-      <div className="flex items-center justify-between gap-3">
+    <div className="max-w-5xl mx-auto px-3 sm:px-4 pt-3 sm:py-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-8 space-y-4 sm:space-y-6 overflow-x-clip">
+      <div className="hidden md:flex items-center justify-between gap-3">
         <BackButton label="Back to Scale" onClick={onPlayAgain} />
       </div>
       <VictoryCelebration
