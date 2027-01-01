@@ -1,4 +1,5 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazyWithRetry } from './utils/lazyWithRetry.js';
 import { AuthProvider, useAuth } from './hooks/useAuth.jsx';
 import { PokemonStorageProvider } from './hooks/usePokemonStorage.jsx';
 import { TradeNotificationsProvider } from './hooks/useTradeNotifications.jsx';
@@ -49,7 +50,7 @@ import {
 } from './utils/routing.js';
 import { applySeoToDocument, buildRouteSeo } from './utils/seo.js';
 
-const ProUpgradeModal = lazy(() => import('./components/pro/ProUpgradeModal.tsx'));
+const ProUpgradeModal = lazyWithRetry(() => import('./components/pro/ProUpgradeModal.tsx'));
 
 const TYPE_MATRIX_ROUTES = new Set([
   'pokedex',
@@ -71,50 +72,50 @@ const TYPE_MATRIX_ROUTES = new Set([
   'squad',
 ]);
 
-const PokemonCataloguePage = lazy(ROUTE_LOADERS.pokedex);
-const PokemonDetailPage = lazy(ROUTE_LOADERS.detail);
-const LoginPage = lazy(ROUTE_LOADERS.login);
-const RegisterPage = lazy(ROUTE_LOADERS.register);
-const OnboardingPage = lazy(ROUTE_LOADERS.onboarding);
-const ProfilePage = lazy(ROUTE_LOADERS.profile);
-const CommunityHubPage = lazy(ROUTE_LOADERS.community);
-const FriendsChatPage = lazy(ROUTE_LOADERS['friends-chat']);
-const PublicTrainerProfilePage = lazy(ROUTE_LOADERS['public-profile']);
-const TrainerCreatorPage = lazy(ROUTE_LOADERS['character-creator']);
-const CreateRoomPage = lazy(ROUTE_LOADERS['create-room']);
-const JoinRoomPage = lazy(ROUTE_LOADERS['join-room']);
-const RoomLobbyPage = lazy(ROUTE_LOADERS.lobby);
-const AuctionArenaPage = lazy(ROUTE_LOADERS.auction);
-const MatchSetupPage = lazy(ROUTE_LOADERS.setup);
-const TrainerMatchupPage = lazy(ROUTE_LOADERS.matchup);
-const RandomDraftStagePage = lazy(ROUTE_LOADERS.draft);
-const PlayerTeamPage = lazy(ROUTE_LOADERS.team);
-const TeamComparisonPage = lazy(ROUTE_LOADERS['team-compare']);
-const BattleArenaPage = lazy(ROUTE_LOADERS.battle);
-const BattleResultsPage = lazy(ROUTE_LOADERS['battle-results']);
-const PokemonComparisonPage = lazy(ROUTE_LOADERS.comparison);
-const ModeLauncherHubPage = lazy(ROUTE_LOADERS['draft-hub']);
-const LocalDraftPage = lazy(ROUTE_LOADERS['draft-local']);
-const LocalAuctionPage = lazy(ROUTE_LOADERS['auction-local']);
-const AuctionEntryPage = lazy(ROUTE_LOADERS['auction-hub']);
-const PokemonArena2DPage = lazy(ROUTE_LOADERS['arena-3d']);
-const PokeRaidPage = lazy(ROUTE_LOADERS.raid);
-const PokemonScalePage = lazy(ROUTE_LOADERS.scale);
-const GymGauntletPage = lazy(ROUTE_LOADERS.gauntlet);
-const PokeQuizPage = lazy(ROUTE_LOADERS.pokequiz);
-const PokeFusionLabPage = lazy(ROUTE_LOADERS.fusion);
-const PokePacksPage = lazy(ROUTE_LOADERS.pokepacks);
-const PokeGridPage = lazy(ROUTE_LOADERS.pokegrid);
-const PokemonCatchPage = lazy(ROUTE_LOADERS.catch);
-const SquadStoragePage = lazy(ROUTE_LOADERS.squad);
-const PokeExchangePage = lazy(ROUTE_LOADERS.exchange);
-const DonatePage = lazy(ROUTE_LOADERS.donate);
-const UpgradePage = lazy(ROUTE_LOADERS.upgrade);
-const AboutDevPage = lazy(ROUTE_LOADERS.about);
-const PrivacyPolicyPage = lazy(ROUTE_LOADERS.privacy);
-const TermsOfServicePage = lazy(ROUTE_LOADERS.terms);
-const NotFoundPage = lazy(ROUTE_LOADERS['not-found']);
-const AdminPanel = lazy(ROUTE_LOADERS.admin);
+const PokemonCataloguePage = lazyWithRetry(ROUTE_LOADERS.pokedex);
+const PokemonDetailPage = lazyWithRetry(ROUTE_LOADERS.detail);
+const LoginPage = lazyWithRetry(ROUTE_LOADERS.login);
+const RegisterPage = lazyWithRetry(ROUTE_LOADERS.register);
+const OnboardingPage = lazyWithRetry(ROUTE_LOADERS.onboarding);
+const ProfilePage = lazyWithRetry(ROUTE_LOADERS.profile);
+const CommunityHubPage = lazyWithRetry(ROUTE_LOADERS.community);
+const FriendsChatPage = lazyWithRetry(ROUTE_LOADERS['friends-chat']);
+const PublicTrainerProfilePage = lazyWithRetry(ROUTE_LOADERS['public-profile']);
+const TrainerCreatorPage = lazyWithRetry(ROUTE_LOADERS['character-creator']);
+const CreateRoomPage = lazyWithRetry(ROUTE_LOADERS['create-room']);
+const JoinRoomPage = lazyWithRetry(ROUTE_LOADERS['join-room']);
+const RoomLobbyPage = lazyWithRetry(ROUTE_LOADERS.lobby);
+const AuctionArenaPage = lazyWithRetry(ROUTE_LOADERS.auction);
+const MatchSetupPage = lazyWithRetry(ROUTE_LOADERS.setup);
+const TrainerMatchupPage = lazyWithRetry(ROUTE_LOADERS.matchup);
+const RandomDraftStagePage = lazyWithRetry(ROUTE_LOADERS.draft);
+const PlayerTeamPage = lazyWithRetry(ROUTE_LOADERS.team);
+const TeamComparisonPage = lazyWithRetry(ROUTE_LOADERS['team-compare']);
+const BattleArenaPage = lazyWithRetry(ROUTE_LOADERS.battle);
+const BattleResultsPage = lazyWithRetry(ROUTE_LOADERS['battle-results']);
+const PokemonComparisonPage = lazyWithRetry(ROUTE_LOADERS.comparison);
+const ModeLauncherHubPage = lazyWithRetry(ROUTE_LOADERS['draft-hub']);
+const LocalDraftPage = lazyWithRetry(ROUTE_LOADERS['draft-local']);
+const LocalAuctionPage = lazyWithRetry(ROUTE_LOADERS['auction-local']);
+const AuctionEntryPage = lazyWithRetry(ROUTE_LOADERS['auction-hub']);
+const PokemonArena2DPage = lazyWithRetry(ROUTE_LOADERS['arena-3d']);
+const PokeRaidPage = lazyWithRetry(ROUTE_LOADERS.raid);
+const PokemonScalePage = lazyWithRetry(ROUTE_LOADERS.scale);
+const GymGauntletPage = lazyWithRetry(ROUTE_LOADERS.gauntlet);
+const PokeQuizPage = lazyWithRetry(ROUTE_LOADERS.pokequiz);
+const PokeFusionLabPage = lazyWithRetry(ROUTE_LOADERS.fusion);
+const PokePacksPage = lazyWithRetry(ROUTE_LOADERS.pokepacks);
+const PokeGridPage = lazyWithRetry(ROUTE_LOADERS.pokegrid);
+const PokemonCatchPage = lazyWithRetry(ROUTE_LOADERS.catch);
+const SquadStoragePage = lazyWithRetry(ROUTE_LOADERS.squad);
+const PokeExchangePage = lazyWithRetry(ROUTE_LOADERS.exchange);
+const DonatePage = lazyWithRetry(ROUTE_LOADERS.donate);
+const UpgradePage = lazyWithRetry(ROUTE_LOADERS.upgrade);
+const AboutDevPage = lazyWithRetry(ROUTE_LOADERS.about);
+const PrivacyPolicyPage = lazyWithRetry(ROUTE_LOADERS.privacy);
+const TermsOfServicePage = lazyWithRetry(ROUTE_LOADERS.terms);
+const NotFoundPage = lazyWithRetry(ROUTE_LOADERS['not-found']);
+const AdminPanel = lazyWithRetry(ROUTE_LOADERS.admin);
 
 const SIDEBAR_ROUTES = new Set([
   'home',

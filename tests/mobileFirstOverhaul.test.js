@@ -107,4 +107,18 @@ describe('Mobile-First UX Overhaul & Donations System', () => {
     expect(battleArena).toContain('showReplacementModal && iNeedForcedSwitch && !isAnimatingTurn && !isRecalling');
     expect(battleArena).toContain('recallingSideBName');
   });
+
+  it('recovers automatically from stale Vite chunks across main.jsx, App.jsx, RouteErrorBoundary, and vercel.json', () => {
+    const main = read('src/main.jsx');
+    const app = read('src/App.jsx');
+    const eb = read('src/components/RouteErrorBoundary.jsx');
+    const vercel = read('vercel.json');
+
+    expect(main).toContain('vite:preloadError');
+    expect(app).toContain('lazyWithRetry');
+    expect(app).not.toContain('= lazy(');
+    expect(eb).toContain('isChunkLoadError');
+    expect(eb).toContain('triggerGuardedChunkReload');
+    expect(vercel).toContain('no-cache, no-store, must-revalidate');
+  });
 });

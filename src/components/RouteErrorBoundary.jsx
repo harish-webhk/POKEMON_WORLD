@@ -1,11 +1,13 @@
 import { Component } from 'react';
-import { AlertTriangle, ArrowLeft, ChevronDown, ChevronUp, RotateCcw } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, ChevronDown, ChevronUp, Loader2, RotateCcw } from 'lucide-react';
+import { isChunkLoadError, triggerGuardedChunkReload } from '../utils/lazyWithRetry.js';
 
 export default class RouteErrorBoundary extends Component {
   constructor(props) {
     super(props);
     this.state = {
       hasError: false,
+      reloadingChunk: false,
       errorMessage: '',
       rawError: '',
       errorStack: '',
@@ -20,6 +22,7 @@ export default class RouteErrorBoundary extends Component {
       : '';
     return {
       hasError: true,
+      reloadingChunk: isChunkLoadError(error),
       errorMessage:
         import.meta.env?.DEV && rawMsg
           ? rawMsg.slice(0, 200)
@@ -32,6 +35,12 @@ export default class RouteErrorBoundary extends Component {
 
   componentDidCatch(error, info) {
     console.error('[ErrorBoundary]', error, info?.componentStack || '');
+    if (isChunkLoadError(error)) {
+      const reloaded = triggerGuardedChunkReload();
+      if (!reloaded) {
+        this.setState({ reloadingChunk: false });
+      }
+    }
   }
 
   componentDidUpdate(prevProps) {
@@ -62,6 +71,26 @@ export default class RouteErrorBoundary extends Component {
   };
 
   render() {
+    if (this.state.hasError && this.state.reloadingChunk) {
+      return (
+        <div
+          role="status"
+          data-testid="chunk-reload-recovery"
+          className="min-h-[60vh] flex items-center justify-center px-4 py-12"
+        >
+          <div className="w-full max-w-sm rounded-2xl bg-slate-900/85 backdrop-blur-xl border border-cyan-400/35 px-6 py-7 text-center shadow-2xl space-y-3">
+            <Loader2 className="w-7 h-7 text-cyan-300 animate-spin mx-auto" />
+            <div className="font-display text-sm font-black uppercase tracking-wider text-white">
+              Updating to Latest Version…
+            </div>
+            <p className="text-xs text-slate-300">
+              Refreshing newly deployed game assets.
+            </p>
+          </div>
+        </div>
+      );
+    }
+
     if (this.state.hasError) {
       return (
         <div
