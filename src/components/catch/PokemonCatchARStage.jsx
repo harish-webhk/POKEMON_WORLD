@@ -85,6 +85,9 @@ function ShinySparkles({ active = false, anchorX = 0, targetZ = -1.85 }) {
   );
 }
 
+const SCRATCH_SCALE_ONE = new THREE.Vector3(1, 1, 1);
+const SCRATCH_SCALE_TARGET = new THREE.Vector3(1, 1, 1);
+
 function AnchoredARPokemon({
   encounter,
   phase,
@@ -93,6 +96,8 @@ function AnchoredARPokemon({
   pitchOffsetY = 0,
   targetZ = -1.85,
   pokemonAttacking = false,
+  isMobile = false,
+  onVisualReadyChange,
 }) {
   const groupRef = useRef(null);
   const shadowRef = useRef(null);
@@ -103,9 +108,14 @@ function AnchoredARPokemon({
   useEffect(() => () => shadowTex?.dispose?.(), [shadowTex]);
 
   useEffect(() => {
+    onVisualReadyChange?.(Boolean(glbGroup || texture));
+  }, [glbGroup, texture, onVisualReadyChange]);
+
+  useEffect(() => {
     let cancelled = false;
     let loadedRoot = null;
     setGlbGroup(null);
+    setTexture(null);
 
     if (!encounter) return undefined;
 
@@ -117,8 +127,8 @@ function AnchoredARPokemon({
       types: [encounter.primary_type, encounter.secondary_type].filter(Boolean),
     });
 
-    // Prefer official shiny sprite when shiny so shiny colors are authentic; otherwise load 3D GLB!
-    if (desc?.glbUrl && !encounter.isShiny) {
+    // Skip heavy GLB 3D downloads on mobile portrait for instant 60fps zero-lag spawns
+    if (!isMobile && desc?.glbUrl && !encounter.isShiny) {
       loadPartnerGlbModel(desc.glbUrl, {
         targetHeight: 1.9,
         maxExtent: 2.3,
@@ -169,7 +179,7 @@ function AnchoredARPokemon({
       cancelled = true;
       if (loadedRoot) disposeThreeHierarchy(loadedRoot);
     };
-  }, [encounter?.encounterUid, encounter?.pokemon_id, encounter?.isShiny]);
+  }, [encounter?.encounterUid, encounter?.pokemon_id, encounter?.isShiny, isMobile]);
 
   useFrame((state, delta) => {
     const grp = groupRef.current;
@@ -178,7 +188,8 @@ function AnchoredARPokemon({
 
     if (phase === 'absorbing' || phase === 'shaking' || phase === 'caught') {
       const targetScale = phase === 'absorbing' ? 0.02 : 0.001;
-      grp.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), Math.min(1, delta * 9));
+      SCRATCH_SCALE_TARGET.setScalar(targetScale);
+      grp.scale.lerp(SCRATCH_SCALE_TARGET, Math.min(1, delta * 9));
       grp.position.x = THREE.MathUtils.lerp(grp.position.x, anchorX, Math.min(1, delta * 8));
       grp.position.y = THREE.MathUtils.lerp(grp.position.y, 0.2, Math.min(1, delta * 8));
       if (shadowRef.current) shadowRef.current.visible = false;
@@ -186,7 +197,7 @@ function AnchoredARPokemon({
     }
 
     if (shadowRef.current) shadowRef.current.visible = true;
-    grp.scale.lerp(new THREE.Vector3(1, 1, 1), Math.min(1, delta * 7));
+    grp.scale.lerp(SCRATCH_SCALE_ONE, Math.min(1, delta * 7));
 
     const speedMult = activeBerryId === 'nanab-berry' ? 0.45 : 1.0;
     const sway = encounter?.status === 'Aggressive' && activeBerryId !== 'nanab-berry' ? 0.16 : 0.06;
@@ -242,9 +253,13 @@ function ARTargetRings({
   pitchOffsetY = 0,
   targetZ = -1.85,
   pokemonAttacking = false,
+  isMobile = false,
 }) {
   const outerRingRef = useRef(null);
   const frameRef = useRef(null);
+  const outerRadius = isMobile ? 0.72 : 0.96;
+  const innerRadius = isMobile ? 0.65 : 0.88;
+  const segs = isMobile ? 36 : 56;
 
   useFrame((state, delta) => {
     const hide = phase === 'absorbing' || phase === 'shaking' || phase === 'caught' || pokemonAttacking;
@@ -277,12 +292,12 @@ function ARTargetRings({
   return (
     <group position={[0, 0.32 + pitchOffsetY, targetZ + 0.22]}>
       <mesh ref={frameRef} position={[anchorX, 0, 0]}>
-        <ringGeometry args={[1.12, 1.19, 64]} />
-        <meshBasicMaterial color="#FFFFFF" transparent opacity={0.72} side={THREE.DoubleSide} />
+        <ringGeometry args={[outerRadius - 0.04, outerRadius, segs]} />
+        <meshBasicMaterial color="#FFFFFF" transparent opacity={0.68} side={THREE.DoubleSide} />
       </mesh>
       <mesh ref={outerRingRef} position={[anchorX, 0, 0.03]}>
-        <ringGeometry args={[1.03, 1.13, 64]} />
-        <meshBasicMaterial color={ringColor} transparent opacity={0.95} side={THREE.DoubleSide} />
+        <ringGeometry args={[innerRadius - 0.05, innerRadius, segs]} />
+        <meshBasicMaterial color={ringColor} transparent opacity={0.92} side={THREE.DoubleSide} />
       </mesh>
     </group>
   );
@@ -482,37 +497,61 @@ export default function PokemonCatchARStage({
   pokemonAttacking = false,
   onBallImpact,
 }) {
+  const [isMobile] = useState(() => (typeof window !== 'undefined' ? window.innerWidth < 768 : false));
+  const [threeSpriteReady, setThreeSpriteReady] = useState(false);
+
   // Map angular compass delta [-42°, +42°] smoothly into camera horizontal world space
   const isInView = Math.abs(angularOffsetDeg) <= 44;
   const anchorX = Math.max(-3.6, Math.min(3.6, (angularOffsetDeg / 30) * 2.1));
   const pitchOffsetY = Math.max(-0.55, Math.min(0.55, (pitchDeg / 45) * 0.45));
   const targetZ = Number(encounter?.zTarget ?? -1.85);
+  const hidePokemon = phase === 'absorbing' || phase === 'shaking' || phase === 'caught';
+  const fallbackImgUrl = encounter?.artwork_url || encounter?.fallback_artwork_url || null;
 
   return (
     <div className="relative w-full h-full pointer-events-none">
+      {/* Instant crisp sprite fallback while WebGL/texture loads or if CORS blocks Three.js TextureLoader */}
+      {isInView && encounter && !hidePokemon && !threeSpriteReady && fallbackImgUrl && (
+        <div
+          data-testid="catch-instant-sprite"
+          className="pointer-events-none absolute inset-0 flex items-center justify-center z-[5]"
+        >
+          <img
+            src={fallbackImgUrl}
+            alt={encounter.display_name || 'Wild Pokémon'}
+            className="w-40 h-40 sm:w-52 sm:h-52 object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.85)] animate-bounce"
+            style={{ animationDuration: '2.8s' }}
+          />
+        </div>
+      )}
+
       <ARWebGLBoundary
         fallback={
-          isInView && encounter ? (
+          isInView && encounter && !hidePokemon && fallbackImgUrl ? (
             <div className="w-full h-full flex items-center justify-center">
               <img
-                src={encounter.artwork_url}
+                src={fallbackImgUrl}
                 alt={encounter.display_name}
-                className="w-56 h-56 object-contain drop-shadow-[0_14px_30px_rgba(0,0,0,0.8)]"
+                className="w-44 h-44 sm:w-56 sm:h-56 object-contain drop-shadow-[0_14px_30px_rgba(0,0,0,0.8)]"
               />
             </div>
           ) : null
         }
       >
         <Canvas
-          camera={{ position: [0, 0.32, 4.4], fov: 46 }}
-          gl={{ alpha: true, antialias: true }}
+          camera={{ position: [0, 0.32, isMobile ? 4.8 : 4.4], fov: isMobile ? 50 : 46 }}
+          gl={{
+            alpha: true,
+            antialias: !isMobile,
+            powerPreference: 'default',
+            failIfMajorPerformanceCaveat: false,
+          }}
           style={{ background: 'transparent' }}
-          dpr={[1, 2]}
+          dpr={isMobile ? [1, 1.25] : [1, 1.5]}
         >
-          <ambientLight intensity={1.25} color="#FFFFFF" />
-          <directionalLight position={[4, 7, 5]} intensity={1.55} color="#FFFBEB" />
-          <hemisphereLight args={['#E0F2FE', '#1E293B', 0.65]} />
-          <pointLight position={[-3, 2, 2]} intensity={0.75} color={ringColor || '#38BDF8'} />
+          <ambientLight intensity={1.35} color="#FFFFFF" />
+          <directionalLight position={[4, 7, 5]} intensity={1.45} color="#FFFBEB" />
+          {!isMobile && <hemisphereLight args={['#E0F2FE', '#1E293B', 0.6]} />}
 
           <Suspense fallback={null}>
             {isInView && encounter && (
@@ -527,6 +566,7 @@ export default function PokemonCatchARStage({
                   pitchOffsetY={pitchOffsetY}
                   targetZ={targetZ}
                   pokemonAttacking={pokemonAttacking}
+                  isMobile={isMobile}
                 />
                 <AnchoredARPokemon
                   encounter={encounter}
@@ -536,6 +576,8 @@ export default function PokemonCatchARStage({
                   pitchOffsetY={pitchOffsetY}
                   targetZ={targetZ}
                   pokemonAttacking={pokemonAttacking}
+                  isMobile={isMobile}
+                  onVisualReadyChange={setThreeSpriteReady}
                 />
               </>
             )}

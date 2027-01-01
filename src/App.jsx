@@ -994,7 +994,7 @@ function ArenaShell() {
       )}
       <GlobalRouteNavGuard route={route} onNavigate={navigate} />
 
-      {route !== 'home' && route !== 'donate' && route !== 'upgrade' && route !== 'about' && route !== 'admin' && route !== 'draft' && route !== 'draft-local' && route !== 'pokegrid' && route !== 'friends-chat' && route !== 'raid' && route !== 'battle' && route !== 'arena-3d' && (
+      {route !== 'home' && route !== 'donate' && route !== 'upgrade' && route !== 'about' && route !== 'admin' && route !== 'draft' && route !== 'draft-local' && route !== 'pokegrid' && route !== 'friends-chat' && route !== 'raid' && route !== 'battle' && route !== 'arena-3d' && route !== 'catch' && (
         <footer
           data-testid="global-site-footer"
           className={`relative z-10 border-t border-white/15 bg-[#0d1422]/60 backdrop-blur-md mt-8 w-full ${

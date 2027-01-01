@@ -1052,7 +1052,7 @@ export default function PokemonCatch({ onNavigate }: PokemonCatchProps) {
       onPointerMove={handleViewfinderPointerMove}
       onPointerUp={handleViewfinderPointerUp}
       onPointerCancel={handleViewfinderPointerUp}
-      className="relative w-full h-[calc(100dvh-9rem)] min-h-[420px] md:h-dvh bg-[#050912] text-white overflow-hidden select-none touch-none overscroll-contain cursor-grab active:cursor-grabbing"
+      className="relative w-full h-[calc(100dvh-3.25rem-env(safe-area-inset-top))] min-h-[420px] md:h-dvh bg-[#050912] text-white overflow-hidden select-none touch-none overscroll-contain cursor-grab active:cursor-grabbing"
     >
       {/* LAYER 1: FULL-SCREEN LIVE REAL CAMERA VIEWFINDER (when toggled on) */}
       <video
@@ -1141,148 +1141,40 @@ export default function PokemonCatch({ onNavigate }: PokemonCatchProps) {
         </div>
       )}
 
-      {/* TOP HUD BAR */}
+      {/* TOP HUD BAR (Ultra-clean 1-row mobile strip + full desktop HUD — ZERO overlaps!) */}
       <header
         onPointerDown={(e) => e.stopPropagation()}
-        className="relative z-20 flex flex-wrap items-start justify-between gap-2 sm:gap-3 px-2.5 sm:px-6 pt-2 sm:pt-4 pointer-events-none"
+        className="relative z-20 flex flex-col gap-2 px-2.5 sm:px-6 pt-2 sm:pt-4 pointer-events-none"
       >
-        {/* Top-Left: Always-Accessible ← Back Button, How It Works, Camera Switcher, WebXR */}
-        <div className="space-y-2 pointer-events-auto">
-          <div className="flex flex-wrap items-center gap-2">
+        {/* MOBILE SLIM SINGLE-ROW TOP BAR (< 768px) */}
+        <div className="flex md:hidden items-center justify-between gap-1.5 w-full pointer-events-auto">
+          <div className="flex items-center gap-1.5 min-w-0">
             <button
               type="button"
-              data-testid="catch-field-back-btn"
+              data-testid="catch-field-back-btn-mobile"
               onClick={handleExitFieldToGenerations}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-950/92 hover:bg-slate-900 border border-cyan-300/75 text-xs font-black text-white shadow-[0_6px_20px_rgba(0,0,0,0.55)] transition-all active:scale-[0.97] cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-950/88 border border-cyan-300/60 text-[11px] font-black text-white shrink-0 active:scale-95 cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5 text-cyan-300" />
-              <span>Back</span>
+              <span>Gens</span>
             </button>
-            <HowItWorksButton modeId="catch" onNavigate={onNavigate} />
-            <button
-              type="button"
-              onClick={() => {
-                if (cameraStatus === 'live') {
-                  setCameraStatus('fallback');
-                } else {
-                  setCameraStatus('requesting');
-                  setCameraRetryNonce((n) => n + 1);
-                }
-              }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950/80 hover:bg-slate-900 border border-cyan-400/60 text-xs font-black text-cyan-200 transition-colors cursor-pointer"
-            >
-              <Camera className="w-3.5 h-3.5 text-cyan-300" />
-              <span>{cameraStatus === 'live' ? 'Habitat View' : 'Live Cam AR'}</span>
-            </button>
-            {cameraStatus === 'live' && (
-              <button
-                type="button"
-                onClick={() => {
-                  setCameraStatus('requesting');
-                  setFacingMode((m) => (m === 'environment' ? 'user' : 'environment'));
-                }}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-950/80 hover:bg-slate-900 border border-slate-600 text-xs font-bold text-slate-200 cursor-pointer"
-              >
-                {facingMode === 'environment' ? 'Front Cam' : 'Rear Cam'}
-              </button>
-            )}
-            {webXrSupported && (
-              <button
-                type="button"
-                onClick={handleToggleWebXR}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-950/85 hover:bg-purple-900 border border-purple-400/65 text-xs font-black text-purple-200 cursor-pointer"
-              >
-                <Glasses className="w-3.5 h-3.5" />
-                <span>{webXrActive ? 'Exit Surface AR' : 'True Surface AR'}</span>
-              </button>
-            )}
-            {iosGyroNeedsPrompt && (
-              <button
-                type="button"
-                onClick={handleRequestIosGyro}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-950/85 border border-amber-400/60 text-xs font-black text-amber-200 cursor-pointer"
-              >
-                <Compass className="w-3.5 h-3.5" />
-                Enable Gyro
-              </button>
-            )}
-          </div>
-
-          <div className="flex items-center gap-2.5 rounded-xl bg-slate-950/85 backdrop-blur-md border border-cyan-400/45 px-3.5 py-2 shadow-xl">
-            <span className="w-9 h-9 rounded-lg bg-slate-900/90 border border-white/15 flex items-center justify-center text-xl shrink-0">
-              {activeDestination?.emoji || '🧭'}
-            </span>
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-display text-sm sm:text-base font-black uppercase tracking-wide text-white leading-tight">
-                  {activeDestination?.name || 'POKÉMON CATCH'}
-                </span>
-                <span
-                  className="px-2 py-0.5 rounded-full bg-slate-900/90 border border-white/15 text-[10px] font-bold text-slate-100"
-                  title={`${seasonMeta.blurb} ${weatherMeta.blurb} ${timeMeta.blurb}`}
-                >
-                  {seasonMeta.icon} {seasonMeta.label} · {weatherMeta.icon} {weatherMeta.label} · {timeMeta.icon}{' '}
-                  {timeMeta.label} ({formatInGameTime(world.activeWorld?.hour ?? 12)})
-                </span>
-              </div>
-              <div className="text-[10px] font-bold uppercase tracking-widest text-cyan-300 mt-0.5">
-                {formatCompassCardinal(headingDeg)} ({Math.round(headingDeg)}°) •{' '}
-                {gyroActive ? 'GYRO ACTIVE' : 'DRAG / ← → TO PAN 360°'} •{' '}
-                {cameraStatus === 'live' ? 'LIVE CAM AR' : 'HABITAT EXPLORATION'}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Top-Right: Trainer Telemetry */}
-        <div className="flex flex-col items-end gap-2 pointer-events-auto">
-          <div className="rounded-xl bg-slate-950/80 backdrop-blur-md border border-slate-600/75 px-3.5 py-2 min-w-[180px] shadow-xl">
-            <div className="flex items-center justify-between text-[10px] font-black uppercase tracking-wider text-slate-300">
-              <span>TRAINER LEVEL</span>
-              <span className="font-mono-num text-amber-300 text-xs">{trainerLevel}</span>
-            </div>
-            <div className="h-1.5 rounded-full bg-slate-800 mt-1 overflow-hidden">
-              <div className="h-full w-2/3 rounded-full bg-gradient-to-r from-amber-400 to-cyan-400" />
+            <div className="inline-flex items-center gap-1.5 rounded-xl bg-slate-950/80 border border-white/15 px-2.5 py-1.5 min-w-0">
+              <span className="text-xs shrink-0">{activeDestination?.emoji || '🧭'}</span>
+              <span className="font-display text-[11px] font-black uppercase tracking-wide text-white truncate">
+                {activeDestination?.name || 'PokéCatch'}
+              </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 flex-wrap justify-end">
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
-              data-testid="catch-field-bag-btn"
-              onClick={() => {
-                playSfx('sfx-ui-select');
-                setBagOpen(true);
-              }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400/25 via-pink-400/22 to-rose-400/25 hover:from-amber-400/35 hover:to-pink-400/35 backdrop-blur-md border border-amber-300/70 text-xs font-black text-amber-100 shadow-[0_6px_18px_rgba(251,191,36,0.2)] transition-all active:scale-[0.97] cursor-pointer"
+              onClick={() => refreshSpawnsAt(coords.lat, coords.lng, true)}
+              aria-label="Find new wild Pokémon"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/55 text-[11px] font-black text-cyan-100 active:scale-95 cursor-pointer"
             >
-              <Backpack className="w-3.5 h-3.5 text-amber-300" />
-              <span>Bag</span>
-              <span className="font-mono-num text-[10px] text-pink-200">({totalBagItems})</span>
-            </button>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950/80 backdrop-blur-md border border-slate-600/75 text-xs font-mono-num font-black text-white">
-              <PokeballMiniIcon ballId={selectedBallId} className="w-4 h-4" />
-              <span>{totalBallsCount}</span>
-            </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950/80 backdrop-blur-md border border-amber-400/50 text-xs font-mono-num font-black text-amber-300">
-              <Coins className="w-3.5 h-3.5" />
-              <span>{pokecoins.toLocaleString()}</span>
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                setHubInitialTab('missions');
-                setViewMode('hub');
-              }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950/80 hover:bg-slate-900 backdrop-blur-md border border-violet-400/55 text-xs font-black text-violet-200 cursor-pointer"
-            >
-              <Target className="w-3.5 h-3.5 text-violet-300" />
-              <span>Missions</span>
-              {world.claimableCount > 0 && (
-                <span className="px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black leading-none">
-                  {world.claimableCount}
-                </span>
-              )}
+              <RefreshCw className="w-3.5 h-3.5" />
+              <span>Next</span>
             </button>
             <button
               type="button"
@@ -1290,15 +1182,222 @@ export default function PokemonCatch({ onNavigate }: PokemonCatchProps) {
                 setHubInitialTab('pokedex');
                 setViewMode('hub');
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950/80 hover:bg-slate-900 backdrop-blur-md border border-cyan-400/55 text-xs font-mono-num font-black text-cyan-200 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-950/85 border border-cyan-400/45 text-[11px] font-mono-num font-black text-cyan-200 cursor-pointer"
             >
-              <BookOpen className="w-3.5 h-3.5 text-rose-400" />
-              <span>
-                {world.pokedexStats.discovered} / {world.pokedexStats.totalSupported.toLocaleString()}
-              </span>
+              <BookOpen className="w-3 h-3 text-rose-400" />
+              <span>{world.pokedexStats.discovered}</span>
             </button>
           </div>
         </div>
+
+        {/* DESKTOP FULL TOP BAR (>= 768px) */}
+        <div className="hidden md:flex flex-wrap items-start justify-between gap-3 w-full">
+          {/* Top-Left: Always-Accessible ← Back Button, How It Works, Camera Switcher, WebXR */}
+          <div className="space-y-2 pointer-events-auto">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                data-testid="catch-field-back-btn"
+                onClick={handleExitFieldToGenerations}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-950/92 hover:bg-slate-900 border border-cyan-300/75 text-xs font-black text-white shadow-[0_6px_20px_rgba(0,0,0,0.55)] transition-all active:scale-[0.97] cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5 text-cyan-300" />
+                <span>Back</span>
+              </button>
+              <HowItWorksButton modeId="catch" onNavigate={onNavigate} />
+              <button
+                type="button"
+                onClick={() => {
+                  if (cameraStatus === 'live') {
+                    setCameraStatus('fallback');
+                  } else {
+                    setCameraStatus('requesting');
+                    setCameraRetryNonce((n) => n + 1);
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950/80 hover:bg-slate-900 border border-cyan-400/60 text-xs font-black text-cyan-200 transition-colors cursor-pointer"
+              >
+                <Camera className="w-3.5 h-3.5 text-cyan-300" />
+                <span>{cameraStatus === 'live' ? 'Habitat View' : 'Live Cam AR'}</span>
+              </button>
+              {cameraStatus === 'live' && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCameraStatus('requesting');
+                    setFacingMode((m) => (m === 'environment' ? 'user' : 'environment'));
+                  }}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-950/80 hover:bg-slate-900 border border-slate-600 text-xs font-bold text-slate-200 cursor-pointer"
+                >
+                  {facingMode === 'environment' ? 'Front Cam' : 'Rear Cam'}
+                </button>
+              )}
+              {webXrSupported && (
+                <button
+                  type="button"
+                  onClick={handleToggleWebXR}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-950/85 hover:bg-purple-900 border border-purple-400/65 text-xs font-black text-purple-200 cursor-pointer"
+                >
+                  <Glasses className="w-3.5 h-3.5" />
+                  <span>{webXrActive ? 'Exit Surface AR' : 'True Surface AR'}</span>
+                </button>
+              )}
+              {iosGyroNeedsPrompt && (
+                <button
+                  type="button"
+                  onClick={handleRequestIosGyro}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-950/85 border border-amber-400/60 text-xs font-black text-amber-200 cursor-pointer"
+                >
+                  <Compass className="w-3.5 h-3.5" />
+                  Enable Gyro
+                </button>
+              )}
+            </div>
+
+            <div className="flex items-center gap-2.5 rounded-xl bg-slate-950/85 border border-cyan-400/45 px-3.5 py-2 shadow-xl">
+              <span className="w-9 h-9 rounded-lg bg-slate-900/90 border border-white/15 flex items-center justify-center text-xl shrink-0">
+                {activeDestination?.emoji || '🧭'}
+              </span>
+              <div>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="font-display text-sm sm:text-base font-black uppercase tracking-wide text-white leading-tight">
+                    {activeDestination?.name || 'POKÉMON CATCH'}
+                  </span>
+                  <span
+                    className="px-2 py-0.5 rounded-full bg-slate-900/90 border border-white/15 text-[10px] font-bold text-slate-100"
+                    title={`${seasonMeta.blurb} ${weatherMeta.blurb} ${timeMeta.blurb}`}
+                  >
+                    {seasonMeta.icon} {seasonMeta.label} · {weatherMeta.icon} {weatherMeta.label} · {timeMeta.icon}{' '}
+                    {timeMeta.label} ({formatInGameTime(world.activeWorld?.hour ?? 12)})
+                  </span>
+                </div>
+                <div className="text-[10px] font-bold uppercase tracking-widest text-cyan-300 mt-0.5">
+                  {formatCompassCardinal(headingDeg)} ({Math.round(headingDeg)}°) •{' '}
+                  {gyroActive ? 'GYRO ACTIVE' : 'DRAG / ← → TO PAN 360°'} •{' '}
+                  {cameraStatus === 'live' ? 'LIVE CAM AR' : 'HABITAT EXPLORATION'}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Top-Right: Trainer Telemetry */}
+          <div className="flex flex-col items-end gap-2 pointer-events-auto">
+            <div className="rounded-xl bg-slate-950/80 border border-slate-600/75 px-3.5 py-2 min-w-[180px] shadow-xl">
+              <div className="flex items-center justify-between text-[10px] font-black uppercase tracking-wider text-slate-300">
+                <span>TRAINER LEVEL</span>
+                <span className="font-mono-num text-amber-300 text-xs">{trainerLevel}</span>
+              </div>
+              <div className="h-1.5 rounded-full bg-slate-800 mt-1 overflow-hidden">
+                <div className="h-full w-2/3 rounded-full bg-gradient-to-r from-amber-400 to-cyan-400" />
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 flex-wrap justify-end">
+              <button
+                type="button"
+                data-testid="catch-field-bag-btn"
+                onClick={() => {
+                  playSfx('sfx-ui-select');
+                  setBagOpen(true);
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400/25 via-pink-400/22 to-rose-400/25 hover:from-amber-400/35 hover:to-pink-400/35 border border-amber-300/70 text-xs font-black text-amber-100 shadow-[0_6px_18px_rgba(251,191,36,0.2)] transition-all active:scale-[0.97] cursor-pointer"
+              >
+                <Backpack className="w-3.5 h-3.5 text-amber-300" />
+                <span>Bag</span>
+                <span className="font-mono-num text-[10px] text-pink-200">({totalBagItems})</span>
+              </button>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950/80 border border-slate-600/75 text-xs font-mono-num font-black text-white">
+                <PokeballMiniIcon ballId={selectedBallId} className="w-4 h-4" />
+                <span>{totalBallsCount}</span>
+              </div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950/80 border border-amber-400/50 text-xs font-mono-num font-black text-amber-300">
+                <Coins className="w-3.5 h-3.5" />
+                <span>{pokecoins.toLocaleString()}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setHubInitialTab('missions');
+                  setViewMode('hub');
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950/80 hover:bg-slate-900 border border-violet-400/55 text-xs font-black text-violet-200 cursor-pointer"
+              >
+                <Target className="w-3.5 h-3.5 text-violet-300" />
+                <span>Missions</span>
+                {world.claimableCount > 0 && (
+                  <span className="px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black leading-none">
+                    {world.claimableCount}
+                  </span>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setHubInitialTab('pokedex');
+                  setViewMode('hub');
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950/80 hover:bg-slate-900 border border-cyan-400/55 text-xs font-mono-num font-black text-cyan-200 cursor-pointer"
+              >
+                <BookOpen className="w-3.5 h-3.5 text-rose-400" />
+                <span>
+                  {world.pokedexStats.discovered} / {world.pokedexStats.totalSupported.toLocaleString()}
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* CENTERED WILD POKÉMON INFO CARD (In-flow directly below top bar — GUARANTEED ZERO OVERLAP!) */}
+        {encounter && !caughtRecord && isTargetInView && (
+          <div className="w-full flex justify-center">
+            <div
+              data-testid="wild-pokemon-info-card"
+              className="pointer-events-none flex flex-col items-center gap-0.5 rounded-2xl bg-[#070e1d]/88 border border-cyan-300/50 px-3.5 py-1.5 shadow-[0_8px_22px_rgba(0,0,0,0.6)] max-w-[92vw]"
+            >
+              <div className="flex items-center gap-1.5 flex-wrap justify-center">
+                <span className="font-display text-xs sm:text-sm font-black uppercase tracking-wider text-white">
+                  {safeUpper(encounter.base_display_name || encounter.display_name || encounter.name, 'POKÉMON')}
+                </span>
+                <span className="font-mono-num text-[10px] font-bold text-cyan-300">
+                  #{String(encounter.species_id || encounter.pokemon_id).padStart(4, '0')}
+                </span>
+                {encounter.isShiny && (
+                  <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/70 text-[9px] font-black text-amber-200">
+                    <Sparkles className="w-2.5 h-2.5" /> SHINY
+                  </span>
+                )}
+                <span
+                  className={`px-1.5 py-0.5 rounded text-[9px] font-black uppercase border ${primaryTypeStyle.bg} ${primaryTypeStyle.text} ${primaryTypeStyle.border}`}
+                >
+                  {primaryTypeStyle.label}
+                </span>
+                {encounter.secondary_type && TYPE_STYLES[encounter.secondary_type] && (
+                  <span
+                    className={`px-1.5 py-0.5 rounded text-[9px] font-black uppercase border ${TYPE_STYLES[encounter.secondary_type].bg} ${TYPE_STYLES[encounter.secondary_type].text} ${TYPE_STYLES[encounter.secondary_type].border}`}
+                  >
+                    {TYPE_STYLES[encounter.secondary_type].label}
+                  </span>
+                )}
+              </div>
+              <div className="flex items-center gap-2 font-mono-num text-[11px] font-bold">
+                <span className="text-amber-300">CP {Number(encounter.cp || 0).toLocaleString()}</span>
+                <span className="text-slate-500">·</span>
+                <span className="text-slate-200">Lv.{encounter.level}</span>
+                <span className="text-slate-500">·</span>
+                <span className={difficultyMeta.colorClass}>{difficultyMeta.pct}% Catch</span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* LIVE CALLOUT TOAST (In-flow directly below Wild Pokémon card — ZERO overlap!) */}
+        {calloutText && !caughtRecord && (
+          <div className="w-full flex justify-center">
+            <div className="px-3.5 py-1 rounded-full bg-slate-950/92 border border-amber-300/80 text-xs font-black uppercase tracking-wider text-amber-200 shadow-[0_0_20px_rgba(251,191,36,0.35)]">
+              {calloutText}
+            </div>
+          </div>
+        )}
       </header>
 
       {/* DIRECTIONAL OFF-SCREEN EDGE GUIDANCE ARROWS */}
@@ -1317,60 +1416,6 @@ export default function PokemonCatch({ onNavigate }: PokemonCatchProps) {
           </span>
           {angularOffsetDeg >= 0 && <ChevronRight className="w-4 h-4 text-cyan-300" />}
         </button>
-      )}
-
-      {/* CENTERED WILD POKÉMON INFO CARD (Strictly below top HUD — ZERO overlap with top-right Bag bar!) */}
-      {encounter && !caughtRecord && isTargetInView && (
-        <div
-          data-testid="wild-pokemon-info-card"
-          className="pointer-events-none absolute top-[118px] sm:top-[106px] left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1 rounded-2xl bg-[#070e1d]/85 backdrop-blur-md border border-cyan-300/55 px-4 py-2 shadow-[0_10px_28px_rgba(0,0,0,0.65)] max-w-[90vw]"
-        >
-          <div className="flex items-center gap-2 flex-wrap justify-center">
-            <span className="font-display text-xs sm:text-sm font-black uppercase tracking-wider text-white">
-              {safeUpper(encounter.base_display_name || encounter.display_name || encounter.name, 'POKÉMON')}
-            </span>
-            <span className="font-mono-num text-[10px] font-bold text-cyan-300">
-              #{String(encounter.species_id || encounter.pokemon_id).padStart(4, '0')}
-            </span>
-            {encounter.isShiny && (
-              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/70 text-[9px] font-black text-amber-200">
-                <Sparkles className="w-2.5 h-2.5" /> SHINY
-              </span>
-            )}
-            <span
-              className={`px-1.5 py-0.5 rounded text-[9px] font-black uppercase border ${primaryTypeStyle.bg} ${primaryTypeStyle.text} ${primaryTypeStyle.border}`}
-            >
-              {primaryTypeStyle.label}
-            </span>
-            {encounter.secondary_type && TYPE_STYLES[encounter.secondary_type] && (
-              <span
-                className={`px-1.5 py-0.5 rounded text-[9px] font-black uppercase border ${TYPE_STYLES[encounter.secondary_type].bg} ${TYPE_STYLES[encounter.secondary_type].text} ${TYPE_STYLES[encounter.secondary_type].border}`}
-              >
-                {TYPE_STYLES[encounter.secondary_type].label}
-              </span>
-            )}
-          </div>
-          <div className="flex items-center gap-2.5 font-mono-num text-[11px] font-bold">
-            <span className="text-amber-300">CP {Number(encounter.cp || 0).toLocaleString()}</span>
-            <span className="text-slate-500">·</span>
-            <span className="text-slate-200">Lv.{encounter.level}</span>
-            <span className="text-slate-500">·</span>
-            <span className="text-cyan-200 uppercase text-[10px]">
-              {(DEPTH_TARGET_PROFILES[encounter.distanceTier] || DEPTH_TARGET_PROFILES.mid).label} Range
-            </span>
-            <span className="text-slate-500">·</span>
-            <span className={difficultyMeta.colorClass}>{difficultyMeta.pct}%</span>
-          </div>
-        </div>
-      )}
-
-      {/* LIVE CALLOUT TOAST (Clear below Wild Pokémon Info Card) */}
-      {calloutText && !caughtRecord && (
-        <div className="pointer-events-none absolute top-[184px] sm:top-[174px] inset-x-0 z-25 flex justify-center px-4">
-          <div className="px-4 py-1.5 rounded-full bg-slate-950/92 border border-amber-300/80 text-xs sm:text-sm font-black uppercase tracking-wider text-amber-200 shadow-[0_0_24px_rgba(251,191,36,0.4)]">
-            {calloutText}
-          </div>
-        </div>
       )}
 
       {/* LEFT HUD COLUMN: TARGET CARD + LIVE AR RADAR */}
@@ -1460,7 +1505,7 @@ export default function PokemonCatch({ onNavigate }: PokemonCatchProps) {
                 type="button"
                 disabled={phase !== 'aiming'}
                 onClick={handleQuickBerryKey}
-                className="flex flex-col items-center gap-1 group cursor-pointer disabled:opacity-50"
+                className="hidden md:flex flex-col items-center gap-1 group cursor-pointer disabled:opacity-50"
               >
                 <div className="flex items-center gap-1.5">
                   <kbd className="px-1.5 py-0.5 rounded bg-slate-950/85 border border-slate-600 text-[10px] font-mono-num font-bold text-slate-200">
@@ -1492,10 +1537,10 @@ export default function PokemonCatch({ onNavigate }: PokemonCatchProps) {
                     ? `translate3d(${(grabState.offsetX * 55).toFixed(1)}px, ${(-grabState.offsetY * 65).toFixed(1)}px, 0) scale(1.08)`
                     : undefined,
                 }}
-                className={`relative w-16 h-16 sm:w-[74px] sm:h-[74px] rounded-full bg-slate-950/75 border-2 flex items-center justify-center transition-shadow cursor-grab active:cursor-grabbing disabled:opacity-45 ${
+                className={`relative w-[68px] h-[68px] sm:w-[74px] sm:h-[74px] rounded-full bg-slate-950/80 border-2 flex items-center justify-center transition-shadow cursor-grab active:cursor-grabbing disabled:opacity-45 ${
                   grabState.grabbing && Math.abs(grabState.spinCharge) >= CURVEBALL_SPIN_THRESHOLD
-                    ? 'border-amber-300 shadow-[0_0_36px_rgba(250,204,21,0.8)] ring-4 ring-amber-300/35'
-                    : 'border-cyan-300/85 shadow-[0_0_28px_rgba(34,211,238,0.48)]'
+                    ? 'border-amber-300 shadow-[0_0_28px_rgba(250,204,21,0.75)] ring-4 ring-amber-300/30'
+                    : 'border-cyan-300/85 shadow-[0_0_22px_rgba(34,211,238,0.42)]'
                 }`}
               >
                 {grabState.grabbing && Math.abs(grabState.spinCharge) >= CURVEBALL_SPIN_THRESHOLD && (
@@ -1518,7 +1563,7 @@ export default function PokemonCatch({ onNavigate }: PokemonCatchProps) {
                 type="button"
                 disabled={phase !== 'aiming'}
                 onClick={handleCycleBall}
-                className="flex flex-col items-center gap-1 group cursor-pointer disabled:opacity-50"
+                className="hidden md:flex flex-col items-center gap-1 group cursor-pointer disabled:opacity-50"
               >
                 <div className="flex items-center gap-1.5">
                   <div className="w-10 h-10 rounded-full bg-slate-950/80 border border-slate-600 flex items-center justify-center group-hover:border-cyan-300 transition-colors">
@@ -1542,30 +1587,19 @@ export default function PokemonCatch({ onNavigate }: PokemonCatchProps) {
               </button>
             </div>
 
-            <div className="px-3.5 py-1 rounded-full bg-slate-950/80 border border-slate-700/80 text-[11px] font-semibold text-amber-200 flex items-center gap-1.5">
-              <Zap className="w-3 h-3 text-amber-300" />
-              <span>Aim for the shrinking inner circle!</span>
+            {totalBallsCount <= 0 && (
               <button
                 type="button"
-                onClick={() => refreshSpawnsAt(coords.lat, coords.lng, true)}
-                className="md:hidden ml-1.5 px-2 py-0.5 rounded bg-cyan-500/20 border border-cyan-400/50 text-[10px] font-black text-cyan-200 inline-flex items-center gap-1 cursor-pointer"
+                onClick={restockFreeBalls}
+                className="px-3.5 py-1.5 rounded-full bg-emerald-500 text-slate-950 text-xs font-black uppercase tracking-wider shadow-lg cursor-pointer"
               >
-                <RefreshCw className="w-2.5 h-2.5" /> Rescan
+                Out of Balls · Tap to Restock +25
               </button>
-              {totalBallsCount <= 0 && (
-                <button
-                  type="button"
-                  onClick={restockFreeBalls}
-                  className="ml-2 px-2 py-0.5 rounded bg-emerald-500 text-slate-950 text-[10px] font-black cursor-pointer"
-                >
-                  Restock +25
-                </button>
-              )}
-            </div>
+            )}
           </div>
 
-          {/* Bottom-Right Quick Item Pouch + Adorable Bag Trigger */}
-          <div className="pointer-events-auto rounded-2xl bg-[#0A1424]/88 backdrop-blur-md border border-cyan-400/45 p-2 flex items-center gap-1.5 shadow-2xl">
+          {/* Bottom-Right Quick Item Pouch + Bag Trigger (Single clean row, no duplicates) */}
+          <div className="pointer-events-auto rounded-2xl bg-[#0A1424]/92 border border-cyan-400/40 p-1.5 sm:p-2 flex items-center gap-1.5 shadow-2xl">
             {CATCH_BALLS.slice(0, 3).map((ball) => {
               const isSelected = selectedBallId === ball.id;
               const qty = inventory[ball.id] || 0;

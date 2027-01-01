@@ -74,9 +74,11 @@ describe('Mobile-First UX Overhaul & Donations System', () => {
 
   it('prevents mobile scroll/pull-to-refresh during PokéCatch throws and adapts 3D camera FOV for portrait', () => {
     const catchPage = read('src/pages/PokemonCatch.tsx');
+    const catchStage = read('src/components/catch/PokemonCatchARStage.jsx');
     const camCtrl = read('src/three/arena3d/Arena3DCameraController.js');
     expect(catchPage).toContain('touch-none overscroll-contain');
-    expect(catchPage).toContain('h-[calc(100dvh-9rem)]');
+    expect(catchPage).toContain('h-[calc(100dvh-3.25rem-env(safe-area-inset-top))]');
+    expect(catchStage).toContain('catch-instant-sprite');
     expect(camCtrl).toContain('aspect < 1');
   });
 
