@@ -231,16 +231,32 @@ export function ColumnConditionHeader({ constraint }) {
         : '';
 
   return (
-    <div className="rounded-xl border border-white/15 bg-[#0d1422]/60 backdrop-blur-md px-2.5 sm:px-3.5 py-2.5 sm:py-3 flex items-center justify-center gap-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.38),inset_0_1px_0_rgba(255,255,255,0.06)] min-h-[62px] sm:min-h-[68px]">
+    <div className="rounded-xl border border-white/15 bg-[#0d1422]/60 backdrop-blur-md px-1.5 sm:px-3.5 py-2 sm:py-3 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.38),inset_0_1px_0_rgba(255,255,255,0.06)] min-h-[58px] sm:min-h-[68px] min-w-0">
       <ConditionIcon constraint={constraint} className="w-5 h-5 sm:w-6 sm:h-6" />
-      <div className="min-w-0 text-left">
-        <div className="font-display text-xs sm:text-sm font-black uppercase tracking-wide text-white leading-tight truncate">
-          {constraint.shortLabel || constraint.label}
-        </div>
-        {sub && (
-          <div className="text-[10px] sm:text-[11px] font-medium text-slate-400 leading-tight mt-0.5 truncate">
-            {sub}
-          </div>
+      <div className="min-w-0 max-w-full text-center sm:text-left">
+        {constraint.kind === 'generation' && sub ? (
+          <>
+            <div className="sm:hidden text-[11px] font-bold text-white leading-tight truncate">
+              {sub}
+            </div>
+            <div className="hidden sm:block font-display text-sm font-black uppercase tracking-wide text-white leading-tight truncate">
+              {constraint.shortLabel || constraint.label}
+            </div>
+            <div className="hidden sm:block text-[11px] font-medium text-slate-400 leading-tight mt-0.5 truncate">
+              {sub}
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="font-display text-[11px] sm:text-sm font-bold sm:font-black uppercase tracking-wide text-white leading-tight truncate">
+              {constraint.shortLabel || constraint.label}
+            </div>
+            {sub && (
+              <div className="hidden sm:block text-[11px] font-medium text-slate-400 leading-tight mt-0.5 truncate">
+                {sub}
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>
@@ -264,18 +280,22 @@ export function RowConditionHeader({ constraint }) {
           ? 'bg-gradient-to-r from-fuchsia-600/30 to-purple-600/25 border-fuchsia-400/75 text-fuchsia-100 shadow-[0_0_18px_rgba(232,121,249,0.24)]'
           : 'bg-gradient-to-r from-emerald-600/30 to-teal-600/25 border-emerald-400/75 text-emerald-100 shadow-[0_0_18px_rgba(16,185,129,0.24)]';
 
+  const mobileLabel = constraint.shortLabel || constraint.label;
   const displayLabel =
     constraint.kind === 'type'
       ? `${constraint.shortLabel} TYPE`
       : constraint.shortLabel || constraint.label;
 
   return (
-    <div className="rounded-xl border border-white/15 bg-[#0d1422]/60 backdrop-blur-md px-1.5 sm:px-2.5 py-2 flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.38),inset_0_1px_0_rgba(255,255,255,0.05)] min-h-[118px] sm:min-h-[146px]">
+    <div className="rounded-xl border border-white/15 bg-[#0d1422]/60 backdrop-blur-md p-1 sm:px-2.5 sm:py-2 flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.38),inset_0_1px_0_rgba(255,255,255,0.05)] min-h-[84px] sm:min-h-[146px] w-14 sm:w-auto">
       <div
-        className={`w-full rounded-lg border px-2 sm:px-2.5 py-2 flex items-center justify-center gap-1.5 text-center ${pillClass}`}
+        className={`w-full rounded-lg border px-1 sm:px-2.5 py-1.5 sm:py-2 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 text-center ${pillClass}`}
       >
         <ConditionIcon constraint={constraint} className="w-4 h-4" />
-        <span className="font-display text-[10px] sm:text-xs font-black uppercase tracking-wider leading-tight">
+        <span className="sm:hidden font-display text-[10px] font-bold uppercase leading-tight truncate max-w-full">
+          {mobileLabel}
+        </span>
+        <span className="hidden sm:inline font-display text-xs font-black uppercase tracking-wider leading-tight">
           {displayLabel}
         </span>
       </div>

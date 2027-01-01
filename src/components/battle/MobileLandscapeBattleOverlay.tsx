@@ -37,11 +37,13 @@ export interface GamepadMoveItem {
  * attempting Screen Orientation API lock('landscape') on tap.
  */
 export function MobileRotatePromptOverlay({
-  title = 'Please Rotate Your Phone',
-  subtitle = 'Turn your phone horizontally into landscape mode for the full mobile battle experience.',
+  title = 'Rotate Your Phone',
+  subtitle = 'Play Arena 3D & PokéRaid in horizontal landscape mode for analog & gamepad controls.',
+  onExitToHub,
 }: {
   title?: string;
   subtitle?: string;
+  onExitToHub?: () => void;
 }) {
   const [isMobilePortrait, setIsMobilePortrait] = useState(false);
   const [dismissed, setDismissed] = useState(false);
@@ -50,9 +52,9 @@ export function MobileRotatePromptOverlay({
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined;
     const mqPortrait = window.matchMedia('(orientation: portrait)');
     const check = () => {
-      const narrowMobile = window.innerWidth <= 520;
+      const mobileOrTablet = window.innerWidth < 900;
       const portrait = mqPortrait.matches || window.innerHeight > window.innerWidth;
-      setIsMobilePortrait(narrowMobile && portrait);
+      setIsMobilePortrait(mobileOrTablet && portrait);
       if (!portrait) setDismissed(false);
     };
     check();
@@ -72,15 +74,10 @@ export function MobileRotatePromptOverlay({
 
   const handleRequestLandscape = async () => {
     try {
-      if (typeof document !== 'undefined' && !document.fullscreenElement && document.documentElement.requestFullscreen) {
-        await document.documentElement.requestFullscreen().catch(() => {});
-      }
-      const orientationApi = (window.screen as any)?.orientation;
-      if (orientationApi && typeof orientationApi.lock === 'function') {
-        await orientationApi.lock('landscape');
-      }
+      await document.documentElement.requestFullscreen?.();
+      await (window.screen?.orientation as any)?.lock?.('landscape');
     } catch {
-      // Browsers like iOS Safari ignore orientation.lock; user rotates physically.
+      // iOS Safari ignores orientation.lock; user rotates physically.
     }
   };
 
@@ -105,7 +102,7 @@ export function MobileRotatePromptOverlay({
 
         <div className="space-y-1.5">
           <h2 className="font-display text-lg font-black uppercase tracking-wide text-white">
-            🔄 {title}
+            {title}
           </h2>
           <p className="text-xs text-slate-300 leading-relaxed">{subtitle}</p>
         </div>
@@ -116,15 +113,26 @@ export function MobileRotatePromptOverlay({
             onClick={handleRequestLandscape}
             className="w-full min-h-[44px] rounded-xl bg-gradient-to-r from-cyan-400 to-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider shadow-lg cursor-pointer active:scale-95"
           >
-            Switch to Landscape Mode
+            Lock Landscape
           </button>
-          <button
-            type="button"
-            onClick={() => setDismissed(true)}
-            className="w-full min-h-[38px] rounded-xl bg-slate-900/90 border border-white/15 text-[11px] font-bold text-slate-300 hover:text-white cursor-pointer"
-          >
-            Continue in Portrait
-          </button>
+          <div className="flex items-center justify-center gap-3 pt-1">
+            {onExitToHub && (
+              <button
+                type="button"
+                onClick={onExitToHub}
+                className="text-[11px] font-bold text-rose-300 hover:text-rose-200 underline underline-offset-2 cursor-pointer"
+              >
+                Exit to Hub
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setDismissed(true)}
+              className="text-[11px] font-bold text-slate-400 hover:text-slate-200 cursor-pointer"
+            >
+              Continue Portrait
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -202,7 +210,7 @@ export function MobileAnalogJoystick({
           resetStick();
         }}
         onPointerCancel={resetStick}
-        className="relative w-24 h-24 rounded-full bg-slate-900/50 border border-white/25 backdrop-blur-sm shadow-[0_0_24px_rgba(0,0,0,0.55)] flex items-center justify-center touch-none"
+        className="relative w-28 h-28 rounded-full bg-slate-900/50 border border-white/20 backdrop-blur-sm shadow-[0_0_24px_rgba(0,0,0,0.55)] flex items-center justify-center touch-none"
       >
         {/* Subtle directional guide pips */}
         <span aria-hidden="true" className="absolute top-1.5 text-[8px] text-white/45 font-black">▲</span>
@@ -211,16 +219,16 @@ export function MobileAnalogJoystick({
         <span aria-hidden="true" className="absolute right-2 text-[8px] text-white/45 font-black">▶</span>
 
         {/* Inner guide ring */}
-        <span aria-hidden="true" className="w-12 h-12 rounded-full border border-white/15 bg-slate-950/40" />
+        <span aria-hidden="true" className="w-14 h-14 rounded-full border border-white/15 bg-slate-950/40" />
 
         {/* Draggable glowing thumb knob */}
         <span
           aria-hidden="true"
           style={{ transform: `translate3d(${knob.x.toFixed(1)}px, ${knob.y.toFixed(1)}px, 0)` }}
-          className={`absolute w-10 h-10 rounded-full border-2 transition-colors ${
+          className={`absolute w-11 h-11 rounded-full border-2 transition-colors ${
             knob.active
-              ? 'bg-cyan-400/50 border-cyan-200 shadow-[0_0_18px_rgba(34,211,238,0.85)]'
-              : 'bg-sky-400/30 border-cyan-300/70 shadow-[0_0_12px_rgba(56,189,248,0.45)]'
+              ? 'bg-cyan-400/55 border-cyan-200 shadow-[0_0_18px_rgba(34,211,238,0.85)]'
+              : 'bg-cyan-400/40 border-cyan-300/70 shadow-[0_0_12px_rgba(56,189,248,0.45)]'
           }`}
         />
       </div>
@@ -253,10 +261,10 @@ export function MobileDiamondGamepad({
   disabled?: boolean;
 }) {
   const slots = [
-    { idx: 1, symbol: '△', pos: 'top-0 left-1/2 -translate-x-1/2' },
-    { idx: 0, symbol: '▢', pos: 'left-0 top-1/2 -translate-y-1/2' },
-    { idx: 3, symbol: '◯', pos: 'right-0 top-1/2 -translate-y-1/2' },
-    { idx: 2, symbol: '✕', pos: 'bottom-0 left-1/2 -translate-x-1/2' },
+    { idx: 0, symbol: '△', pos: 'top-0 left-1/2 -translate-x-1/2' },
+    { idx: 1, symbol: '▢', pos: 'left-0 top-1/2 -translate-y-1/2' },
+    { idx: 2, symbol: '◯', pos: 'right-0 top-1/2 -translate-y-1/2' },
+    { idx: 3, symbol: '✕', pos: 'bottom-0 left-1/2 -translate-x-1/2' },
   ];
 
   return (
@@ -274,14 +282,11 @@ export function MobileDiamondGamepad({
               e.stopPropagation();
               if (!disabled && protectCooldownSec <= 0) onProtect();
             }}
-            className="w-14 h-14 rounded-full bg-slate-900/80 border-2 border-cyan-300/80 shadow-[0_0_18px_rgba(34,211,238,0.45)] flex flex-col items-center justify-center text-center p-1 active:scale-90 disabled:opacity-50 cursor-pointer"
+            className="w-11 h-11 rounded-full bg-slate-900/80 border-2 border-cyan-300/80 shadow-[0_0_16px_rgba(34,211,238,0.45)] flex flex-col items-center justify-center text-center p-0.5 active:scale-95 disabled:opacity-50 cursor-pointer"
           >
-            <Shield className="w-4 h-4 text-cyan-200" />
-            <span className="text-[8px] font-black uppercase text-white leading-tight mt-0.5">
-              PROTECT
-            </span>
-            <span className="text-[7px] font-mono-num font-bold text-cyan-200 leading-none">
-              {protectCooldownSec > 0 ? `${protectCooldownSec.toFixed(1)}s` : 'READY'}
+            <Shield className="w-3.5 h-3.5 text-cyan-200" />
+            <span className="text-[7px] font-black uppercase text-white leading-none mt-0.5">
+              {protectCooldownSec > 0 ? `${protectCooldownSec.toFixed(1)}s` : 'GUARD'}
             </span>
           </button>
         )}
@@ -294,10 +299,10 @@ export function MobileDiamondGamepad({
               e.stopPropagation();
               if (!disabled && dodgeCooldownSec <= 0) onDodge();
             }}
-            className="w-12 h-12 rounded-full bg-slate-900/80 border border-white/35 shadow-lg flex flex-col items-center justify-center text-center p-1 active:scale-90 disabled:opacity-50 cursor-pointer"
+            className="w-11 h-11 rounded-full bg-slate-900/80 border border-white/35 shadow-lg flex flex-col items-center justify-center text-center p-0.5 active:scale-95 disabled:opacity-50 cursor-pointer"
           >
             <Wind className="w-3.5 h-3.5 text-slate-200" />
-            <span className="text-[8px] font-black uppercase text-slate-100 leading-tight mt-0.5">
+            <span className="text-[7px] font-black uppercase text-slate-100 leading-none mt-0.5">
               {dodgeCooldownSec > 0 ? `${dodgeCooldownSec.toFixed(1)}s` : 'DODGE'}
             </span>
           </button>
@@ -305,7 +310,7 @@ export function MobileDiamondGamepad({
       </div>
 
       {/* Classic Diamond 4-Button Attack Cluster */}
-      <div className="relative w-[178px] h-[178px] shrink-0">
+      <div className="relative w-[156px] h-[156px] shrink-0">
         {slots.map(({ idx, symbol, pos }) => {
           const mv = moves[idx];
           if (!mv) return null;
@@ -324,7 +329,7 @@ export function MobileDiamondGamepad({
                 e.stopPropagation();
                 if (!isDisabled) onAttack(idx);
               }}
-              className={`absolute ${pos} w-[66px] h-[66px] rounded-full border-2 bg-gradient-to-br ${colorCls} flex flex-col items-center justify-center text-center px-1 active:scale-90 transition-transform disabled:opacity-55 cursor-pointer`}
+              className={`absolute ${pos} w-14 h-14 rounded-full border-2 bg-gradient-to-br ${colorCls} flex flex-col items-center justify-center text-center px-1 active:scale-95 transition-transform disabled:opacity-55 cursor-pointer`}
             >
               <span className="text-xs font-black text-white leading-none drop-shadow">{symbol}</span>
               <span className="text-[8px] font-black uppercase text-white leading-tight line-clamp-1 w-full mt-0.5">
@@ -351,24 +356,31 @@ export function MobileDiamondGamepad({
  * Thin bottom strip listing the 4 attacks explicitly for instant readability in landscape.
  */
 export function MobileAttacksStatusStrip({ moves = [] }: { moves: GamepadMoveItem[] }) {
-  const symbols = ['▢', '△', '✕', '◯'];
-  const colors = ['text-orange-300', 'text-sky-300', 'text-emerald-300', 'text-indigo-300'];
+  const ordered = [
+    { idx: 1, symbol: '▢', color: 'text-orange-300' },
+    { idx: 0, symbol: '△', color: 'text-sky-300' },
+    { idx: 3, symbol: '✕', color: 'text-emerald-300' },
+    { idx: 2, symbol: '◯', color: 'text-indigo-300' },
+  ];
   return (
     <div
       data-testid="mobile-attacks-status-strip"
-      className="w-full shrink-0 bg-[#070c17]/95 border-t border-white/10 px-3 py-1 flex items-center justify-center gap-2 text-[10px] font-bold text-slate-300 overflow-x-auto no-scrollbar whitespace-nowrap"
+      className="h-7 w-full shrink-0 px-3 bg-[#060a12]/95 border-t border-white/10 flex items-center justify-center gap-3 text-[10px] font-bold text-slate-200 overflow-x-auto no-scrollbar whitespace-nowrap"
     >
-      <span className="text-slate-400 font-black uppercase tracking-wider shrink-0">
-        CURRENT ATTACKS:
-      </span>
-      {moves.slice(0, 4).map((mv, idx) => (
-        <span key={`${mv.name}-${idx}`} className="inline-flex items-center gap-1 shrink-0">
-          <span className={`font-black ${colors[idx]}`}>{symbols[idx]}</span>
-          <span className="text-white">{mv.name}</span>
-          {mv.power ? <span className="text-slate-400">({mv.power}P)</span> : null}
-          {idx < Math.min(3, moves.length - 1) && <span className="text-slate-600 ml-1">|</span>}
-        </span>
-      ))}
+      {ordered.map(({ idx, symbol, color }, pos) => {
+        const mv = moves[idx];
+        if (!mv) return null;
+        return (
+          <span key={`${mv.name}-${idx}`} className="inline-flex items-center gap-1 shrink-0">
+            <span className={`font-black ${color}`}>{symbol}</span>
+            <span className="text-white">{mv.name}</span>
+            {mv.power ? <span className="text-slate-400">({mv.power}P)</span> : null}
+            {pos < ordered.length - 1 && moves[ordered[pos + 1].idx] && (
+              <span className="text-slate-600 ml-2">|</span>
+            )}
+          </span>
+        );
+      })}
     </div>
   );
 }

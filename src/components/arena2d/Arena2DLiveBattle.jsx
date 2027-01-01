@@ -1015,7 +1015,7 @@ export default function Arena2DLiveBattle({
       className="arena3d-live-root min-h-dvh w-full max-w-[1440px] mx-auto px-2 sm:px-4 pt-2 sm:py-3 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-2 sm:space-y-2.5 bg-[#080d16]/40 overflow-x-clip"
     >
       {/* Mobile Portrait Auto-Rotate Prompt Overlay */}
-      <MobileRotatePromptOverlay />
+      <MobileRotatePromptOverlay onExitToHub={() => requestSafeLeave('home')} />
       {/* TOP HUD (Frosted Glassmorphism • Softly fades during KO finisher while AudioControls stay accessible) */}
       <div
         className={`arena3d-live-top-hud grid grid-cols-1 lg:grid-cols-12 gap-2 items-center rounded-2xl bg-[#0d1422]/75 backdrop-blur-md border border-white/15 px-3 py-2 shadow-xl transition-opacity duration-300 ${
@@ -1083,7 +1083,7 @@ export default function Arena2DLiveBattle({
             <Clock className="w-3.5 h-3.5" />
             {formatDuration(Math.floor(state.elapsedMs / 1000))}
           </span>
-          <span className={`hidden md:inline-flex hide-mobile-landscape px-2 py-1 rounded-lg border text-[10px] font-black uppercase ${state.environment.badgeClass}`}>
+          <span className={`px-2 py-0.5 rounded-lg border text-[10px] font-black uppercase ${state.environment.badgeClass}`}>
             {state.environment.shortLabel}
           </span>
           <button

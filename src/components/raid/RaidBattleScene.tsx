@@ -3027,7 +3027,7 @@ export default function RaidBattleScene({
   const secs = String(hud.timeLeftSec % 60).padStart(2, '0');
 
   return (
-    <div className="relative w-full h-dvh overflow-hidden bg-[#060b16] select-none">
+    <div className="fixed inset-0 z-30 md:relative md:inset-auto md:z-auto w-full h-dvh overflow-hidden bg-[#060a12] select-none">
       {/* Three.js Canvas Mount */}
       <div ref={mountRef} className="absolute inset-0 w-full h-full" />
 
@@ -3362,11 +3362,11 @@ export default function RaidBattleScene({
       {/* BOTTOM CONTROLS BAR (3-Pokémon Switch Strip + 4 Moves + Dodge/Protect + Mobile Thumbstick) */}
       {!finisherState && (
         <div className="pointer-events-none absolute bottom-0 inset-x-0 z-20 p-2.5 sm:p-4 flex flex-col gap-2">
-          {/* Mobile Virtual Thumbstick (left) + Squad Switch Strip */}
+          {/* Mobile Virtual Thumbstick (left, portrait only — replaced by Analog Joystick in landscape) + Squad Switch Strip */}
           <div className="flex items-end justify-between gap-2">
-            {/* Touch Thumbstick (<1024px) */}
+            {/* Touch Thumbstick (<1024px portrait fallback) */}
             <div
-              className="pointer-events-auto lg:hidden w-24 h-24 rounded-full bg-[#0b1326]/65 border border-cyan-400/45 flex items-center justify-center touch-none"
+              className="hide-mobile-landscape pointer-events-auto lg:hidden w-24 h-24 rounded-full bg-[#0b1326]/65 border border-cyan-400/45 flex items-center justify-center touch-none"
               style={{ touchAction: 'none' }}
               onPointerDown={(e) => {
                 e.currentTarget.setPointerCapture(e.pointerId);
@@ -3617,7 +3617,7 @@ export default function RaidBattleScene({
           )}
 
           {/* Mobile Portrait Auto-Rotate Prompt */}
-          <MobileRotatePromptOverlay />
+          <MobileRotatePromptOverlay onExitToHub={() => setConfirmExitOpen(true)} />
         </div>
       )}
 

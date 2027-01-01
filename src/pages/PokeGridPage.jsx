@@ -1581,8 +1581,8 @@ export default function PokeGridPage({ onNavigate }) {
           className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_390px] 2xl:grid-cols-[minmax(0,1fr)_420px] gap-4 lg:gap-5 items-stretch"
         >
           {/* LEFT: 3×3 Logic Matrix (Fits cleanly inside 360px on mobile with aspect-square cells) */}
-          <div className="flex flex-col justify-between gap-2.5 sm:gap-3 w-full max-w-[360px] sm:max-w-none mx-auto">
-            <div className="grid grid-cols-[54px_repeat(3,minmax(0,1fr))] sm:grid-cols-[140px_repeat(3,minmax(0,1fr))] gap-1.5 sm:gap-3.5 items-stretch">
+          <div className="flex flex-col justify-between gap-2.5 sm:gap-3 w-full max-w-[360px] sm:max-w-none mx-auto px-2 sm:px-0 overflow-x-clip pb-24 sm:pb-0">
+            <div className="grid grid-cols-[3.5rem_repeat(3,minmax(0,1fr))] sm:grid-cols-[140px_repeat(3,minmax(0,1fr))] gap-1.5 sm:gap-3.5 items-stretch">
               {/* Open Top-Left Corner (matches reference architectural framing) */}
               <div className="flex flex-col items-center justify-center text-center px-1">
                 <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">
@@ -1719,7 +1719,7 @@ export default function PokeGridPage({ onNavigate }) {
                         ) : (
                           <div className="flex-1 w-full min-w-0 flex flex-col items-center justify-center text-center gap-1 sm:gap-1.5 px-0.5 sm:px-1">
                             <div
-                              className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 flex items-center justify-center transition-all shrink-0 ${
+                              className={`w-7 h-7 sm:w-10 sm:h-10 rounded-full border-2 flex items-center justify-center transition-all shrink-0 ${
                                 isSelected
                                   ? 'border-cyan-300 bg-cyan-400/20 text-cyan-200 shadow-[0_0_20px_rgba(34,211,238,0.5)] scale-105'
                                   : 'border-slate-500/70 bg-slate-900/70 text-slate-300 group-hover:border-cyan-400 group-hover:text-cyan-200'
@@ -1727,12 +1727,11 @@ export default function PokeGridPage({ onNavigate }) {
                             >
                               <Plus className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" />
                             </div>
-                            <div className="font-display text-[9px] sm:text-xs font-black uppercase tracking-wider text-white leading-tight truncate w-full">
-                              <span className="sm:hidden">PICK</span>
-                              <span className="hidden sm:inline">SELECT POKÉMON</span>
+                            <div className="hidden sm:block font-display text-xs font-black uppercase tracking-wider text-white leading-tight truncate w-full">
+                              SELECT POKÉMON
                             </div>
                             <div
-                              className={`text-[9px] sm:text-[11px] leading-tight truncate w-full ${
+                              className={`text-[10px] sm:text-[11px] leading-tight truncate max-w-full ${
                                 isSelected ? 'text-cyan-200 font-semibold' : 'text-slate-400'
                               }`}
                             >
