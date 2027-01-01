@@ -406,24 +406,26 @@ export default function Arena2DTeamBuilder({
   const stats = inspectedMon?.pokemon_stats || {};
 
   return (
-    <div className="max-w-[1440px] mx-auto px-3 sm:px-5 py-4 space-y-4">
+    <div className="max-w-[1440px] mx-auto px-3 sm:px-5 pt-2 md:py-4 pb-6 space-y-3 md:space-y-4">
       {/* TOP BAR: Back + Team Presets + Active Slots + Rules */}
-      <div className="rounded-2xl bg-[#0D1422]/95 border border-slate-800 p-3 sm:p-4 space-y-3 shadow-2xl">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <ArenaBackButton
-              label={backLabel}
-              fallbackRoute="arena-3d"
-              fallbackParam={null}
-              onClick={onBack}
-            />
-            <div className="flex items-center gap-1.5 bg-slate-950/90 p-1 rounded-xl border border-slate-800">
+      <div className="rounded-2xl bg-[#0D1422]/95 border border-slate-800 p-3 sm:p-4 space-y-2.5 sm:space-y-3 shadow-2xl">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+          <div className="flex flex-wrap items-center gap-2 min-w-0 w-full md:w-auto">
+            <div className="hidden md:inline-flex">
+              <ArenaBackButton
+                label={backLabel}
+                fallbackRoute="arena-3d"
+                fallbackParam={null}
+                onClick={onBack}
+              />
+            </div>
+            <div className="flex items-center gap-1 bg-slate-950/90 p-1 rounded-xl border border-slate-800 overflow-x-auto max-w-full no-scrollbar">
               {savedTeams.slice(0, 4).map((t, idx) => (
                 <button
                   key={t.id}
                   type="button"
                   onClick={() => handleLoadPreset(idx)}
-                  className={`px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider cursor-pointer transition-colors ${
+                  className={`shrink-0 px-2.5 sm:px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider cursor-pointer transition-colors ${
                     activePresetIdx === idx
                       ? 'bg-amber-400 text-slate-950'
                       : 'text-slate-300 hover:bg-slate-800'
@@ -438,9 +440,9 @@ export default function Arena2DTeamBuilder({
                 type="button"
                 data-testid="builder-import-active-squad-btn"
                 onClick={handleImportActiveSquad}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500/20 to-fuchsia-500/20 hover:from-cyan-500/30 hover:to-fuchsia-500/30 border border-cyan-400/55 text-[11px] font-black uppercase tracking-wider text-cyan-200 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500/20 to-fuchsia-500/20 hover:from-cyan-500/30 hover:to-fuchsia-500/30 border border-cyan-400/55 text-[11px] font-black uppercase tracking-wider text-cyan-200 cursor-pointer"
               >
-                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
                 Active Squad ({activeSquad.length}/6)
               </button>
             )}
@@ -450,7 +452,7 @@ export default function Arena2DTeamBuilder({
               value={teamName}
               onChange={(e) => setTeamName(e.target.value)}
               aria-label="Team name"
-              className="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-bold text-amber-300 w-36 focus:outline-none focus:border-amber-400"
+              className="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-base md:text-xs font-bold text-amber-300 flex-1 min-w-[110px] md:flex-initial md:w-36 focus:outline-none focus:border-amber-400"
             />
           </div>
 
@@ -499,7 +501,7 @@ export default function Arena2DTeamBuilder({
         </div>
 
         {/* Selected Team Slots Bar */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-3 md:flex md:flex-wrap items-center gap-1.5 md:gap-2">
           {Array.from({ length: teamSize }).map((_, slotIdx) => {
             const m = team[slotIdx];
             const isActive = m && inspectedTeamIdx === slotIdx;
@@ -507,9 +509,9 @@ export default function Arena2DTeamBuilder({
               return (
                 <div
                   key={`empty-${slotIdx}`}
-                  className="h-14 min-w-[148px] px-3 rounded-xl border border-dashed border-slate-700 bg-slate-950/60 flex items-center justify-center text-[11px] font-bold text-slate-500"
+                  className="h-12 md:h-14 md:min-w-[148px] px-2 md:px-3 rounded-xl border border-dashed border-slate-700 bg-slate-950/60 flex items-center justify-center text-[10px] md:text-[11px] font-bold text-slate-500"
                 >
-                  <Plus className="w-3.5 h-3.5 mr-1" /> Slot #{slotIdx + 1}
+                  <Plus className="w-3 h-3 md:w-3.5 md:h-3.5 mr-1 shrink-0" /> #{slotIdx + 1}
                 </div>
               );
             }
@@ -520,22 +522,22 @@ export default function Arena2DTeamBuilder({
                   setInspectedTeamIdx(slotIdx);
                   setEditingMoveSlotIdx(null);
                 }}
-                className={`h-14 min-w-[175px] px-2.5 rounded-xl border flex items-center justify-between gap-2 cursor-pointer transition-all ${
+                className={`h-12 md:h-14 md:min-w-[175px] px-1.5 md:px-2.5 rounded-xl border flex items-center justify-between gap-1 md:gap-2 cursor-pointer transition-all min-w-0 ${
                   isActive
                     ? 'bg-[#17253d] border-amber-400 ring-2 ring-amber-400/25'
                     : 'bg-slate-950/90 border-slate-800 hover:border-slate-600'
                 }`}
               >
-                <div className="flex items-center gap-2 min-w-0">
+                <div className="flex items-center gap-1.5 md:gap-2 min-w-0">
                   <PokemonImage
                     officialArtworkUrl={m.pokemon.official_artwork_url}
                     frontSpriteUrl={m.pokemon.front_default_sprite}
                     alt={m.pokemon.display_name}
-                    className="w-10 h-10 shrink-0"
+                    className="w-8 h-8 md:w-10 md:h-10 shrink-0"
                   />
                   <div className="min-w-0">
-                    <div className="text-xs font-extrabold text-white truncate">{m.pokemon.display_name}</div>
-                    <div className="text-[10px] uppercase text-amber-300 font-bold">
+                    <div className="text-[11px] md:text-xs font-extrabold text-white truncate">{m.pokemon.display_name}</div>
+                    <div className="text-[9px] md:text-[10px] uppercase text-amber-300 font-bold truncate">
                       {m.pokemon.primary_type}
                     </div>
                   </div>
@@ -547,14 +549,14 @@ export default function Arena2DTeamBuilder({
                     handleRemoveSlot(slotIdx);
                   }}
                   aria-label={`Remove ${m.pokemon.display_name}`}
-                  className="p-1 rounded-lg bg-rose-500/15 text-rose-300 hover:bg-rose-500/30 cursor-pointer"
+                  className="p-1 rounded-lg bg-rose-500/15 text-rose-300 hover:bg-rose-500/30 cursor-pointer shrink-0"
                 >
-                  <Trash2 className="w-3.5 h-3.5" />
+                  <Trash2 className="w-3 h-3 md:w-3.5 md:h-3.5" />
                 </button>
               </div>
             );
           })}
-          <span className="ml-auto font-mono-num text-xs font-black text-emerald-300">
+          <span className="col-span-3 md:col-span-1 text-right md:ml-auto font-mono-num text-[11px] md:text-xs font-black text-emerald-300">
             {team.length}/{teamSize} Ready
           </span>
         </div>
@@ -576,7 +578,7 @@ export default function Arena2DTeamBuilder({
                   setSearch(e.target.value);
                   setPage(1);
                 }}
-                className="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-400"
+                className="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-base md:text-xs text-white focus:outline-none focus:border-emerald-400"
               />
             </div>
 
@@ -679,8 +681,8 @@ export default function Arena2DTeamBuilder({
             )}
           </div>
 
-          {/* Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-5 gap-2.5 max-h-[430px] overflow-y-auto pr-1">
+          {/* Grid (3-col crisp on mobile, 4-5 col on desktop) */}
+          <div className="grid grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-2 md:gap-2.5 max-h-[340px] md:max-h-[430px] overflow-y-auto pr-1">
             {catalogueItems.map((mon) => {
               const onTeam = team.some((t) => Number(t.pokemon_id) === Number(mon.id));
               return (
@@ -811,8 +813,8 @@ export default function Arena2DTeamBuilder({
                   )}
                 </div>
 
-                {/* Built-in Spacebar Protect */}
-                <div className="rounded-xl bg-slate-950/80 border border-cyan-500/30 px-3 py-2 flex items-center justify-between text-xs">
+                {/* Built-in Spacebar Protect (Desktop keyboard hint) */}
+                <div className="hidden md:flex rounded-xl bg-slate-950/80 border border-cyan-500/30 px-3 py-2 items-center justify-between text-xs">
                   <span className="font-bold text-cyan-300 inline-flex items-center gap-1.5">
                     <Shield className="w-3.5 h-3.5" />
                     [SPACE] PROTECT
@@ -820,36 +822,38 @@ export default function Arena2DTeamBuilder({
                   <span className="text-[10px] text-slate-400">Defends incoming hits</span>
                 </div>
 
-                {(inspectedMember?.customMoves || selectCompetitiveMoveset(inspectedMon)).slice(0, 4).map((mv, mIdx) => (
-                  <button
-                    key={`${mv.id}-${mIdx}`}
-                    type="button"
-                    disabled={!inspectedMember}
-                    onClick={() => setEditingMoveSlotIdx(editingMoveSlotIdx === mIdx ? null : mIdx)}
-                    className={`w-full rounded-xl px-3 py-2 border text-left transition-all cursor-pointer ${
-                      editingMoveSlotIdx === mIdx
-                        ? 'bg-[#192842] border-amber-400 ring-1 ring-amber-400/40'
-                        : 'bg-slate-950/90 border-slate-800 hover:border-slate-600'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span className="px-1.5 py-0.5 rounded bg-slate-800 font-mono-num text-[10px] font-black text-amber-300">
-                          {MOVE_KEY_LABELS[mIdx]}
-                        </span>
-                        <span className="text-xs font-extrabold text-white truncate">
-                          {mv.display_name}
-                        </span>
+                <div className="grid grid-cols-2 md:grid-cols-1 gap-1.5 md:gap-2">
+                  {(inspectedMember?.customMoves || selectCompetitiveMoveset(inspectedMon)).slice(0, 4).map((mv, mIdx) => (
+                    <button
+                      key={`${mv.id}-${mIdx}`}
+                      type="button"
+                      disabled={!inspectedMember}
+                      onClick={() => setEditingMoveSlotIdx(editingMoveSlotIdx === mIdx ? null : mIdx)}
+                      className={`w-full rounded-xl px-2.5 py-2 md:px-3 border text-left transition-all cursor-pointer ${
+                        editingMoveSlotIdx === mIdx
+                          ? 'bg-[#192842] border-amber-400 ring-1 ring-amber-400/40'
+                          : 'bg-slate-950/90 border-slate-800 hover:border-slate-600'
+                      }`}
+                    >
+                      <div className="flex flex-col md:flex-row md:items-center justify-between gap-1 md:gap-2">
+                        <div className="flex items-center gap-1.5 md:gap-2 min-w-0">
+                          <span className="hidden md:inline px-1.5 py-0.5 rounded bg-slate-800 font-mono-num text-[10px] font-black text-amber-300">
+                            {MOVE_KEY_LABELS[mIdx]}
+                          </span>
+                          <span className="text-xs font-extrabold text-white truncate">
+                            {mv.display_name}
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between md:justify-end gap-1.5 shrink-0">
+                          <TypeBadge type={mv.type_name} size="xs" />
+                          <span className="text-[10px] font-mono-num text-slate-300">
+                            {mv.power ? `${mv.power}P` : mv.damage_class?.toUpperCase()}
+                          </span>
+                        </div>
                       </div>
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <TypeBadge type={mv.type_name} size="xs" />
-                        <span className="text-[10px] font-mono-num text-slate-300">
-                          {mv.power ? `${mv.power}P` : mv.damage_class?.toUpperCase()} · {mv.accuracy ?? 100}%
-                        </span>
-                      </div>
-                    </div>
-                  </button>
-                ))}
+                    </button>
+                  ))}
+                </div>
               </div>
 
               {/* Legal Learned Moves Picker Drawer */}
@@ -904,10 +908,10 @@ export default function Arena2DTeamBuilder({
         </div>
       </div>
 
-      {/* BOTTOM BAR: 7 ARENA ENVIRONMENTS + RANDOM / SAVE / CLEAR / FIGHT */}
-      <div className="rounded-2xl bg-[#0D1422]/95 border border-slate-800 p-3 sm:p-4 space-y-3 shadow-2xl">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-1.5">
+      {/* BOTTOM BAR: 7 ARENA ENVIRONMENTS + RANDOM / SAVE / CLEAR / FIGHT (Sticky on mobile) */}
+      <div className="sticky bottom-0 md:static z-30 rounded-2xl bg-[#0b0f19]/96 md:bg-[#0D1422]/95 backdrop-blur-md border border-white/15 md:border-slate-800 p-3 sm:p-4 space-y-2.5 sm:space-y-3 shadow-[0_-12px_32px_rgba(0,0,0,0.6)] md:shadow-2xl">
+        <div className="flex flex-col md:flex-row md:flex-wrap md:items-center justify-between gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 md:pb-0 md:flex-wrap no-scrollbar">
             {ARENA_2D_ENVIRONMENTS.map((env) => {
               const active = arenaKey === env.key;
               return (
@@ -918,7 +922,7 @@ export default function Arena2DTeamBuilder({
                     playSound('click', { forceGesture: true });
                     setArenaKey(env.key);
                   }}
-                  className={`px-3 py-2 rounded-xl border text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer ${
+                  className={`shrink-0 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer ${
                     active
                       ? 'bg-emerald-400 text-slate-950 border-emerald-300 shadow-lg'
                       : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-600'
@@ -930,50 +934,53 @@ export default function Arena2DTeamBuilder({
             })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={handleRandomTeam}
-              className="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-cyan-300 hover:border-cyan-400 inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <Shuffle className="w-3.5 h-3.5" />
-              Random
-            </button>
-            <button
-              type="button"
-              onClick={handleSaveTeam}
-              className="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-amber-400/45 text-xs font-bold text-amber-300 hover:bg-amber-400/15 inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <Save className="w-3.5 h-3.5" />
-              Save Team
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setTeam([]);
-                setEditingMoveSlotIdx(null);
-              }}
-              className="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-bold text-slate-300 hover:text-white cursor-pointer"
-            >
-              Clear
-            </button>
+          <div className="flex flex-col md:flex-row md:flex-wrap items-stretch md:items-center gap-2">
+            <div className="grid grid-cols-3 md:flex items-center gap-1.5 md:gap-2">
+              <button
+                type="button"
+                onClick={handleRandomTeam}
+                className="px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-[11px] sm:text-xs font-bold text-cyan-300 hover:border-cyan-400 inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <Shuffle className="w-3.5 h-3.5 shrink-0" />
+                <span>Random</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleSaveTeam}
+                className="px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-slate-900 border border-amber-400/45 text-[11px] sm:text-xs font-bold text-amber-300 hover:bg-amber-400/15 inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <Save className="w-3.5 h-3.5 shrink-0" />
+                <span>Save</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setTeam([]);
+                  setEditingMoveSlotIdx(null);
+                }}
+                className="px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-[11px] sm:text-xs font-bold text-slate-300 hover:text-white cursor-pointer"
+              >
+                Clear
+              </button>
+            </div>
 
             {!saveOnly ? (
-              <>
+              <div className="grid grid-cols-2 md:flex items-center gap-2">
                 <ArenaContinueButton
-                  label="Continue"
+                  label="Prep"
                   ariaLabel="Continue to Battle Preparation"
                   onClick={handleContinueToPrep}
+                  className="w-full md:w-auto justify-center"
                 />
                 <button
                   type="button"
                   onClick={handleLaunchFight}
-                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-400 hover:to-amber-400 text-white font-black text-xs uppercase tracking-widest inline-flex items-center gap-2 shadow-xl cursor-pointer"
+                  className="w-full md:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-400 hover:to-amber-400 text-white font-black text-xs uppercase tracking-widest inline-flex items-center justify-center gap-2 shadow-xl cursor-pointer"
                 >
                   <Swords className="w-4 h-4" />
                   FIGHT!
                 </button>
-              </>
+              </div>
             ) : (
               <ArenaContinueButton
                 label="Continue"
@@ -981,6 +988,7 @@ export default function Arena2DTeamBuilder({
                 onClick={() => {
                   handleSaveTeam();
                 }}
+                className="w-full md:w-auto justify-center"
               />
             )}
           </div>
