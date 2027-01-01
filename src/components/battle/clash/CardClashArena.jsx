@@ -224,7 +224,7 @@ export default function CardClashArena({
                 ? 'border-violet-400/55 shadow-[0_0_42px_rgba(139,92,246,0.22)]'
                 : 'border-emerald-400/60 shadow-[0_0_50px_rgba(16,185,129,0.22)]'
             : 'border-cyan-400/25 shadow-[0_8px_32px_rgba(0,0,0,0.45)]'
-      } p-4 sm:p-6 space-y-5 overflow-hidden ${arenaShakeClass}`}
+      } p-2.5 sm:p-6 space-y-2.5 sm:space-y-5 overflow-hidden ${arenaShakeClass}`}
     >
       {/* Dramatic Twilight Stadium Spotlights & Type-Reactive Ambient Lighting */}
       <div
@@ -267,11 +267,11 @@ export default function CardClashArena({
 
         <h2
           data-testid="clash-headline"
-          className={`font-display text-2xl sm:text-3xl font-black uppercase tracking-tight ${headlineClass}`}
+          className={`font-display text-base sm:text-3xl font-black uppercase tracking-tight leading-tight ${headlineClass}`}
         >
           {headlineText}
         </h2>
-        <p className="text-xs font-bold uppercase tracking-wider text-slate-400">{sublineText}</p>
+        <p className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-400 line-clamp-2">{sublineText}</p>
       </div>
 
       {/* Floating Metallic CLASH IMPACT! Callout Banner (Phase 2 & 3) */}
@@ -293,10 +293,22 @@ export default function CardClashArena({
         </div>
       )}
 
-      {/* Main 3D Perspective Card vs Card Arena (Generous padding keeps 1.18 charge scale unclipped) */}
+      {/* Compact Mobile VS + Stat Meta Pill (Desktop shows center medallion between cards) */}
+      <div className="relative z-30 flex md:hidden items-center justify-center gap-2 -my-1">
+        <span className="px-2.5 py-0.5 rounded-full bg-[#091122]/85 border border-amber-400/70 font-display text-[11px] font-black text-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.28)]">
+          VS
+        </span>
+        {statMeta && (
+          <span className="text-[10px] font-mono-num text-cyan-300/90 truncate max-w-[220px]">
+            {statMeta}
+          </span>
+        )}
+      </div>
+
+      {/* Main 3D Perspective Card vs Card Arena (Compact side-by-side 2-col on mobile, 3-col on md+) */}
       <div
         style={{ perspective: '1200px', transformStyle: 'preserve-3d' }}
-        className="relative z-10 grid grid-cols-1 md:grid-cols-[1fr_92px_1fr] items-center gap-4 px-2 sm:px-5 py-4"
+        className="relative z-10 grid grid-cols-2 md:grid-cols-[1fr_92px_1fr] items-stretch md:items-center gap-2 md:gap-4 px-0.5 sm:px-5 py-1 sm:py-4"
       >
         <BattlePokemonCard
           side="left"
@@ -319,9 +331,9 @@ export default function CardClashArena({
           statDelta={statMargin}
         />
 
-        {/* Center VS Energy Medallion */}
+        {/* Center VS Energy Medallion (Desktop between cards) */}
         <div
-          className={`relative z-30 mx-auto flex flex-col items-center gap-1.5 select-none transition-all duration-300 ${
+          className={`hidden md:flex relative z-30 mx-auto flex-col items-center gap-1.5 select-none transition-all duration-300 ${
             !isTie &&
             (phase === CLASH_PHASES.WINNER_ATTACK ||
               phase === CLASH_PHASES.IMPACT ||

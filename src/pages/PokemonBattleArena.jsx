@@ -893,7 +893,7 @@ export default function PokemonBattleArena({
       : isAbilityImplemented(oppActive?.ability_name || oppResolved?.ability);
 
   return (
-    <div className="relative min-h-dvh overflow-x-hidden">
+    <div className="relative min-h-dvh overflow-x-clip">
       {!hideBackdrop && (
         <ArenaHeroBackdrop imageUrl="/images/poke-legends-bg.png" opacityClass="opacity-[0.35]" />
       )}
@@ -983,7 +983,9 @@ export default function PokemonBattleArena({
               {battle.realtimeStatus === 'SUBSCRIBED' ? 'Realtime Synced' : 'Live Polling'}
             </span>
 
-            <AudioControls variant="compact" />
+            <div className="hidden md:block">
+              <AudioControls variant="compact" />
+            </div>
 
             {bm?.phase === 'completed' && (
               <button
@@ -1214,7 +1216,7 @@ export default function PokemonBattleArena({
                               officialArtworkUrl={myActive.artwork_url || myActive.sprite}
                               frontSpriteUrl={myActive.sprite_url || myActive.sprite}
                               alt={myActiveName}
-                              className="w-32 h-32 sm:w-40 sm:h-40 relative z-10"
+                              className="w-20 h-20 sm:w-40 sm:h-40 relative z-10"
                               eager
                             />
                           </PokemonHitReaction>
@@ -1270,7 +1272,7 @@ export default function PokemonBattleArena({
                               officialArtworkUrl={oppActive.artwork_url || oppActive.sprite}
                               frontSpriteUrl={oppActive.sprite_url || oppActive.sprite}
                               alt={oppActiveName}
-                              className="w-32 h-32 sm:w-40 sm:h-40 relative z-10"
+                              className="w-20 h-20 sm:w-40 sm:h-40 relative z-10"
                               eager
                             />
                           </PokemonHitReaction>

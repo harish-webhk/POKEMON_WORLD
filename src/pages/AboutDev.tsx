@@ -46,7 +46,7 @@ export default function AboutDevPage({
   return (
     <main
       data-testid="about-dev-page"
-      className="relative min-h-dvh w-full flex-1 min-w-0 bg-transparent text-white overflow-x-hidden flex flex-col justify-between"
+      className="relative min-h-dvh w-full flex-1 min-w-0 bg-transparent text-white overflow-x-clip flex flex-col justify-between"
     >
       {/* Subtle Cyan-to-Gold Aurora Top Ambient Wash */}
       <div

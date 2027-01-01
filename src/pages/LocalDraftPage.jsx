@@ -251,7 +251,7 @@ function LocalInteractiveArenaStage({
 
   if (bm.phase === 'preparation' || bm.phase === 'lead_selection') {
     return (
-      <div className="relative isolate min-h-dvh overflow-x-hidden bg-[#070b14]">
+      <div className="relative isolate min-h-dvh overflow-x-clip bg-[#070b14]">
         <PokeDraftBackdrop />
         <div className="relative z-20 space-y-4">
           {roundRobinHeader && (
@@ -293,7 +293,7 @@ function LocalInteractiveArenaStage({
   }
 
   return (
-    <div className="relative isolate min-h-dvh overflow-x-hidden bg-[#070b14]">
+    <div className="relative isolate min-h-dvh overflow-x-clip bg-[#070b14]">
       <PokeDraftBackdrop />
       <div className="relative z-20 space-y-4">
         {roundRobinHeader && (
@@ -707,7 +707,7 @@ export default function LocalDraftPage({ param = null, typeMatrix = [], onNaviga
   // SETUP SCREEN
   if (!session) {
     return (
-      <div className="relative isolate min-h-dvh overflow-x-hidden bg-[#070b14] text-slate-100">
+      <div className="relative isolate min-h-dvh overflow-x-clip bg-[#070b14] text-slate-100">
         <PokeDraftBackdrop />
         <div className="relative z-20">
           <LocalDraftSetupPanel
@@ -730,7 +730,7 @@ export default function LocalDraftPage({ param = null, typeMatrix = [], onNaviga
 
   if (hydratingBattle) {
     return (
-      <div className="relative isolate min-h-dvh overflow-x-hidden bg-[#070b14] text-slate-100">
+      <div className="relative isolate min-h-dvh overflow-x-clip bg-[#070b14] text-slate-100">
         <PokeDraftBackdrop />
         <div className="relative z-20 max-w-6xl mx-auto p-12 text-center text-slate-300 flex items-center justify-center gap-2">
           <Loader2 className="w-5 h-5 animate-spin text-amber-400" /> Loading Pokédex Battle Data…

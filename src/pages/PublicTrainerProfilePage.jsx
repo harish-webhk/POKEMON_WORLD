@@ -181,7 +181,7 @@ export default function PublicTrainerProfilePage({ trainerIdentifier, onNavigate
   };
 
   return (
-    <main className="min-h-dvh overflow-x-hidden bg-transparent text-white">
+    <main className="min-h-dvh overflow-x-clip bg-transparent text-white">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-5">
         <div className="flex items-center gap-3">
           <BackButton onNavigate={onNavigate} />

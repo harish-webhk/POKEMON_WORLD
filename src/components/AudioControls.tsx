@@ -3,7 +3,7 @@ import { Music, Play, Sparkles, Volume2, VolumeX } from 'lucide-react';
 import { useAudioSettings } from '../hooks/useAudioSettings.ts';
 import { playSfx } from '../lib/audioEngine.ts';
 
-export type AudioControlsVariant = 'header' | 'dropdown' | 'compact' | 'settings';
+export type AudioControlsVariant = 'header' | 'dropdown' | 'icon-dropdown' | 'compact' | 'settings';
 
 export interface AudioControlsProps {
   variant?: AudioControlsVariant;
@@ -48,7 +48,7 @@ export default function AudioControls({
   const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (variant !== 'dropdown' || !dropdownOpen) return;
+    if ((variant !== 'dropdown' && variant !== 'icon-dropdown') || !dropdownOpen) return;
     const handlePointerDown = (event: PointerEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setDropdownOpen(false);
@@ -65,13 +65,15 @@ export default function AudioControls({
     };
   }, [variant, dropdownOpen]);
 
-  if (variant === 'dropdown') {
+  if (variant === 'dropdown' || variant === 'icon-dropdown') {
+    const isIconOnly = variant === 'icon-dropdown';
     const musicActiveVisual = musicEnabled && !bgmSuppressed;
+    const anyAudioOn = musicActiveVisual || sfxEnabled;
     return (
       <div
         ref={dropdownRef}
         data-testid="audio-controls"
-        data-variant="dropdown"
+        data-variant={variant}
         className={`relative shrink-0 ${className}`}
       >
         <button
@@ -84,18 +86,38 @@ export default function AudioControls({
             playSfx('sfx-ui-select', { forceGesture: true });
             setDropdownOpen((prev) => !prev);
           }}
-          className={`inline-flex items-center justify-center gap-2 min-h-[38px] px-3.5 py-1.5 rounded-xl backdrop-blur-md border font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
-            dropdownOpen
-              ? 'bg-slate-900/95 border-cyan-400/55 text-white shadow-[0_0_18px_rgba(34,211,238,0.2)]'
-              : 'bg-[#162033]/85 hover:bg-slate-800/90 border-white/15 hover:border-cyan-300/40 text-slate-200'
-          }`}
+          className={
+            isIconOnly
+              ? `inline-flex items-center justify-center w-9 h-9 rounded-lg backdrop-blur-md border transition-all cursor-pointer shrink-0 ${
+                  dropdownOpen
+                    ? 'bg-slate-900/95 border-cyan-400/60 text-cyan-200 shadow-[0_0_14px_rgba(34,211,238,0.25)]'
+                    : anyAudioOn
+                      ? 'bg-[#162033]/85 hover:bg-slate-800/90 border-cyan-400/35 text-cyan-200'
+                      : 'bg-[#162033]/85 hover:bg-slate-800/90 border-white/15 text-slate-400'
+                }`
+              : `inline-flex items-center justify-center gap-2 min-h-[38px] px-3.5 py-1.5 rounded-xl backdrop-blur-md border font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
+                  dropdownOpen
+                    ? 'bg-slate-900/95 border-cyan-400/55 text-white shadow-[0_0_18px_rgba(34,211,238,0.2)]'
+                    : 'bg-[#162033]/85 hover:bg-slate-800/90 border-white/15 hover:border-cyan-300/40 text-slate-200'
+                }`
+          }
         >
-          <Music
-            className={`w-3.5 h-3.5 shrink-0 ${
-              musicActiveVisual || sfxEnabled ? 'text-fuchsia-300' : 'text-slate-500'
-            }`}
-          />
-          <span>MUSIC &amp; SFX</span>
+          {isIconOnly ? (
+            anyAudioOn ? (
+              <Volume2 className="w-4 h-4 text-cyan-300 shrink-0" />
+            ) : (
+              <VolumeX className="w-4 h-4 text-slate-400 shrink-0" />
+            )
+          ) : (
+            <>
+              <Music
+                className={`w-3.5 h-3.5 shrink-0 ${
+                  anyAudioOn ? 'text-fuchsia-300' : 'text-slate-500'
+                }`}
+              />
+              <span>MUSIC &amp; SFX</span>
+            </>
+          )}
         </button>
 
         {dropdownOpen && (

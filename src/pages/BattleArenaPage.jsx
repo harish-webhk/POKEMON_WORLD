@@ -30,7 +30,7 @@ export default function BattleArenaPage({ roomId, typeMatrix, onNavigate }) {
 
   if (!roomId) {
     return (
-      <div className="min-h-dvh overflow-x-hidden max-w-lg mx-auto px-4 sm:px-6 py-12 text-center">
+      <div className="min-h-dvh overflow-x-clip max-w-lg mx-auto px-4 sm:px-6 py-12 text-center">
         <div className="pl-glass-card p-8 space-y-4">
           <h1 className="font-display text-xl font-extrabold pl-title-gradient">No Room Selected</h1>
           <button
@@ -47,7 +47,7 @@ export default function BattleArenaPage({ roomId, typeMatrix, onNavigate }) {
 
   if (setup.loading || teamsLoading || battle.loading) {
     return (
-      <div className="min-h-dvh overflow-x-hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-4">
+      <div className="min-h-dvh overflow-x-clip max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-4">
         <div className="h-24 pl-glass-card animate-pulse" />
         <div className="h-[460px] pl-glass-card animate-pulse" />
       </div>
@@ -56,7 +56,7 @@ export default function BattleArenaPage({ roomId, typeMatrix, onNavigate }) {
 
   if (setup.wasRemoved) {
     return (
-      <div className="min-h-dvh overflow-x-hidden max-w-lg mx-auto px-4 sm:px-6 py-12 text-center">
+      <div className="min-h-dvh overflow-x-clip max-w-lg mx-auto px-4 sm:px-6 py-12 text-center">
         <div className="pl-glass-card border-rose-500/35 p-8 space-y-4">
           <ShieldAlert className="w-10 h-10 text-rose-400 mx-auto" />
           <h1 className="font-display text-xl font-extrabold text-white">Access Restricted</h1>
@@ -78,7 +78,7 @@ export default function BattleArenaPage({ roomId, typeMatrix, onNavigate }) {
   const bm = battle.battleMatch;
   if (!bm) {
     return (
-      <div className="min-h-dvh overflow-x-hidden max-w-3xl mx-auto px-4 sm:px-6 py-8 space-y-4">
+      <div className="min-h-dvh overflow-x-clip max-w-3xl mx-auto px-4 sm:px-6 py-8 space-y-4">
         <MatchFlowHeader
           room={room || setup.room}
           activeMembers={setup.activeMembers}

@@ -270,7 +270,7 @@ export default function ModeLauncherHubPage({ mode = 'draft', onNavigate }) {
           }
         />
       ) : (
-        <div className="online-page relative isolate min-h-dvh overflow-x-hidden bg-[#070b14] online-auction-page">
+        <div className="online-page relative isolate min-h-dvh overflow-x-clip bg-[#070b14] online-auction-page">
       <AuctionBackdrop />
 
       <div className="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">

@@ -130,7 +130,7 @@ describe('Pokémon Legends — 100% Free Edition + Voluntary Donation (/donate) 
 
     // Mobile responsiveness checks
     expect(html).toContain('min-h-dvh');
-    expect(html).toContain('overflow-x-hidden');
+    expect(html).toContain('overflow-x-clip');
     expect(html).toContain('grid-cols-3 sm:grid-cols-6');
     expect(html).toContain('min-h-[44px]');
     expect(html).toContain('hidden lg:block');

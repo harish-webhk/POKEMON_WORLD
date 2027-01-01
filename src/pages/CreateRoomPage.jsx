@@ -388,7 +388,7 @@ export default function CreateRoomPage({ roomMode = 'draft', onNavigate }) {
     'border-white/10 bg-[#070b14]/55 backdrop-blur-sm text-slate-200 hover:border-cyan-400/40 hover:text-white';
 
   return (
-    <div className="create-room-page relative min-h-dvh pb-28 overflow-x-hidden bg-transparent">
+    <div className="create-room-page relative min-h-dvh pb-28 overflow-x-clip bg-transparent">
       <ArenaHeroBackdrop imageUrl="/images/bg-arena-ensemble.jpg" opacityClass="opacity-[0.06]" />
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-6 space-y-4">

@@ -214,7 +214,7 @@ export default function TrainerCreatorPage({ onNavigate }) {
   };
 
   return (
-    <main className="min-h-dvh overflow-x-hidden bg-transparent text-slate-100 py-5 px-3 sm:px-6">
+    <main className="min-h-dvh overflow-x-clip bg-transparent text-slate-100 py-5 px-3 sm:px-6">
       <div className="max-w-[1440px] mx-auto space-y-4">
         {/* TOP STUDIO HEADER BAR */}
         <header className="pl-glass-card px-4 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-2xl">

@@ -631,7 +631,7 @@ export default function PokemonScalePage({ param = null, onNavigate }) {
   }, [screen, localState, onlineState]);
 
   const wrapWithScaleBackdrop = (content) => (
-    <div className="relative min-h-dvh w-full flex-1 min-w-0 bg-transparent overflow-x-hidden">
+    <div className="relative min-h-dvh w-full flex-1 min-w-0 bg-transparent overflow-x-clip">
       <div className="relative z-10 w-full">{content}</div>
     </div>
   );
@@ -745,7 +745,9 @@ export default function PokemonScalePage({ param = null, onNavigate }) {
                 status={onlineRealtimeStatus}
                 onRetry={() => unsubScaleRef.current?.retry?.()}
               />
-              <AudioControls variant="compact" />
+              <div className="hidden md:block">
+                <AudioControls variant="compact" />
+              </div>
               <button
                 type="button"
                 onClick={() => {
@@ -1000,7 +1002,9 @@ export default function PokemonScalePage({ param = null, onNavigate }) {
           <HowItWorksButton modeId="scale" onNavigate={onNavigate} />
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <AudioControls variant="compact" />
+          <div className="hidden md:block">
+            <AudioControls variant="compact" />
+          </div>
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0d1422]/60 backdrop-blur-md border border-white/15 text-[11px] font-black uppercase tracking-wider text-emerald-300 shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
             <Shield className="w-3.5 h-3.5" />
             {isRegistered ? activeTrainer?.displayName : `Guest Play (${activeTrainer?.displayName || 'Trainer'})`}

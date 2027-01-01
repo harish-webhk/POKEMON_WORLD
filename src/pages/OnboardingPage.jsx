@@ -167,7 +167,7 @@ export default function OnboardingPage({ onNavigate }) {
   };
 
   return (
-    <div className="relative isolate min-h-dvh overflow-x-hidden max-w-3xl mx-auto px-4 sm:px-6 py-10">
+    <div className="relative isolate min-h-dvh overflow-x-clip max-w-3xl mx-auto px-4 sm:px-6 py-10">
       <PokeLabBackdrop />
       <div className="relative z-10 pl-glass-card p-6 sm:p-8 space-y-6">
         <div className="flex items-center justify-between gap-2">

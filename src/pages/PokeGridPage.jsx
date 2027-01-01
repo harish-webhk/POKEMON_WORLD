@@ -1580,9 +1580,9 @@ export default function PokeGridPage({ onNavigate }) {
           aria-label="PokéGrid 3 by 3 Matrix Workspace"
           className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_390px] 2xl:grid-cols-[minmax(0,1fr)_420px] gap-4 lg:gap-5 items-stretch"
         >
-          {/* LEFT: 3×3 Logic Matrix */}
-          <div className="flex flex-col justify-between gap-3">
-            <div className="grid grid-cols-[minmax(76px,112px)_repeat(3,minmax(0,1fr))] sm:grid-cols-[140px_repeat(3,minmax(0,1fr))] gap-2.5 sm:gap-3.5 items-stretch">
+          {/* LEFT: 3×3 Logic Matrix (Fits cleanly inside 360px on mobile with aspect-square cells) */}
+          <div className="flex flex-col justify-between gap-2.5 sm:gap-3 w-full max-w-[360px] sm:max-w-none mx-auto">
+            <div className="grid grid-cols-[54px_repeat(3,minmax(0,1fr))] sm:grid-cols-[140px_repeat(3,minmax(0,1fr))] gap-1.5 sm:gap-3.5 items-stretch">
               {/* Open Top-Left Corner (matches reference architectural framing) */}
               <div className="flex flex-col items-center justify-center text-center px-1">
                 <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">
@@ -1631,7 +1631,7 @@ export default function PokeGridPage({ onNavigate }) {
                         type="button"
                         data-grid-cell={cellIdx}
                         onClick={() => handleCellClick(cellIdx)}
-                        className={`group relative rounded-2xl min-h-[126px] sm:min-h-[154px] p-2.5 sm:p-3 flex flex-col justify-between text-left transition-all overflow-hidden cursor-pointer ${
+                        className={`group relative rounded-xl sm:rounded-2xl aspect-square sm:aspect-auto sm:min-h-[154px] p-1.5 sm:p-3 flex flex-col justify-between text-left transition-all overflow-hidden cursor-pointer ${
                           isShaking ? 'pokegrid-cell-shake !border-rose-500 !bg-rose-950/45' : ''
                         } ${isPopping ? 'pokegrid-cell-pop' : ''} ${
                           isSolved

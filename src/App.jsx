@@ -682,10 +682,12 @@ function ArenaShell() {
           route === 'home'
             ? ''
             : route === 'upgrade'
-              ? 'pt-[calc(3.25rem+env(safe-area-inset-top))] pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:p-0'
-            : ['catch', 'battle', 'arena-3d', 'raid', 'gauntlet'].includes(route)
+              ? 'pt-[calc(3.25rem+env(safe-area-inset-top))] pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:p-0'
+            : route === 'catch'
               ? 'pt-[calc(3rem+env(safe-area-inset-top))] md:pt-0'
-              : 'pt-[calc(3.25rem+env(safe-area-inset-top))] pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pt-0 md:pb-16'
+            : ['battle', 'arena-3d', 'raid', 'gauntlet'].includes(route)
+              ? 'pt-[calc(3rem+env(safe-area-inset-top))] pb-[calc(2rem+env(safe-area-inset-bottom))] md:pt-0 md:pb-0'
+              : 'pt-[calc(3.25rem+env(safe-area-inset-top))] pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pt-0 md:pb-16'
         }`}
       >
       <RouteErrorBoundary routeKey={route} onGoHome={() => navigate('home')}>

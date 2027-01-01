@@ -272,7 +272,7 @@ function LocalAuctionArenaStage({
 
   if (bm.phase === 'preparation' || bm.phase === 'lead_selection') {
     return (
-      <div className="relative isolate min-h-dvh overflow-x-hidden bg-[#070b14]">
+      <div className="relative isolate min-h-dvh overflow-x-clip bg-[#070b14]">
         <AuctionBackdrop />
         <div className="relative z-20 space-y-4">
           {tournamentHeader && (
@@ -315,7 +315,7 @@ function LocalAuctionArenaStage({
   }
 
   return (
-    <div className="relative isolate min-h-dvh overflow-x-hidden bg-[#070b14]">
+    <div className="relative isolate min-h-dvh overflow-x-clip bg-[#070b14]">
       <AuctionBackdrop />
       <div className="relative z-20 space-y-4">
         {tournamentHeader && (

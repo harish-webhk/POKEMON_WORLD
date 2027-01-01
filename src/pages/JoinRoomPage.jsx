@@ -32,7 +32,7 @@ export default function JoinRoomPage({ roomMode = 'draft', onNavigate }) {
   };
 
   return (
-    <div className="min-h-dvh overflow-x-hidden max-w-md mx-auto px-4 sm:px-6 py-10 flex items-center">
+    <div className="min-h-dvh overflow-x-clip max-w-md mx-auto px-4 sm:px-6 py-10 flex items-center">
       <div className="w-full pl-glass-card p-6 sm:p-8 space-y-6">
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">

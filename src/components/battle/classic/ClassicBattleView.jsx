@@ -539,8 +539,8 @@ export default function ClassicBattleView({
       (effectiveViewerSide === 'B' && score.A > score.B));
 
   return (
-    <div className="relative min-h-dvh w-full flex-1 min-w-0 bg-transparent overflow-x-hidden">
-      <div className="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pl-dock-clearance space-y-4">
+    <div className="relative min-h-dvh w-full flex-1 min-w-0 bg-transparent overflow-x-clip">
+      <div className="relative z-10 max-w-7xl mx-auto px-2.5 sm:px-6 py-2.5 sm:py-6 pl-dock-clearance space-y-2.5 sm:space-y-4">
         {roundRobinHeader}
 
         {/* Top Glassmorphic Broadcast Bar */}
@@ -572,7 +572,9 @@ export default function ClassicBattleView({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <AudioControls variant="compact" />
+            <div className="hidden md:block">
+              <AudioControls variant="compact" />
+            </div>
 
             {onWatchFullBattle && (
               <button
@@ -596,41 +598,41 @@ export default function ClassicBattleView({
         </header>
 
         {/* Glassmorphic Scoreboard Strip */}
-        <div className="rounded-2xl bg-[#0d1422]/65 backdrop-blur-md border border-white/15 px-4 py-3 flex flex-wrap items-center justify-between gap-4 shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
-          <div className="flex items-center gap-3 min-w-[140px]">
-            <div className="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-400/60 flex items-center justify-center font-mono-num text-xl font-black text-cyan-200 shadow-[0_0_16px_rgba(34,211,238,0.2)]">
+        <div className="rounded-2xl bg-[#0d1422]/65 backdrop-blur-md border border-white/15 px-2.5 sm:px-4 py-2 sm:py-3 flex items-center justify-between gap-2 sm:gap-4 shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-cyan-500/20 border border-cyan-400/60 flex items-center justify-center font-mono-num text-base sm:text-xl font-black text-cyan-200 shadow-[0_0_16px_rgba(34,211,238,0.2)] shrink-0">
               {score.A}
             </div>
-            <div>
-              <div className="text-[9px] font-black uppercase tracking-[0.2em] text-cyan-300">
-                PLAYER 1 {viewerSide === 'A' ? '· YOU' : ''}
+            <div className="min-w-0">
+              <div className="text-[8px] sm:text-[9px] font-black uppercase tracking-[0.15em] text-cyan-300 truncate">
+                P1 {viewerSide === 'A' ? '· YOU' : ''}
               </div>
-              <div className="text-sm sm:text-base font-extrabold text-white truncate max-w-[150px]">
+              <div className="text-xs sm:text-base font-extrabold text-white truncate max-w-[82px] sm:max-w-[150px]">
                 {nameA}
               </div>
             </div>
           </div>
 
-          <div className="text-center mx-auto">
-            <div className="text-[10px] font-black uppercase tracking-[0.25em] text-slate-300">
-              {isComplete ? 'FINAL SCOREBOARD' : `VS · ROUND ${roundIndex + 1} OF ${matchups.length}`}
+          <div className="text-center shrink-0">
+            <div className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.16em] text-slate-300">
+              {isComplete ? 'FINAL' : `R${roundIndex + 1}/${matchups.length}`}
             </div>
-            <div className="mt-0.5 inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 border border-amber-400/45 px-3 py-0.5 text-xs font-black uppercase tracking-widest text-amber-300">
-              <Sparkles className="w-3 h-3" />
-              {isComplete ? 'BATTLE OVER' : matchup?.role || 'DUEL'}
+            <div className="mt-0.5 inline-flex items-center gap-1 rounded-full bg-amber-400/15 border border-amber-400/45 px-2 sm:px-3 py-0.5 text-[10px] sm:text-xs font-black uppercase tracking-wider text-amber-300">
+              <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+              {isComplete ? 'OVER' : matchup?.role || 'DUEL'}
             </div>
           </div>
 
-          <div className="flex items-center gap-3 min-w-[140px] justify-end text-right">
-            <div>
-              <div className="text-[9px] font-black uppercase tracking-[0.2em] text-violet-300">
-                {isCpuMatch ? 'CPU CHALLENGER' : 'PLAYER 2'} {viewerSide === 'B' ? '· YOU' : ''}
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0 justify-end text-right">
+            <div className="min-w-0">
+              <div className="text-[8px] sm:text-[9px] font-black uppercase tracking-[0.15em] text-violet-300 truncate">
+                {isCpuMatch ? 'CPU' : 'P2'} {viewerSide === 'B' ? '· YOU' : ''}
               </div>
-              <div className="text-sm sm:text-base font-extrabold text-white truncate max-w-[150px]">
+              <div className="text-xs sm:text-base font-extrabold text-white truncate max-w-[82px] sm:max-w-[150px]">
                 {nameB}
               </div>
             </div>
-            <div className="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-400/60 flex items-center justify-center font-mono-num text-xl font-black text-violet-200 shadow-[0_0_16px_rgba(168,85,247,0.2)]">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-violet-500/20 border border-violet-400/60 flex items-center justify-center font-mono-num text-base sm:text-xl font-black text-violet-200 shadow-[0_0_16px_rgba(168,85,247,0.2)] shrink-0">
               {score.B}
             </div>
           </div>

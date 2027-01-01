@@ -431,9 +431,11 @@ export default function FriendsChatPage({
           </div>
         </div>
 
-        {/* Right: Independent Audio Controls + Trainer Status Pill + Unread Bell */}
+        {/* Right: Independent Audio Controls (desktop) + Trainer Status Pill + Unread Bell */}
         <div className="flex items-center gap-2 shrink-0">
-          <AudioControls variant="compact" iconsOnly />
+          <div className="hidden md:block">
+            <AudioControls variant="compact" iconsOnly />
+          </div>
 
           <div className="inline-flex items-center gap-2 bg-[#0d1422]/65 backdrop-blur-md border border-white/15 rounded-full px-2.5 sm:px-3.5 py-1 min-h-[44px] shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
             <img

@@ -1158,12 +1158,12 @@ export default function PokeQuizPage({ roomId: initialRoomId = null, onNavigate 
               </div>
 
               {/* Silhouette Viewport */}
-              <div className="relative h-64 sm:h-72 rounded-2xl bg-[radial-gradient(circle_at_center,rgba(32,230,240,0.22),rgba(13,20,34,0.72)_72%)] border border-white/15 overflow-hidden flex items-center justify-center">
+              <div className="relative h-44 sm:h-72 rounded-2xl bg-[radial-gradient(circle_at_center,rgba(32,230,240,0.22),rgba(13,20,34,0.72)_72%)] border border-white/15 overflow-hidden flex items-center justify-center">
                 <img
                   src={currentRound.target.artworkUrl}
                   alt={roundOutcome ? currentRound.target.displayName : 'Mystery Pokémon silhouette'}
                   draggable={false}
-                  className="w-52 h-52 sm:w-60 sm:h-60 object-contain select-none transition-all duration-500"
+                  className="w-36 h-36 sm:w-60 sm:h-60 object-contain select-none transition-all duration-500"
                   style={{
                     transform: `scale(${silhouetteScale})`,
                     transformOrigin: `${currentRound.zoomOrigin.x}% ${currentRound.zoomOrigin.y}%`,

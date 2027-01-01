@@ -149,7 +149,7 @@ export default function PokemonDetailPage({
     const isConnected = Boolean(configured && !catalogue?.error);
 
     return (
-      <div className="lobby-page relative isolate min-h-dvh overflow-x-hidden bg-[#070b14]">
+      <div className="lobby-page relative isolate min-h-dvh overflow-x-clip bg-[#070b14]">
         <PokedexWorldBackdrop />
 
         <main className="esports-main space-y-6">
@@ -194,7 +194,9 @@ export default function PokemonDetailPage({
                 </span>
 
                 <div className="hidden lg:block">
-                  <AudioControls variant="compact" />
+                  <div className="hidden md:block">
+            <AudioControls variant="compact" />
+          </div>
                 </div>
 
                 <button
@@ -460,7 +462,7 @@ export default function PokemonDetailPage({
   }, [detail]);
 
   return (
-    <div className="details-page relative isolate min-h-dvh overflow-x-hidden bg-[#070b14] text-slate-100">
+    <div className="details-page relative isolate min-h-dvh overflow-x-clip bg-[#070b14] text-slate-100">
       <PokedexWorldBackdrop />
       <div className="w-full min-w-0">
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">
@@ -475,7 +477,9 @@ export default function PokemonDetailPage({
         </div>
 
         <div className="flex items-center gap-2 ml-auto">
-          <AudioControls variant="compact" />
+          <div className="hidden md:block">
+            <AudioControls variant="compact" />
+          </div>
           <button
             type="button"
             onClick={() => {
@@ -597,7 +601,7 @@ export default function PokemonDetailPage({
                   isArtworkFallback={detail.is_artwork_fallback}
                   showFallbackBadge
                   eager
-                  className="relative z-10 w-52 h-52 sm:w-56 sm:h-56 transition-transform duration-200 group-hover:scale-[1.04]"
+                  className="relative z-10 w-36 h-36 sm:w-56 sm:h-56 transition-transform duration-200 group-hover:scale-[1.04]"
                 />
                 <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-lg bg-[#070B13]/85 border border-slate-700/80 group-hover:border-[#20E6F0]/60 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-300 group-hover:text-[#20E6F0] transition-colors">
                   <Maximize2 className="w-3 h-3" />

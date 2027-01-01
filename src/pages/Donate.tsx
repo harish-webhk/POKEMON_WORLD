@@ -320,7 +320,7 @@ export default function DonatePage({
   return (
     <main
       data-testid="donate-page"
-      className="relative min-h-dvh w-full flex-1 min-w-0 bg-transparent text-white overflow-x-hidden flex flex-col justify-between"
+      className="relative min-h-dvh w-full flex-1 min-w-0 bg-transparent text-white overflow-x-clip flex flex-col justify-between"
     >
       {/* Celebration Confetti Toast */}
       {celebrationToast && (

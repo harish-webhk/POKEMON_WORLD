@@ -221,7 +221,7 @@ export default function TrainerMatchupPage({ roomId, onNavigate }) {
 
   if (!roomId) {
     return (
-      <div className="trainer-matchup-page relative isolate min-h-dvh overflow-x-hidden bg-[#070b14]">
+      <div className="trainer-matchup-page relative isolate min-h-dvh overflow-x-clip bg-[#070b14]">
         <PokeDraftBackdrop />
         <div className="relative z-20 max-w-lg mx-auto px-4 sm:px-6 py-12 text-center">
           <div className="rounded-2xl bg-[#0d1422]/80 backdrop-blur-md border border-white/15 p-8 space-y-4">
@@ -241,7 +241,7 @@ export default function TrainerMatchupPage({ roomId, onNavigate }) {
 
   if (setup.loading) {
     return (
-      <div className="trainer-matchup-page relative isolate min-h-dvh overflow-x-hidden bg-[#070b14]">
+      <div className="trainer-matchup-page relative isolate min-h-dvh overflow-x-clip bg-[#070b14]">
         <PokeDraftBackdrop />
         <div className="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-4">
           <div className="h-28 rounded-2xl bg-[#0d1422]/75 backdrop-blur-md border border-white/15 animate-pulse" />
@@ -253,7 +253,7 @@ export default function TrainerMatchupPage({ roomId, onNavigate }) {
 
   if (setup.wasRemoved) {
     return (
-      <div className="trainer-matchup-page relative isolate min-h-dvh overflow-x-hidden bg-[#070b14]">
+      <div className="trainer-matchup-page relative isolate min-h-dvh overflow-x-clip bg-[#070b14]">
         <PokeDraftBackdrop />
         <div className="relative z-20 max-w-lg mx-auto px-4 sm:px-6 py-12 text-center">
           <div className="rounded-2xl bg-[#0d1422]/80 backdrop-blur-md border border-rose-500/35 p-8 space-y-4">
@@ -274,7 +274,7 @@ export default function TrainerMatchupPage({ roomId, onNavigate }) {
 
   if (!room) {
     return (
-      <div className="trainer-matchup-page relative isolate min-h-dvh overflow-x-hidden bg-[#070b14]">
+      <div className="trainer-matchup-page relative isolate min-h-dvh overflow-x-clip bg-[#070b14]">
         <PokeDraftBackdrop />
         <div className="relative z-20 max-w-lg mx-auto px-4 sm:px-6 py-12 text-center">
           <div className="rounded-2xl bg-[#0d1422]/80 backdrop-blur-md border border-white/15 p-8 space-y-4">
@@ -459,7 +459,7 @@ export default function TrainerMatchupPage({ roomId, onNavigate }) {
   const currentDifficulty = (room.cpu_difficulty || 'normal').toLowerCase();
 
   return (
-    <div className="trainer-matchup-page relative isolate min-h-dvh overflow-x-hidden bg-[#070b14]">
+    <div className="trainer-matchup-page relative isolate min-h-dvh overflow-x-clip bg-[#070b14]">
       <PokeDraftBackdrop />
       <div className="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 pl-dock-clearance space-y-6">
         {/* Top Row matching Screen 1 */}

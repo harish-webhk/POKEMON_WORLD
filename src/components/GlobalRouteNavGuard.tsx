@@ -97,11 +97,7 @@ export default function GlobalRouteNavGuard({
   return (
     <div
       data-testid="global-route-nav-guard"
-      className={`fixed right-3 sm:right-4 z-30 items-center gap-2 pointer-events-auto ${
-        needsBack
-          ? 'flex bottom-[calc(4.75rem+env(safe-area-inset-bottom))] min-[1060px]:bottom-[max(1rem,env(safe-area-inset-bottom))]'
-          : 'hidden min-[1060px]:flex bottom-[max(1rem,env(safe-area-inset-bottom))]'
-      }`}
+      className="hidden min-[1060px]:flex fixed right-3 sm:right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 items-center gap-2 pointer-events-auto"
     >
       {needsBack && (
         <BackButton

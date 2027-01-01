@@ -233,7 +233,7 @@ export default function BattlePokemonCard({
               : borderColor,
           boxShadow: glowShadow,
         }}
-        className={`relative overflow-hidden rounded-2xl border-2 bg-[#0d1422]/75 backdrop-blur-md p-4 sm:p-5 space-y-3 transition-opacity ${
+        className={`relative overflow-hidden rounded-xl sm:rounded-2xl border-2 bg-[#0d1422]/75 backdrop-blur-md p-2 sm:p-5 space-y-1.5 sm:space-y-3 transition-opacity h-full flex flex-col justify-between ${
           showShatteredGhost ? 'opacity-45 grayscale-[0.45] brightness-75' : 'opacity-100'
         } ${
           isLoser &&
@@ -286,9 +286,9 @@ export default function BattlePokemonCard({
         )}
 
         {/* Trainer Header & Edge Pill */}
-        <div className="relative z-10 flex items-center justify-between gap-2 text-[10px] font-black uppercase tracking-widest">
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-1 text-[9px] sm:text-[10px] font-black uppercase tracking-wider sm:tracking-widest">
           <span
-            className={`px-2 py-0.5 rounded-md border ${
+            className={`px-1.5 sm:px-2 py-0.5 rounded-md border truncate max-w-[92px] sm:max-w-none ${
               isLeft
                 ? 'bg-sky-500/15 border-sky-400/40 text-sky-200'
                 : 'bg-rose-500/15 border-rose-400/40 text-rose-200'
@@ -297,18 +297,18 @@ export default function BattlePokemonCard({
             {trainerName}
           </span>
           {isRevealed && typeMultiplier > 1 && (
-            <span className="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-200">
-              {typeMultiplier}× Edge
+            <span className="px-1.5 sm:px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-200">
+              {typeMultiplier}×
             </span>
           )}
           {showWinnerCrown && (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black">
-              <Crown className="w-3 h-3" /> Winner
+            <span className="inline-flex items-center gap-0.5 px-1.5 sm:px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black">
+              <Crown className="w-2.5 h-2.5 sm:w-3 sm:h-3" /> Win
             </span>
           )}
           {showShatteredGhost && (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/50 text-rose-200">
-              <ShieldAlert className="w-3 h-3" /> Shattered
+            <span className="inline-flex items-center gap-0.5 px-1.5 sm:px-2 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/50 text-rose-200">
+              <ShieldAlert className="w-2.5 h-2.5 sm:w-3 sm:h-3" /> KO
             </span>
           )}
         </div>
@@ -318,20 +318,20 @@ export default function BattlePokemonCard({
           style={{
             background: `radial-gradient(circle at 50% 55%, ${typeTheme.primary}26 0%, rgba(7,11,21,0.72) 72%)`,
           }}
-          className="relative z-10 mx-auto w-32 h-32 sm:w-40 sm:h-40 rounded-2xl border border-white/15 flex items-center justify-center shadow-inner overflow-hidden backdrop-blur-sm"
+          className="relative z-10 mx-auto w-16 h-16 sm:w-40 sm:h-40 rounded-xl sm:rounded-2xl border border-white/15 flex items-center justify-center shadow-inner overflow-hidden backdrop-blur-sm"
         >
           <PokemonImage
             officialArtworkUrl={artworkUrl}
             frontSpriteUrl={spriteUrl}
             alt={pokemonName}
-            className="w-28 h-28 sm:w-36 sm:h-36 object-contain drop-shadow-[0_14px_22px_rgba(0,0,0,0.75)]"
+            className="w-14 h-14 sm:w-36 sm:h-36 object-contain drop-shadow-[0_14px_22px_rgba(0,0,0,0.75)]"
             eager
           />
         </div>
 
         {/* Name & Types */}
-        <div className="relative z-10 text-center space-y-1">
-          <div className="font-display text-lg sm:text-xl font-black text-white tracking-tight truncate">
+        <div className="relative z-10 text-center space-y-0.5 sm:space-y-1">
+          <div className="font-display text-xs sm:text-xl font-black text-white tracking-tight truncate">
             {pokemonName}
           </div>
           {(pokemon?.primary_type || pokemon?.primaryType) && (
@@ -347,7 +347,7 @@ export default function BattlePokemonCard({
 
         {/* Optional Compact 6-Stat Mini Grid (used in PokéDraft Sim) */}
         {showMiniStats && baseStats && (
-          <div className="relative z-10 grid grid-cols-3 gap-1 text-[9px] font-mono-num">
+          <div className="relative z-10 grid grid-cols-2 sm:grid-cols-3 gap-0.5 sm:gap-1 text-[8px] sm:text-[9px] font-mono-num">
             {[
               { k: 'hp', label: 'HP' },
               { k: 'attack', label: 'ATK' },

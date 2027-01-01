@@ -48,7 +48,7 @@ export default function RegisterPage({ onNavigate }) {
   };
 
   return (
-    <div className="min-h-dvh overflow-x-hidden max-w-md mx-auto px-4 sm:px-6 py-10 flex items-center">
+    <div className="min-h-dvh overflow-x-clip max-w-md mx-auto px-4 sm:px-6 py-10 flex items-center">
       <div className="w-full pl-glass-card p-6 sm:p-8 space-y-6">
         <div className="flex items-center justify-between gap-2">
           <BackButton fallbackRoute="home" onNavigate={onNavigate} />

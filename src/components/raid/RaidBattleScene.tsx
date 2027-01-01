@@ -3192,9 +3192,11 @@ export default function RaidBattleScene({
           )}
         </div>
 
-        {/* Top-Right: Inline AudioControls + FX + 3D Quality + LIVE + Exit */}
+        {/* Top-Right: Inline AudioControls (desktop only) + FX + 3D Quality + LIVE + Exit */}
         <div className="pointer-events-auto flex flex-wrap items-center justify-end gap-1.5">
-          <AudioControls variant="compact" />
+          <div className="hidden md:block">
+            <AudioControls variant="compact" />
+          </div>
           <button
             type="button"
             onClick={onToggleTeammateFx}
@@ -3474,8 +3476,8 @@ export default function RaidBattleScene({
 
           {/* 4 Move Buttons ([1]–[4] + I/J/K/L) + Dodge (Space) + Protect (H) + Bottom-Right Back/Exit */}
           {!hud.spectating && activeMon && raidPhase === 'active' && (
-            <div className="pointer-events-auto w-full flex flex-wrap items-center justify-between gap-2">
-              <div className="flex-1 min-w-[280px] max-w-4xl mx-auto rounded-2xl bg-[#0b1326]/82 backdrop-blur-xl border border-white/15 p-2 grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+            <div className="pointer-events-auto w-full flex flex-wrap items-center justify-between gap-2 pb-[env(safe-area-inset-bottom)]">
+              <div className="flex-1 min-w-0 w-full max-w-4xl mx-auto rounded-2xl bg-[#0b1326]/86 backdrop-blur-xl border border-white/15 p-1.5 sm:p-2 grid grid-cols-2 sm:grid-cols-6 gap-1.5">
                 {activeMon.moves.slice(0, 4).map((mv, idx) => {
                   const cd = hud.myMoveCdPct[idx] || 0;
                   return (

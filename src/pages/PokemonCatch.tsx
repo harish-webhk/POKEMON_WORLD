@@ -1052,7 +1052,7 @@ export default function PokemonCatch({ onNavigate }: PokemonCatchProps) {
       onPointerMove={handleViewfinderPointerMove}
       onPointerUp={handleViewfinderPointerUp}
       onPointerCancel={handleViewfinderPointerUp}
-      className="relative w-full h-[calc(100dvh-3rem-env(safe-area-inset-top))] md:h-dvh bg-[#050912] text-white overflow-hidden select-none touch-none overscroll-contain cursor-grab active:cursor-grabbing"
+      className="relative w-full h-[calc(100dvh-9rem)] min-h-[420px] md:h-dvh bg-[#050912] text-white overflow-hidden select-none touch-none overscroll-contain cursor-grab active:cursor-grabbing"
     >
       {/* LAYER 1: FULL-SCREEN LIVE REAL CAMERA VIEWFINDER (when toggled on) */}
       <video

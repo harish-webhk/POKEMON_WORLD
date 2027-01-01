@@ -453,7 +453,7 @@ export default function Arena3DBattlefield({
   return (
     <div
       data-testid="arena-3d-battlefield"
-      className="relative w-full h-[380px] sm:h-[460px] lg:h-[530px] rounded-3xl overflow-hidden border border-cyan-400/35 bg-[#050a14] shadow-[0_0_40px_rgba(6,182,212,0.18)] select-none"
+      className="relative w-full h-[36dvh] min-h-[210px] sm:h-[460px] lg:h-[530px] rounded-2xl sm:rounded-3xl overflow-hidden border border-cyan-400/35 bg-[#050a14] shadow-[0_0_40px_rgba(6,182,212,0.18)] select-none"
     >
       {/* Live WebGL 3D Stadium Canvas */}
       <div

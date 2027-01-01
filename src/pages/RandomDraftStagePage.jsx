@@ -72,7 +72,7 @@ export default function RandomDraftStagePage({ roomId, typeMatrix = null, onNavi
 
   if (!roomId) {
     return (
-      <div className="draft-arena-page relative isolate min-h-dvh overflow-x-hidden bg-[#070b14]">
+      <div className="draft-arena-page relative isolate min-h-dvh overflow-x-clip bg-[#070b14]">
         <PokeDraftBackdrop />
         <div className="relative z-20 max-w-lg mx-auto px-4 sm:px-6 py-12 text-center">
           <div className="pl-glass-card p-8 space-y-4">
@@ -92,7 +92,7 @@ export default function RandomDraftStagePage({ roomId, typeMatrix = null, onNavi
 
   if (setup.loading || draft.loading) {
     return (
-      <div className="draft-arena-page relative isolate min-h-dvh overflow-x-hidden bg-[#070b14]">
+      <div className="draft-arena-page relative isolate min-h-dvh overflow-x-clip bg-[#070b14]">
         <PokeDraftBackdrop />
         <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-4">
           <div className="h-28 pl-glass-card animate-pulse" />
@@ -104,7 +104,7 @@ export default function RandomDraftStagePage({ roomId, typeMatrix = null, onNavi
 
   if (setup.wasRemoved) {
     return (
-      <div className="draft-arena-page relative isolate min-h-dvh overflow-x-hidden bg-[#070b14]">
+      <div className="draft-arena-page relative isolate min-h-dvh overflow-x-clip bg-[#070b14]">
         <PokeDraftBackdrop />
         <div className="relative z-20 max-w-lg mx-auto px-4 sm:px-6 py-12 text-center">
           <div className="pl-glass-card border-rose-500/35 p-8 space-y-4">
@@ -125,7 +125,7 @@ export default function RandomDraftStagePage({ roomId, typeMatrix = null, onNavi
 
   if (!setup.room) {
     return (
-      <div className="draft-arena-page relative isolate min-h-dvh overflow-x-hidden bg-[#070b14]">
+      <div className="draft-arena-page relative isolate min-h-dvh overflow-x-clip bg-[#070b14]">
         <PokeDraftBackdrop />
         <div className="relative z-20 max-w-lg mx-auto px-4 sm:px-6 py-12 text-center">
           <div className="pl-glass-card p-8 space-y-4">
@@ -146,7 +146,7 @@ export default function RandomDraftStagePage({ roomId, typeMatrix = null, onNavi
   const room = setup.room;
   if (room.status === 'waiting' || !ds) {
     return (
-      <div className="draft-arena-page relative isolate min-h-dvh overflow-x-hidden bg-[#070b14]">
+      <div className="draft-arena-page relative isolate min-h-dvh overflow-x-clip bg-[#070b14]">
         <PokeDraftBackdrop />
         <div className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-6">
           <section className="pl-glass-card p-8 text-center space-y-4 max-w-lg mx-auto mt-10">

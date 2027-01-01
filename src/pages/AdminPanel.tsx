@@ -364,7 +364,7 @@ export default function AdminPanel({
   return (
     <main
       data-testid="creator-admin-panel"
-      className="relative min-h-dvh w-full flex-1 min-w-0 bg-transparent text-white overflow-x-hidden flex flex-col justify-between"
+      className="relative min-h-dvh w-full flex-1 min-w-0 bg-transparent text-white overflow-x-clip flex flex-col justify-between"
     >
       {/* Optimistic Action Toast */}
       {toast && (

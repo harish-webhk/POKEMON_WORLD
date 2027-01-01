@@ -76,6 +76,23 @@ describe('Mobile-First UX Overhaul & Donations System', () => {
     const catchPage = read('src/pages/PokemonCatch.tsx');
     const camCtrl = read('src/three/arena3d/Arena3DCameraController.js');
     expect(catchPage).toContain('touch-none overscroll-contain');
+    expect(catchPage).toContain('h-[calc(100dvh-9rem)]');
     expect(camCtrl).toContain('aspect < 1');
+  });
+
+  it('merges mobile header audio into one icon-dropdown, hides floating mobile back buttons, and compacts Clash, Grid, and Arena 3D', () => {
+    const topBar = read('src/components/MobileTopBar.tsx');
+    const navGuard = read('src/components/GlobalRouteNavGuard.tsx');
+    const clash = read('src/components/battle/clash/CardClashArena.jsx');
+    const grid = read('src/pages/PokeGridPage.jsx');
+    const arena3d = read('src/components/arena3d/Arena3DBattlefield.jsx');
+
+    expect(topBar).toContain('variant="icon-dropdown"');
+    expect(topBar).toContain('mobile-top-back-btn');
+    expect(navGuard).toContain('hidden min-[1060px]:flex');
+    expect(clash).toContain('grid-cols-2');
+    expect(grid).toContain('max-w-[360px]');
+    expect(grid).toContain('aspect-square');
+    expect(arena3d).toContain('h-[36dvh]');
   });
 });

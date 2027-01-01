@@ -951,7 +951,7 @@ export default function PokemonArena2DPage({
   );
 
   const subScreenAudioBar = (
-    <div className="fixed top-[max(0.75rem,env(safe-area-inset-top))] right-3 sm:right-4 z-[66] pointer-events-auto">
+    <div className="hidden md:block fixed top-[max(0.75rem,env(safe-area-inset-top))] right-3 sm:right-4 z-[66] pointer-events-auto">
       <AudioControls variant="compact" />
     </div>
   );
@@ -1330,7 +1330,7 @@ export default function PokemonArena2DPage({
 
   // ARENA 3D FUTURISTIC HOLOGRAPHIC MAIN MENU
   return (
-    <div className="relative isolate min-h-dvh overflow-x-hidden bg-[#070b14] text-slate-100">
+    <div className="relative isolate min-h-dvh overflow-x-clip bg-[#070b14] text-slate-100">
       <Arena3DHubBackdrop />
 
       {/* Top Category Pill & Control Bar */}
@@ -1350,7 +1350,9 @@ export default function PokemonArena2DPage({
           />
 
           <div className="flex flex-wrap items-center gap-2">
-            <AudioControls variant="compact" />
+            <div className="hidden md:block">
+              <AudioControls variant="compact" />
+            </div>
 
             <HowItWorksButton modeId="arena2d" onNavigate={onNavigate} />
 
