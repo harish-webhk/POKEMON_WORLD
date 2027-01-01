@@ -81,6 +81,12 @@ import { prefersReducedMotionSafe } from '../battle/animations/typeEffectConfig.
 import Arena3DBattlefield from '../arena3d/Arena3DBattlefield.jsx';
 import Arena2DKeyboardGuide from './Arena2DKeyboardGuide.jsx';
 import {
+  MobileAnalogJoystick,
+  MobileAttacksStatusStrip,
+  MobileDiamondGamepad,
+  MobileRotatePromptOverlay,
+} from '../battle/MobileLandscapeBattleOverlay.tsx';
+import {
   ARENA_3D_QUALITY_PRESETS,
   loadArena3DSettings,
   saveArena3DSettings,
@@ -992,13 +998,24 @@ export default function Arena2DLiveBattle({
   const hpPctA = activeA ? Math.round((activeA.currentHp / Math.max(1, activeA.maxHp)) * 100) : 0;
   const hpPctB = activeB ? Math.round((activeB.currentHp / Math.max(1, activeB.maxHp)) * 100) : 0;
   const isFinisherActive = Boolean(finisherState && finisherState.phase !== 'none' && !finisherState.completed);
+  const gamepadMoves = (myUnit?.moves || []).slice(0, 4).map((mv) => ({
+    id: mv.id,
+    name: mv.display_name,
+    type: mv.type_name || 'normal',
+    power: mv.power || null,
+    pp: mv.pp ?? null,
+    cooldownSec: (mv.cooldownRemainingMs || 0) / 1000,
+    disabled: (mv.pp ?? 0) <= 0 || countdownStep >= 0 || state.paused,
+  }));
 
   return (
     <div
       ref={containerRef}
       data-testid="arena-3d-live-battle"
-      className="arena3d-live-root min-h-dvh w-full max-w-[1440px] mx-auto px-2 sm:px-4 pt-2 sm:py-3 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-2.5 bg-transparent overflow-x-clip"
+      className="arena3d-live-root min-h-dvh w-full max-w-[1440px] mx-auto px-2 sm:px-4 pt-2 sm:py-3 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-2 sm:space-y-2.5 bg-[#080d16]/40 overflow-x-clip"
     >
+      {/* Mobile Portrait Auto-Rotate Prompt Overlay */}
+      <MobileRotatePromptOverlay />
       {/* TOP HUD (Frosted Glassmorphism • Softly fades during KO finisher while AudioControls stay accessible) */}
       <div
         className={`arena3d-live-top-hud grid grid-cols-1 lg:grid-cols-12 gap-2 items-center rounded-2xl bg-[#0d1422]/75 backdrop-blur-md border border-white/15 px-3 py-2 shadow-xl transition-opacity duration-300 ${
@@ -1066,7 +1083,7 @@ export default function Arena2DLiveBattle({
             <Clock className="w-3.5 h-3.5" />
             {formatDuration(Math.floor(state.elapsedMs / 1000))}
           </span>
-          <span className={`hide-mobile-landscape px-2 py-1 rounded-lg border text-[10px] font-black uppercase ${state.environment.badgeClass}`}>
+          <span className={`hidden md:inline-flex hide-mobile-landscape px-2 py-1 rounded-lg border text-[10px] font-black uppercase ${state.environment.badgeClass}`}>
             {state.environment.shortLabel}
           </span>
           <button
@@ -1085,7 +1102,7 @@ export default function Arena2DLiveBattle({
               const nextQ = order[(idx + 1) % order.length];
               saveArena3DSettings({ quality: nextQ });
             }}
-            className="hide-mobile-landscape px-2 py-1 rounded-lg bg-slate-950 border border-cyan-500/40 text-[10px] font-black text-cyan-200 hover:border-cyan-300 cursor-pointer"
+            className="hidden md:inline-flex hide-mobile-landscape px-2 py-1 rounded-lg bg-slate-950 border border-cyan-500/40 text-[10px] font-black text-cyan-200 hover:border-cyan-300 cursor-pointer"
             title="Cycle 3D Graphics Quality (Low / Medium / High / Ultra)"
           >
             3D: {ARENA_3D_QUALITY_PRESETS[arena3dSettings.quality]?.shortLabel || 'MED'}
@@ -1138,7 +1155,7 @@ export default function Arena2DLiveBattle({
             label="Back"
             ariaLabel="Pause and confirm going back"
             onClick={() => requestSafeLeave('back')}
-            className="hide-mobile-landscape px-2.5 py-1 text-[11px] rounded-lg"
+            className="hidden md:inline-flex hide-mobile-landscape px-2.5 py-1 text-[11px] rounded-lg"
           />
           <button
             type="button"
@@ -1368,11 +1385,52 @@ export default function Arena2DLiveBattle({
             </div>
           </div>
         )}
+        {/* MOBILE LANDSCAPE ON-SCREEN ANALOG JOYSTICK (LEFT) + DIAMOND GAMEPAD (RIGHT) */}
+        {!isFinisherActive && countdownStep < 0 && !state.paused && (
+          <div className="battle-landscape-only pointer-events-none absolute inset-x-3 bottom-2 z-30 items-end justify-between">
+            <div className="pointer-events-auto">
+              <MobileAnalogJoystick
+                disabled={countdownStep >= 0 || state.paused}
+                onMove={(dir) => {
+                  dpadDirRef.current = dir;
+                }}
+              />
+            </div>
+            <div className="pointer-events-auto">
+              <MobileDiamondGamepad
+                moves={gamepadMoves}
+                disabled={countdownStep >= 0 || state.paused}
+                protectCooldownSec={(myUnit?.protectCooldownMs || 0) / 1000}
+                onAttack={(moveIndex) => handleLocalBattleAction({ type: 'attack', moveIndex })}
+                onProtect={() => handleLocalBattleAction({ type: 'protect' })}
+                onDodge={() => {
+                  if (!myUnit || countdownStep >= 0 || state.paused) return;
+                  const dir = dpadDirRef.current.x !== 0 || dpadDirRef.current.y !== 0
+                    ? dpadDirRef.current
+                    : { x: 0, y: -1 };
+                  stepArena2DBattle(
+                    state,
+                    140,
+                    controlledSide === 'A'
+                      ? { moveA: { x: dir.x * 2, y: dir.y * 2 } }
+                      : { moveB: { x: dir.x * 2, y: dir.y * 2 } }
+                  );
+                  setRenderTick((t) => (t + 1) % 100000);
+                }}
+              />
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* BOTTOM HUD: SKILL HOTBAR (SEPARATE FROM SWITCHING!) + TOUCH D-PAD + SWITCH BAR */}
+      {/* MOBILE LANDSCAPE THIN CURRENT ATTACKS STATUS STRIP */}
+      <div className="battle-landscape-only w-full shrink-0">
+        <MobileAttacksStatusStrip moves={gamepadMoves} />
+      </div>
+
+      {/* BOTTOM HUD: SKILL HOTBAR (Desktop + Portrait fallback; replaced by Analog+Diamond in Mobile Landscape) */}
       <div
-        className={`arena3d-live-bottom-hud rounded-2xl bg-[#0d1422]/75 backdrop-blur-md border border-white/15 p-3 space-y-2 shadow-xl transition-opacity duration-300 ${
+        className={`hide-mobile-landscape arena3d-live-bottom-hud rounded-2xl bg-[#0d1422]/75 backdrop-blur-md border border-white/15 p-3 space-y-2 shadow-xl transition-opacity duration-300 ${
           isFinisherActive ? 'opacity-20 pointer-events-none' : 'opacity-100'
         }`}
       >

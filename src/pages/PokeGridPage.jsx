@@ -1366,41 +1366,41 @@ export default function PokeGridPage({ onNavigate }) {
               </div>
             </div>
 
-            {/* 3. Rarity Score */}
-            <div className="rounded-xl bg-[#0d1422]/60 backdrop-blur-md border border-white/15 px-3 py-2 flex flex-col items-center justify-center min-w-[108px] shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
-              <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
-                Rarity Score:
-              </span>
-              <div className="font-mono-num text-base sm:text-lg font-black text-amber-300 leading-tight mt-0.5 inline-flex items-center gap-1">
-                <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300" />
-                <span>{rarityScore}</span>
+            {/* 3-5. Rarity Score + Daily Streak + Next Daily UTC (Single 3-col row on mobile) */}
+            <div className="col-span-2 sm:col-span-2 lg:col-span-3 grid grid-cols-3 gap-1.5 sm:gap-2">
+              <div className="rounded-xl bg-slate-900/60 backdrop-blur-md border border-white/15 p-2 flex flex-col items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.4)]">
+                <span className="text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                  Rarity
+                </span>
+                <div className="font-mono-num text-sm sm:text-lg font-black text-amber-300 leading-tight mt-0.5 inline-flex items-center gap-1">
+                  <Star className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-amber-300 text-amber-300 shrink-0" />
+                  <span>{rarityScore}</span>
+                </div>
+                <span className="hidden sm:inline text-[9px] text-slate-500 font-semibold leading-none mt-0.5">
+                  lower = rarer
+                </span>
               </div>
-              <span className="text-[9px] text-slate-500 font-semibold leading-none mt-0.5">
-                lower = rarer
-              </span>
-            </div>
 
-            {/* 4. Daily Streak */}
-            <div className="rounded-xl bg-[#0d1422]/60 backdrop-blur-md border border-white/15 px-3 py-2 flex flex-col items-center justify-center min-w-[96px] shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
-              <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
-                Daily Streak:
-              </span>
-              <div className="font-mono-num text-base sm:text-lg font-black text-orange-300 leading-tight mt-0.5 inline-flex items-center gap-1">
-                <span>{stats.currentStreak}</span>
-                <Flame className="w-4 h-4 fill-orange-400 text-orange-400 drop-shadow-[0_0_8px_rgba(251,146,60,0.65)]" />
+              <div className="rounded-xl bg-slate-900/60 backdrop-blur-md border border-white/15 p-2 flex flex-col items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.4)]">
+                <span className="text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                  Streak
+                </span>
+                <div className="font-mono-num text-sm sm:text-lg font-black text-orange-300 leading-tight mt-0.5 inline-flex items-center gap-1">
+                  <span>{stats.currentStreak}</span>
+                  <Flame className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-orange-400 text-orange-400 shrink-0" />
+                </div>
+                <span className="text-[8px] sm:text-[9px] text-slate-500 font-semibold leading-none mt-0.5">
+                  Best {stats.bestStreak}
+                </span>
               </div>
-              <span className="text-[9px] text-slate-500 font-semibold leading-none mt-0.5">
-                Best {stats.bestStreak}
-              </span>
-            </div>
 
-            {/* 5. Next Daily UTC */}
-            <div className="col-span-2 sm:col-span-2 lg:col-span-1 rounded-xl bg-[#0d1422]/60 backdrop-blur-md border border-white/15 px-3 py-2 flex flex-col items-center justify-center min-w-[116px] shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
-              <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
-                Next Daily UTC:
-              </span>
-              <div className="font-mono-num text-base sm:text-lg font-black text-cyan-200 leading-tight mt-1">
-                {formatCountdownMs(countdownMs)}
+              <div className="rounded-xl bg-slate-900/60 backdrop-blur-md border border-white/15 p-2 flex flex-col items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.4)]">
+                <span className="text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                  Next UTC
+                </span>
+                <div className="font-mono-num text-xs sm:text-lg font-black text-cyan-200 leading-tight mt-1">
+                  {formatCountdownMs(countdownMs)}
+                </div>
               </div>
             </div>
           </div>
@@ -1673,7 +1673,7 @@ export default function PokeGridPage({ onNavigate }) {
                               <img
                                 src={getPokemonArtworkUrl(cell.pokemon)}
                                 alt={cell.pokemon.display_name}
-                                className="w-16 h-16 sm:w-24 sm:h-24 object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover:scale-105"
+                                className="w-11 h-11 sm:w-24 sm:h-24 object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover:scale-105"
                               />
                             </div>
 
@@ -1717,21 +1717,22 @@ export default function PokeGridPage({ onNavigate }) {
                             </span>
                           </div>
                         ) : (
-                          <div className="flex-1 w-full flex flex-col items-center justify-center text-center gap-1.5 px-1">
+                          <div className="flex-1 w-full min-w-0 flex flex-col items-center justify-center text-center gap-1 sm:gap-1.5 px-0.5 sm:px-1">
                             <div
-                              className={`w-10 h-10 rounded-full border-2 flex items-center justify-center transition-all ${
+                              className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 flex items-center justify-center transition-all shrink-0 ${
                                 isSelected
                                   ? 'border-cyan-300 bg-cyan-400/20 text-cyan-200 shadow-[0_0_20px_rgba(34,211,238,0.5)] scale-105'
                                   : 'border-slate-500/70 bg-slate-900/70 text-slate-300 group-hover:border-cyan-400 group-hover:text-cyan-200'
                               }`}
                             >
-                              <Plus className="w-5 h-5 stroke-[2.5]" />
+                              <Plus className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" />
                             </div>
-                            <div className="font-display text-[11px] sm:text-xs font-black uppercase tracking-wider text-white mt-0.5">
-                              SELECT POKÉMON
+                            <div className="font-display text-[9px] sm:text-xs font-black uppercase tracking-wider text-white leading-tight truncate w-full">
+                              <span className="sm:hidden">PICK</span>
+                              <span className="hidden sm:inline">SELECT POKÉMON</span>
                             </div>
                             <div
-                              className={`text-[10px] sm:text-[11px] leading-tight line-clamp-2 ${
+                              className={`text-[9px] sm:text-[11px] leading-tight truncate w-full ${
                                 isSelected ? 'text-cyan-200 font-semibold' : 'text-slate-400'
                               }`}
                             >

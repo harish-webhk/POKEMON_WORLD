@@ -21,6 +21,12 @@ import {
   Zap,
 } from 'lucide-react';
 import AudioControls from '../AudioControls.tsx';
+import {
+  MobileAnalogJoystick,
+  MobileAttacksStatusStrip,
+  MobileDiamondGamepad,
+  MobileRotatePromptOverlay,
+} from '../battle/MobileLandscapeBattleOverlay.tsx';
 import FinisherCinematicOverlay from '../FinisherCinematicOverlay.tsx';
 import {
   enterBattleMode,
@@ -3258,9 +3264,9 @@ export default function RaidBattleScene({
         </div>
       )}
 
-      {/* Boss Telegraph Warning Banner */}
+      {/* Boss Telegraph Warning Banner (Clear below Top Utility Row on mobile!) */}
       {hud.activeBanner && !finisherState && (
-        <div className="pointer-events-none absolute top-28 sm:top-24 inset-x-0 z-20 flex justify-center px-4">
+        <div className="pointer-events-none absolute top-36 sm:top-24 inset-x-0 z-20 flex justify-center px-4">
           <div className="px-4 py-1.5 rounded-full bg-rose-950/85 border border-rose-400/75 text-rose-100 font-display text-xs sm:text-sm font-black uppercase tracking-wider shadow-[0_0_24px_rgba(244,63,94,0.45)] flex items-center gap-2">
             <Flame className="w-4 h-4 text-amber-300" />
             {hud.activeBanner}
@@ -3476,7 +3482,7 @@ export default function RaidBattleScene({
 
           {/* 4 Move Buttons ([1]–[4] + I/J/K/L) + Dodge (Space) + Protect (H) + Bottom-Right Back/Exit */}
           {!hud.spectating && activeMon && raidPhase === 'active' && (
-            <div className="pointer-events-auto w-full flex flex-wrap items-center justify-between gap-2 pb-[env(safe-area-inset-bottom)]">
+            <div className="hide-mobile-landscape pointer-events-auto w-full flex flex-wrap items-center justify-between gap-2 pb-[env(safe-area-inset-bottom)]">
               <div className="flex-1 min-w-0 w-full max-w-4xl mx-auto rounded-2xl bg-[#0b1326]/86 backdrop-blur-xl border border-white/15 p-1.5 sm:p-2 grid grid-cols-2 sm:grid-cols-6 gap-1.5">
                 {activeMon.moves.slice(0, 4).map((mv, idx) => {
                   const cd = hud.myMoveCdPct[idx] || 0;
@@ -3563,6 +3569,55 @@ export default function RaidBattleScene({
               </div>
             </div>
           )}
+
+          {/* Mobile Landscape Analog Joystick (Left) + Diamond Gamepad (Right) + Attacks Strip */}
+          {!hud.spectating && activeMon && raidPhase === 'active' && !finisherState && (
+            <div className="battle-landscape-only flex-col w-full gap-1 pointer-events-none">
+              <div className="w-full flex items-end justify-between px-2">
+                <div className="pointer-events-auto">
+                  <MobileAnalogJoystick
+                    onMove={(dir) => {
+                      const active = Math.abs(dir.x) > 0.01 || Math.abs(dir.y) > 0.01;
+                      joystickRef.current.active = active;
+                      joystickRef.current.dx = dir.x;
+                      joystickRef.current.dz = dir.y;
+                    }}
+                  />
+                </div>
+                <div className="pointer-events-auto">
+                  <MobileDiamondGamepad
+                    moves={activeMon.moves.slice(0, 4).map((mv, idx) => ({
+                      id: mv.id ?? idx,
+                      name: mv.display_name,
+                      type: mv.type_name || 'normal',
+                      power: mv.power || null,
+                      pp: null,
+                      cooldownSec: (hud.myMoveCdPct[idx] || 0) > 0 ? 1 : 0,
+                      disabled: (hud.myMoveCdPct[idx] || 0) > 0,
+                    }))}
+                    protectCooldownSec={hud.protectCdPct > 0 ? 1 : 0}
+                    dodgeCooldownSec={hud.dodgeCdPct > 0 ? 1 : 0}
+                    onAttack={(idx) => castMove(idx as 0 | 1 | 2 | 3)}
+                    onProtect={triggerProtect}
+                    onDodge={triggerDodge}
+                  />
+                </div>
+              </div>
+              <div className="pointer-events-auto w-full">
+                <MobileAttacksStatusStrip
+                  moves={activeMon.moves.slice(0, 4).map((mv, idx) => ({
+                    id: mv.id ?? idx,
+                    name: mv.display_name,
+                    type: mv.type_name || 'normal',
+                    power: mv.power || null,
+                  }))}
+                />
+              </div>
+            </div>
+          )}
+
+          {/* Mobile Portrait Auto-Rotate Prompt */}
+          <MobileRotatePromptOverlay />
         </div>
       )}
 

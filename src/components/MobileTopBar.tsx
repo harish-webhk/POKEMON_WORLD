@@ -56,7 +56,7 @@ export default function MobileTopBar({
   const navHistory = useNavigationHistory();
   const isHome = route === 'home';
   const isTightHud = TIGHT_HUD_ROUTES.has(route);
-  const hideInBattleLandscape = route === 'battle' || route === 'arena-3d';
+  const hideInBattleLandscape = route === 'battle' || route === 'arena-3d' || route === 'raid';
   const title = ROUTE_TITLES[route] || 'PokéDropIn';
 
   const handleBack = () => {
