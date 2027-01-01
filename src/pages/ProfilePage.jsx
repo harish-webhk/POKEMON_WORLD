@@ -37,7 +37,6 @@ import AchievementMedal, {
 } from '../components/achievements/AchievementMedal.tsx';
 import PublicActiveSquadCard from '../components/squad/PublicActiveSquadCard.jsx';
 import SquadVsSquadModal from '../components/squad/SquadVsSquadModal.jsx';
-import DraftHistoryPanel from '../components/draft/DraftHistoryPanel.jsx';
 import PokeTradingCard from '../components/pokepacks/PokeTradingCard.jsx';
 import { fetchTrainerGymBadges } from '../services/gauntletService.js';
 import { fetchProfileFeaturedCard } from '../services/pokepacksService.js';
@@ -81,7 +80,6 @@ export default function ProfilePage({ onNavigate }) {
   const trainerCharacter = useTrainerCharacter();
   const outfitSummary = summarizeTrainerOutfit(trainerCharacter.config);
   const [squadBattleOpen, setSquadBattleOpen] = useState(false);
-  const [showDraftHistory, setShowDraftHistory] = useState(false);
   const [stats, setStats] = useState(null);
   const [statsLoading, setStatsLoading] = useState(true);
   const [importingGuest, setImportingGuest] = useState(false);
@@ -326,15 +324,6 @@ export default function ProfilePage({ onNavigate }) {
                       Play PokéDraft vs CPU
                     </button>
 
-                    <button
-                      type="button"
-                      data-testid="profile-draft-history-toggle"
-                      onClick={() => setShowDraftHistory((prev) => !prev)}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/50 text-amber-200 font-black text-xs uppercase tracking-wider transition-colors cursor-pointer"
-                    >
-                      <History className="w-3.5 h-3.5 shrink-0" />
-                      <span>Draft History</span>
-                    </button>
                   </div>
 
                   <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
@@ -365,25 +354,6 @@ export default function ProfilePage({ onNavigate }) {
               {renderShowcaseSection(true)}
             </div>
           </div>
-
-          {showDraftHistory && (
-            <section className="rounded-2xl bg-[#0C121E]/92 border border-amber-400/35 p-3.5 sm:p-5 space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="font-display text-sm sm:text-base font-black uppercase tracking-wider text-white inline-flex items-center gap-2">
-                  <History className="w-4 h-4 text-amber-300" />
-                  Draft History
-                </h2>
-                <button
-                  type="button"
-                  onClick={() => setShowDraftHistory(false)}
-                  className="text-xs font-bold text-slate-400 hover:text-white cursor-pointer"
-                >
-                  Hide
-                </button>
-              </div>
-              <DraftHistoryPanel onNavigate={onNavigate} />
-            </section>
-          )}
 
           {savedMessage && (
             <div className="rounded-xl bg-emerald-500/12 border border-emerald-500/35 px-4 py-3 text-xs font-semibold text-emerald-200 flex items-center gap-2">
@@ -733,15 +703,6 @@ export default function ProfilePage({ onNavigate }) {
                     <span className="truncate">Join Code</span>
                   </button>
 
-                  <button
-                    type="button"
-                    data-testid="profile-draft-history-toggle"
-                    onClick={() => setShowDraftHistory((prev) => !prev)}
-                    className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/50 text-amber-200 font-black text-[11px] sm:text-xs uppercase tracking-wider transition-colors cursor-pointer"
-                  >
-                    <History className="w-3.5 h-3.5 shrink-0" />
-                    <span>Draft History</span>
-                  </button>
                 </div>
 
                 {stats?.active_room_id && (
@@ -766,25 +727,6 @@ export default function ProfilePage({ onNavigate }) {
             {renderShowcaseSection(true)}
           </div>
         </div>
-
-        {showDraftHistory && (
-          <section className="rounded-2xl bg-[#0C121E]/92 border border-amber-400/35 p-3.5 sm:p-5 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="font-display text-sm sm:text-base font-black uppercase tracking-wider text-white inline-flex items-center gap-2">
-                <History className="w-4 h-4 text-amber-300" />
-                Draft History
-              </h2>
-              <button
-                type="button"
-                onClick={() => setShowDraftHistory(false)}
-                className="text-xs font-bold text-slate-400 hover:text-white cursor-pointer"
-              >
-                Hide
-              </button>
-            </div>
-            <DraftHistoryPanel onNavigate={onNavigate} />
-          </section>
-        )}
 
         {pendingGuestMigration && (
           <div className="rounded-xl bg-cyan-500/12 border border-cyan-400/35 px-4 py-3 text-xs text-cyan-100 flex flex-wrap items-center justify-between gap-2">

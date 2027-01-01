@@ -1213,31 +1213,6 @@ export default function GameHomePage({ onNavigate }) {
           ))}
         </section>
 
-        {/* Mobile Inline Draft History Section (100% scrollable above bottom nav) */}
-        <section
-          aria-label="Recent Draft History"
-          data-testid="home-mobile-draft-history"
-          className="md:hidden rounded-2xl bg-[#0d1422]/72 backdrop-blur-md border border-amber-400/30 p-3.5 space-y-3 shadow-[0_8px_28px_rgba(0,0,0,0.45)]"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-2">
-              <History className="w-4 h-4 text-amber-300" />
-              <h2 className="font-display text-xs font-black uppercase tracking-[0.16em] text-white">
-                Draft History
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={openHistoryModal}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/45 text-[10px] font-black uppercase tracking-wider text-amber-200 cursor-pointer"
-            >
-              <span>View All</span>
-              <ChevronRight className="w-3 h-3" />
-            </button>
-          </div>
-          <DraftHistoryPanel onNavigate={launch} compact />
-        </section>
-
         {/* Unofficial Fan-Project Legal Disclaimer & Legal Links (clear above desktop dock & mobile nav) */}
         <div className="w-full max-w-[1680px] mx-auto pt-3 pb-4 border-t border-white/10 space-y-1.5 text-center">
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] font-semibold text-slate-300">

@@ -26,7 +26,6 @@ import {
 } from 'lucide-react';
 import AudioControls from '../components/AudioControls.tsx';
 import BackButton from '../components/BackButton.jsx';
-import DraftHistoryPanel from '../components/draft/DraftHistoryPanel.jsx';
 import HubSettingsCompanionModal from '../components/home/HubSettingsCompanionModal.tsx';
 import {
   getSavedCompanionSettings,
@@ -77,7 +76,6 @@ const LEADERBOARD_TABS = [
   { id: 'win_rate', label: 'Rate' },
   { id: 'gauntlet', label: 'Gauntlet' },
   { id: 'pokequiz', label: 'Quiz' },
-  { id: 'draft_history', label: 'Draft History' },
 ];
 
 const COMMUNITY_BADGE_SHOWCASE = [
@@ -345,10 +343,6 @@ export default function CommunityHubPage({ onNavigate }) {
   }, [isRegistered, user?.id]);
 
   const loadLeaderboard = useCallback(async (category) => {
-    if (category === 'draft_history') {
-      setLeaderboardLoading(false);
-      return;
-    }
     setLeaderboardLoading(true);
     try {
       const res =
@@ -1392,9 +1386,7 @@ export default function CommunityHubPage({ onNavigate }) {
                   ))}
                 </div>
 
-                {leaderboardTab === 'draft_history' ? (
-                  <DraftHistoryPanel onNavigate={onNavigate} compact maxItems={12} />
-                ) : leaderboardLoading ? (
+                {leaderboardLoading ? (
                   <div className="flex items-center justify-center gap-2 py-6 text-xs text-slate-300">
                     <Loader2 className="w-4 h-4 animate-spin text-amber-300" />
                     <span>Loading rankings...</span>

@@ -48,19 +48,19 @@ describe('Mobile-First UX Overhaul & Donations System', () => {
     expect(nav).toContain("'gauntlet'");
   });
 
-  it('fixes Home scroll cutoff and wires DraftHistoryPanel across Home, Profile, PokéDraft, and Community', () => {
+  it('fixes Home scroll cutoff and keeps Draft History solely inside the dedicated Draft History mode', () => {
     const home = read('src/pages/GameHomePage.jsx');
     const profile = read('src/pages/ProfilePage.jsx');
     const draft = read('src/components/draft/PokeDraftLanding.jsx');
     const community = read('src/pages/CommunityHubPage.jsx');
 
     expect(home).toContain('min-h-dvh md:h-dvh md:overflow-hidden');
-    expect(home).toContain('DraftHistoryPanel');
+    expect(home).not.toContain('home-mobile-draft-history');
     expect(home).toContain('openDonateSupportModal');
-    expect(profile).toContain('DraftHistoryPanel');
-    expect(draft).toContain('DraftHistoryPanel');
-    expect(community).toContain("id: 'draft_history'");
-    expect(community).toContain('DraftHistoryPanel');
+    expect(profile).not.toContain('DraftHistoryPanel');
+    expect(draft).not.toContain('DraftHistoryPanel');
+    expect(community).not.toContain("id: 'draft_history'");
+    expect(community).not.toContain('DraftHistoryPanel');
   });
 
   it('uses compact 2-column grids and mobile bottom sheets on Pokédex and My Pokémon', () => {
