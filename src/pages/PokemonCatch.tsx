@@ -8,11 +8,14 @@ import {
   ChevronRight,
   Coins,
   Compass,
+  Footprints,
   Glasses,
+  Radar,
   RefreshCw,
   RotateCcw,
   Sparkles,
   Target,
+  X,
   Zap,
 } from 'lucide-react';
 import HowItWorksButton from '../components/tutorials/HowItWorksButton.jsx';
@@ -105,6 +108,7 @@ export default function PokemonCatch({ onNavigate }: PokemonCatchProps) {
   const [hubInitialTab, setHubInitialTab] = useState<'destinations' | 'missions' | 'journal' | 'pokedex'>('destinations');
   const [busyDestinationId, setBusyDestinationId] = useState<string | null>(null);
   const [bagOpen, setBagOpen] = useState(false);
+  const [mobileRadarOpen, setMobileRadarOpen] = useState(false);
   const [rareBanner, setRareBanner] = useState<any | null>(null);
   const announcedRareRef = useRef<Set<string>>(new Set());
 
@@ -1169,12 +1173,16 @@ export default function PokemonCatch({ onNavigate }: PokemonCatchProps) {
           <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
-              onClick={() => refreshSpawnsAt(coords.lat, coords.lng, true)}
-              aria-label="Find new wild Pokémon"
+              data-testid="mobile-catch-radar-btn"
+              onClick={() => {
+                playSfx('sfx-ui-select');
+                setMobileRadarOpen(true);
+              }}
+              aria-label="Open Nearby AR Radar"
               className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/55 text-[11px] font-black text-cyan-100 active:scale-95 cursor-pointer"
             >
-              <RefreshCw className="w-3.5 h-3.5" />
-              <span>Next</span>
+              <Radar className="w-3.5 h-3.5 text-cyan-300" />
+              <span>Nearby ({nearbySpawns.length})</span>
             </button>
             <button
               type="button"
@@ -1500,7 +1508,22 @@ export default function PokemonCatch({ onNavigate }: PokemonCatchProps) {
                       : 'DRAG & THROW · SPIN FOR CURVEBALL'}
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3 sm:gap-4">
+              {/* Mobile Walk +35m button (Left of Poké Ball, thumb-reachable) */}
+              <button
+                type="button"
+                data-testid="mobile-catch-walk-btn"
+                disabled={phase !== 'aiming'}
+                onClick={() => {
+                  playSfx('sfx-ui-select');
+                  handleSimulateWalk();
+                }}
+                className="md:hidden inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-950/88 border border-emerald-400/55 text-[11px] font-black text-emerald-200 shadow-lg active:scale-95 cursor-pointer disabled:opacity-45"
+              >
+                <Footprints className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
+                <span>Walk +35m</span>
+              </button>
+
               <button
                 type="button"
                 disabled={phase !== 'aiming'}
@@ -1585,6 +1608,21 @@ export default function PokemonCatch({ onNavigate }: PokemonCatchProps) {
                   Next Ball
                 </span>
               </button>
+
+              {/* Mobile Rescan button (Right of Poké Ball, thumb-reachable) */}
+              <button
+                type="button"
+                data-testid="mobile-catch-rescan-btn"
+                disabled={phase !== 'aiming'}
+                onClick={() => {
+                  playSfx('sfx-ui-select');
+                  refreshSpawnsAt(coords.lat, coords.lng, true);
+                }}
+                className="md:hidden inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-950/88 border border-cyan-400/55 text-[11px] font-black text-cyan-200 shadow-lg active:scale-95 cursor-pointer disabled:opacity-45"
+              >
+                <RefreshCw className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
+                <span>Rescan</span>
+              </button>
             </div>
 
             {totalBallsCount <= 0 && (
@@ -1656,6 +1694,51 @@ export default function PokemonCatch({ onNavigate }: PokemonCatchProps) {
               <Backpack className="w-5 h-5 text-amber-200" />
               <span className="font-mono-num text-[9px] font-black text-amber-100">Bag</span>
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* MOBILE NEARBY AR RADAR BOTTOM SHEET */}
+      {mobileRadarOpen && !caughtRecord && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Nearby AR Radar"
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={() => setMobileRadarOpen(false)}
+          className="md:hidden fixed inset-0 z-50 flex items-end justify-center bg-slate-950/75 backdrop-blur-sm p-3 pb-[calc(1rem+env(safe-area-inset-bottom))]"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-sm space-y-2"
+          >
+            <div className="flex items-center justify-between px-1">
+              <span className="text-xs font-black uppercase tracking-wider text-cyan-200 inline-flex items-center gap-1.5">
+                <Radar className="w-4 h-4 text-cyan-300" />
+                Nearby Pokémon ({nearbySpawns.length})
+              </span>
+              <button
+                type="button"
+                onClick={() => setMobileRadarOpen(false)}
+                aria-label="Close radar"
+                className="w-8 h-8 rounded-xl bg-slate-900 border border-white/15 text-slate-200 flex items-center justify-center cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <ARNearbyRadarHud
+              spawns={nearbySpawns}
+              activeSpawnUid={encounter?.encounterUid || null}
+              headingDeg={headingDeg}
+              gpsStatus={gpsStatus}
+              coords={coords}
+              onSelectSpawn={(sp) => {
+                handleSelectRadarSpawn(sp);
+                setMobileRadarOpen(false);
+              }}
+              onSimulateWalk={handleSimulateWalk}
+              onRefreshSpawns={() => refreshSpawnsAt(coords.lat, coords.lng, true)}
+            />
           </div>
         </div>
       )}
