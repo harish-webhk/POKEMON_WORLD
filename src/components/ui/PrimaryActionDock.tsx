@@ -1,7 +1,29 @@
-import React, { useCallback, useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Loader2 } from 'lucide-react';
 import { playSfx } from '../../lib/audioEngine.ts';
+
+function useIsDesktopFixedDock(): boolean {
+  const [isDesktop, setIsDesktop] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return true;
+    return window.matchMedia('(min-width: 768px) and (min-height: 541px)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined;
+    const mq = window.matchMedia('(min-width: 768px) and (min-height: 541px)');
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', sync);
+      return () => mq.removeEventListener('change', sync);
+    }
+    mq.addListener(sync);
+    return () => mq.removeListener(sync);
+  }, []);
+
+  return isDesktop;
+}
 
 export type PrimaryActionVariant = 'amber' | 'emerald' | 'cyan' | 'violet' | 'crimson';
 
@@ -161,24 +183,30 @@ export default function PrimaryActionDock({
   ...buttonProps
 }: PrimaryActionDockProps) {
   const isFixed = position === 'fixed';
+  const isDesktopFixed = useIsDesktopFixedDock();
+  const usePortalFixed = isFixed && isDesktopFixed;
 
   const dockContent = (
     <div
       data-testid={dockTestId}
-      data-dock-position={position}
+      data-dock-position={usePortalFixed ? 'fixed' : isFixed ? 'sticky-mobile' : 'inline'}
       role="region"
       aria-label="Primary action controls"
       className={`${
-        isFixed ? 'pl-primary-action-dock' : 'pl-primary-action-dock-inline'
+        usePortalFixed
+          ? 'pl-primary-action-dock'
+          : isFixed
+            ? 'pl-primary-action-dock-mobile-sticky'
+            : 'pl-primary-action-dock-inline'
       } ${dockClassName}`.trim()}
     >
-      <div className="pl-primary-action-dock-inner">
+      <div className={usePortalFixed || !isFixed ? 'pl-primary-action-dock-inner' : 'w-full flex flex-col items-stretch gap-2'}>
         {statusText && (
           <div className="w-full text-center text-[11px] font-semibold text-slate-200/95 tracking-wide px-2">
             {statusText}
           </div>
         )}
-        <div className="w-full flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3">
+        <div className="w-full flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-center gap-2 sm:gap-3">
           {secondaryActions && (
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 shrink-0">
               {secondaryActions}
@@ -190,10 +218,11 @@ export default function PrimaryActionDock({
     </div>
   );
 
-  // Portal fixed bottom docks directly onto document.body in the browser so
-  // parent `isolate`, `overflow-hidden`, `transform`, or sibling `backdrop-blur`
-  // footers can NEVER trap or bury the primary CTA bar.
-  if (isFixed && typeof document !== 'undefined' && document.body) {
+  // Portal fixed bottom docks onto document.body on desktop so parent `isolate`,
+  // `overflow-hidden`, `transform`, or sibling `backdrop-blur` footers never bury
+  // the primary CTA bar. On mobile / short landscape viewports, render in-flow as
+  // a clean sticky bottom bar so it NEVER floats over headings, cards, or grids.
+  if (usePortalFixed && typeof document !== 'undefined' && document.body) {
     return createPortal(dockContent, document.body);
   }
 

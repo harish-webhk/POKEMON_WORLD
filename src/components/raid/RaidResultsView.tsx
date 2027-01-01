@@ -147,7 +147,9 @@ export default function RaidResultsView({
             Exit to Hub
           </button>
 
-          <AudioControls variant="compact" />
+          <div className="hidden md:block">
+            <AudioControls variant="compact" />
+          </div>
         </div>
 
         {/* Hero Victory (Auto-Grant + Shrink) OR Defeat (No Boss Reward + Consolation) Card */}

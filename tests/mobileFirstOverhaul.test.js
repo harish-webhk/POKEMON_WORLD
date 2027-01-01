@@ -121,4 +121,26 @@ describe('Mobile-First UX Overhaul & Donations System', () => {
     expect(eb).toContain('triggerGuardedChunkReload');
     expect(vercel).toContain('no-cache, no-store, must-revalidate');
   });
+
+  it('prevents mobile floating dock overlaps and locks 3D Battle Arenas to 100dvh in mobile landscape', () => {
+    const dock = read('src/components/ui/PrimaryActionDock.tsx');
+    const css = read('src/styles/index.css');
+    const battleArena = read('src/pages/PokemonBattleArena.jsx');
+    const arena2dLive = read('src/components/arena2d/Arena2DLiveBattle.jsx');
+    const arena2dPage = read('src/pages/PokemonArena2DPage.jsx');
+    const app = read('src/App.jsx');
+
+    expect(dock).toContain('pl-primary-action-dock-mobile-sticky');
+    expect(dock).toContain('(min-width: 768px) and (min-height: 541px)');
+    expect(css).toContain('@media (orientation: landscape) and (max-height: 540px)');
+    expect(css).toContain('.pl-primary-action-dock-mobile-sticky');
+    expect(css).toContain('.battle-arena-root');
+    expect(css).toContain('.arena3d-live-root');
+    expect(battleArena).toContain('battle-landscape-top-hud');
+    expect(battleArena).toContain('battle-arena-move-grid');
+    expect(arena2dLive).toContain('arena3d-live-root');
+    expect(arena2dLive).toContain('arena3d-live-hotbar');
+    expect(arena2dPage).toContain('hide-mobile-landscape');
+    expect(app).toContain('--mobile-sticky-bottom');
+  });
 });

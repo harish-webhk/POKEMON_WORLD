@@ -56,6 +56,7 @@ export default function MobileTopBar({
   const navHistory = useNavigationHistory();
   const isHome = route === 'home';
   const isTightHud = TIGHT_HUD_ROUTES.has(route);
+  const hideInBattleLandscape = route === 'battle' || route === 'arena-3d';
   const title = ROUTE_TITLES[route] || 'PokéDropIn';
 
   const handleBack = () => {
@@ -70,7 +71,9 @@ export default function MobileTopBar({
   return (
     <div
       data-testid="mobile-top-bar"
-      className="fixed top-0 left-0 right-0 z-40 w-full max-w-[100vw] md:hidden bg-[#09101f]/94 backdrop-blur-md border-b border-cyan-400/20 shadow-[0_6px_24px_rgba(0,0,0,0.45)] pt-[env(safe-area-inset-top)]"
+      className={`fixed top-0 left-0 right-0 z-40 w-full max-w-[100vw] md:hidden bg-[#09101f]/94 backdrop-blur-md border-b border-cyan-400/20 shadow-[0_6px_24px_rgba(0,0,0,0.45)] pt-[env(safe-area-inset-top)] ${
+        hideInBattleLandscape ? 'hide-mobile-landscape' : ''
+      }`}
     >
       <div className="h-12 w-full max-w-[100vw] px-2.5 flex items-center justify-between gap-1.5 overflow-x-clip">
         {/* LEFT: Compact Back (on sub-pages) + Logo + Truncated Mode Title */}

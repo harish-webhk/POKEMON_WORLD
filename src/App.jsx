@@ -638,6 +638,11 @@ function ArenaShell() {
     )}
     <div
       aria-hidden={showLoadingScreen || undefined}
+      style={{
+        '--mobile-sticky-bottom': ['catch', 'battle', 'arena-3d', 'raid', 'gauntlet'].includes(route)
+          ? '0px'
+          : 'calc(4.15rem + env(safe-area-inset-bottom, 0px))',
+      }}
       className={`app-shell relative min-h-dvh overflow-x-clip bg-transparent text-slate-100 ${
         showLoadingScreen ? 'invisible overflow-hidden max-h-dvh' : ''
       }`}
@@ -683,12 +688,14 @@ function ArenaShell() {
           route === 'home'
             ? ''
             : route === 'upgrade'
-              ? 'pt-[calc(3.25rem+env(safe-area-inset-top))] pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:p-0'
+              ? 'pt-[calc(3.5rem+env(safe-area-inset-top))] pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:p-0'
             : route === 'catch'
-              ? 'pt-[calc(3rem+env(safe-area-inset-top))] md:pt-0'
-            : ['battle', 'arena-3d', 'raid', 'gauntlet'].includes(route)
-              ? 'pt-[calc(3rem+env(safe-area-inset-top))] pb-[calc(2rem+env(safe-area-inset-bottom))] md:pt-0 md:pb-0'
-              : 'pt-[calc(3.25rem+env(safe-area-inset-top))] pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pt-0 md:pb-16'
+              ? 'pt-[calc(3.25rem+env(safe-area-inset-top))] md:pt-0'
+            : ['battle', 'arena-3d'].includes(route)
+              ? 'mobile-landscape-battle-wrapper pt-[calc(3.25rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))] md:pt-0 md:pb-0'
+            : ['raid', 'gauntlet'].includes(route)
+              ? 'mobile-landscape-battle-wrapper pt-[calc(3.5rem+env(safe-area-inset-top))] pb-[calc(2rem+env(safe-area-inset-bottom))] md:pt-0 md:pb-0'
+              : 'pt-[calc(3.5rem+env(safe-area-inset-top))] pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pt-0 md:pb-16'
         }`}
       >
       <RouteErrorBoundary routeKey={route} onGoHome={() => navigate('home')}>
@@ -980,17 +987,19 @@ function ArenaShell() {
       ].includes(route) && (
         <div
           data-testid="app-fallback-audio-controls"
-          className="hidden md:block fixed top-[max(0.75rem,env(safe-area-inset-top))] right-4 z-[66] pointer-events-auto"
+          className="hidden md:block hide-mobile-landscape fixed top-[max(0.75rem,env(safe-area-inset-top))] right-4 z-[66] pointer-events-auto"
         >
           <AudioControls variant="compact" />
         </div>
       )}
       <GlobalRouteNavGuard route={route} onNavigate={navigate} />
 
-      {route !== 'home' && route !== 'donate' && route !== 'upgrade' && route !== 'about' && route !== 'admin' && route !== 'draft' && route !== 'draft-local' && route !== 'pokegrid' && route !== 'friends-chat' && route !== 'raid' && (
+      {route !== 'home' && route !== 'donate' && route !== 'upgrade' && route !== 'about' && route !== 'admin' && route !== 'draft' && route !== 'draft-local' && route !== 'pokegrid' && route !== 'friends-chat' && route !== 'raid' && route !== 'battle' && route !== 'arena-3d' && (
         <footer
           data-testid="global-site-footer"
           className={`relative z-10 border-t border-white/15 bg-[#0d1422]/60 backdrop-blur-md mt-8 w-full ${
+            route === 'gauntlet' ? 'hide-mobile-landscape ' : ''
+          }${
             [
               'draft-hub',
               'auction-hub',
@@ -1003,7 +1012,7 @@ function ArenaShell() {
               'lobby',
               'create-room',
             ].includes(route)
-              ? 'pb-[calc(152px+env(safe-area-inset-bottom,0px))] md:pb-[calc(108px+env(safe-area-inset-bottom,0px))]'
+              ? 'pb-[calc(96px+env(safe-area-inset-bottom,0px))] md:pb-[calc(108px+env(safe-area-inset-bottom,0px))]'
               : 'pb-[calc(84px+env(safe-area-inset-bottom,0px))] md:pb-4'
           }`}
         >

@@ -943,14 +943,14 @@ export default function PokemonBattleArena({
       : isAbilityImplemented(oppActive?.ability_name || oppResolved?.ability);
 
   return (
-    <div className="relative min-h-dvh overflow-x-clip">
+    <div className="battle-arena-root relative min-h-dvh overflow-x-clip">
       {!hideBackdrop && (
         <ArenaHeroBackdrop imageUrl="/images/poke-legends-bg.png" opacityClass="opacity-[0.35]" />
       )}
 
-      <div className="relative z-20 max-w-[1440px] mx-auto px-3 sm:px-6 py-3 space-y-2.5">
+      <div className="battle-arena-inner relative z-20 max-w-[1440px] mx-auto px-3 sm:px-6 py-3 space-y-2.5">
         {/* TOP HEADER BAR — CYAN-TO-GOLD FROSTED GLASSMORPHISM */}
-        <header className="rounded-2xl bg-[#0d1422]/75 backdrop-blur-md border border-white/15 ring-1 ring-inset ring-cyan-400/15 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2.5 shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
+        <header className="hide-mobile-landscape rounded-2xl bg-[#0d1422]/75 backdrop-blur-md border border-white/15 ring-1 ring-inset ring-cyan-400/15 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2.5 shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
           <div className="flex flex-wrap items-center gap-2 text-xs">
             {!hideBackButton && (
               <BackButton
@@ -1080,16 +1080,18 @@ export default function PokemonBattleArena({
         </header>
 
         {/* PERSISTENT SCOREBOARD */}
-        <BattleScoreboard
-          teamAName={teamATrainer}
-          teamBName={teamBTrainer}
-          teamASlots={battle.teamASlots}
-          teamBSlots={battle.teamBSlots}
-          currentRound={bm?.current_round ?? 1}
-          startedAt={bm?.started_at}
-          completedAt={bm?.completed_at}
-          events={battle.events || []}
-        />
+        <div className="hide-mobile-landscape">
+          <BattleScoreboard
+            teamAName={teamATrainer}
+            teamBName={teamBTrainer}
+            teamASlots={battle.teamASlots}
+            teamBSlots={battle.teamBSlots}
+            currentRound={bm?.current_round ?? 1}
+            startedAt={bm?.started_at}
+            completedAt={bm?.completed_at}
+            events={battle.events || []}
+          />
+        </div>
 
         {battle.error && (
           <div
@@ -1111,9 +1113,9 @@ export default function PokemonBattleArena({
         )}
 
         {/* UNIFIED SINGLE-SCREEN 3D COMBAT STAGE + FROSTED GLASSMORPHISM OVERLAY HUD */}
-        <div className="rounded-2xl bg-[#0d1422]/70 backdrop-blur-md border border-white/15 ring-1 ring-inset ring-amber-300/15 p-3 sm:p-4 space-y-2.5 shadow-[0_18px_54px_rgba(0,0,0,0.58)]">
+        <div className="battle-arena-stage-card rounded-2xl bg-[#0d1422]/70 backdrop-blur-md border border-white/15 ring-1 ring-inset ring-amber-300/15 p-3 sm:p-4 space-y-2.5 shadow-[0_18px_54px_rgba(0,0,0,0.58)]">
           {/* Top Battle Log Banner & Optional History Modal Toggle */}
-          <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="hide-mobile-landscape flex flex-wrap items-center justify-between gap-2">
             <div className="px-3 py-1 rounded-full bg-[#070c17]/80 border border-amber-400/40 text-[11px] font-extrabold uppercase tracking-wider text-amber-200 truncate max-w-full sm:max-w-[72%]">
               {displayEvent?.effectiveness >= 2
                 ? 'Super Effective Strike!'
@@ -1154,10 +1156,77 @@ export default function PokemonBattleArena({
 
           <section
             aria-label="Unified 3D Combat Stage"
-            className={`relative min-h-[760px] sm:min-h-[640px] lg:h-[72vh] lg:min-h-[620px] rounded-2xl bg-[#050a14] border border-cyan-400/35 ring-1 ring-inset ring-amber-300/15 overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.68)] ${
+            className={`battle-arena-stage-box relative flex flex-col min-h-[760px] sm:min-h-[640px] lg:h-[72vh] lg:min-h-[620px] rounded-2xl bg-[#050a14] border border-cyan-400/35 ring-1 ring-inset ring-amber-300/15 overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.68)] ${
               anim.screenShake ? 'animate-battle-crit-shake' : ''
             }`}
           >
+            {/* MOBILE LANDSCAPE COMPACT TOP HUD STRIP (Zero Cutoff, Zero Audio Overlap) */}
+            <div
+              data-testid="battle-landscape-top-hud"
+              className="battle-landscape-only shrink-0 w-full px-3 pt-1.5 pb-1 bg-[#091124]/95 border-b border-white/10 z-30 items-center justify-between gap-2"
+            >
+              {/* Player HUD (Left) */}
+              <div className="flex-1 min-w-0 flex items-center gap-2">
+                <div className="min-w-0 flex-1 space-y-0.5">
+                  <div className="flex items-center justify-between gap-1.5 text-[11px] leading-tight">
+                    <span className="font-display font-extrabold text-cyan-200 truncate">
+                      {myActiveName} <span className="text-[9px] text-slate-400">Lv.{myActiveLevel}</span>
+                    </span>
+                    <span className="font-mono-num text-[10px] font-bold text-white shrink-0">
+                      {anim.displayMyHp} / {myActive?.max_hp ?? 0} HP
+                    </span>
+                  </div>
+                  <HPBarAnimation
+                    currentHp={anim.displayMyHp}
+                    maxHp={myActive?.max_hp ?? 1}
+                    heightClass="h-1.5"
+                  />
+                  <div className="text-[9px] text-slate-300 truncate leading-tight">
+                    {myAbilityName} · {myRemaining}/{mySlots.length} Ready
+                  </div>
+                </div>
+              </div>
+
+              {/* Center Controls + Single Audio Toggle */}
+              <div className="flex items-center gap-1.5 shrink-0">
+                <span className="px-2 py-0.5 rounded bg-amber-400/20 border border-amber-400/50 text-[10px] font-black text-amber-200">
+                  R#{bm?.current_round ?? 1}
+                </span>
+                <AudioControls variant="icon-dropdown" />
+                <button
+                  type="button"
+                  onClick={() => (onBack ? onBack() : onNavigate('home'))}
+                  className="px-2 py-1 rounded-lg bg-slate-900 border border-white/15 text-[10px] font-bold text-slate-200 cursor-pointer"
+                >
+                  Exit
+                </button>
+              </div>
+
+              {/* Opponent HUD (Right) */}
+              <div className="flex-1 min-w-0 flex items-center gap-2 text-right">
+                <div className="min-w-0 flex-1 space-y-0.5">
+                  <div className="flex items-center justify-between gap-1.5 flex-row-reverse text-[11px] leading-tight">
+                    <span className="font-display font-extrabold text-rose-200 truncate">
+                      {oppActiveName} <span className="text-[9px] text-slate-400">Lv.{oppActiveLevel}</span>
+                    </span>
+                    <span className="font-mono-num text-[10px] font-bold text-white shrink-0">
+                      {anim.displayOppHp} / {oppActive?.max_hp ?? 0} HP
+                    </span>
+                  </div>
+                  <HPBarAnimation
+                    currentHp={anim.displayOppHp}
+                    maxHp={oppActive?.max_hp ?? 1}
+                    heightClass="h-1.5"
+                    alignRight
+                  />
+                  <div className="text-[9px] text-slate-300 truncate leading-tight">
+                    {oppAbilityName} · {oppRemaining}/{oppSlots.length} Ready
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="battle-arena-stage-viewport relative flex-1 min-h-0 w-full h-full">
             {/* Full Background Backdrop & Full-Viewport 3D WebGL Arena */}
             {!hideBackdrop && (
               <img
@@ -1338,7 +1407,7 @@ export default function PokemonBattleArena({
 
             {/* DYNAMIC TOP HUD ROW INSIDE STAGE (dims cleanly during V2 Ultra Cinema Finisher) */}
             <div
-              className={`pointer-events-none absolute top-10 sm:top-4 inset-x-2.5 sm:inset-x-4 z-20 flex flex-row justify-between items-start gap-2 sm:gap-4 transition-opacity duration-200 ${
+              className={`hide-mobile-landscape pointer-events-none absolute top-10 sm:top-4 inset-x-2.5 sm:inset-x-4 z-20 flex flex-row justify-between items-start gap-2 sm:gap-4 transition-opacity duration-200 ${
                 isFinisherActive ? 'opacity-25' : 'opacity-100'
               }`}
             >
@@ -1618,13 +1687,15 @@ export default function PokemonBattleArena({
               </div>
             )}
 
+            </div>
+
             {/* DYNAMIC BOTTOM HUD DOCK INSIDE STAGE (Frosted Cyan-to-Gold Glassmorphism) */}
             <div
-              className={`pointer-events-auto absolute bottom-3 sm:bottom-4 inset-x-3 sm:inset-x-4 z-20 bg-[#091124]/82 backdrop-blur-md border border-white/15 ring-1 ring-inset ring-cyan-400/15 rounded-2xl p-3 space-y-2 shadow-[0_16px_44px_rgba(0,0,0,0.75)] transition-opacity duration-200 ${
+              className={`battle-arena-move-dock pointer-events-auto absolute bottom-3 sm:bottom-4 inset-x-3 sm:inset-x-4 z-20 bg-[#091124]/82 backdrop-blur-md border border-white/15 ring-1 ring-inset ring-cyan-400/15 rounded-2xl p-3 space-y-2 shadow-[0_16px_44px_rgba(0,0,0,0.75)] transition-opacity duration-200 ${
                 isFinisherActive ? 'opacity-15 pointer-events-none' : 'opacity-100'
               }`}
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="hide-mobile-landscape flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-display text-[11px] font-black uppercase tracking-wider text-slate-200">
                   {ballStatus.sideA === 'arriving' || ballStatus.sideB === 'arriving'
                     ? 'SENDING OUT POKÉMON...'
@@ -1670,7 +1741,7 @@ export default function PokemonBattleArena({
                   </div>
                 ) : (
                   <div
-                    className={`grid gap-2 flex-1 w-full ${
+                    className={`battle-arena-move-grid grid gap-2 flex-1 w-full ${
                       myMoves.length === 1
                         ? 'grid-cols-1'
                         : myMoves.length === 2
@@ -1699,7 +1770,7 @@ export default function PokemonBattleArena({
                           aria-pressed={isSelected}
                           disabled={!canSubmitMove || noPp}
                           onClick={(e) => handleSelectMove(e, idx)}
-                          className={`rounded-xl border px-2.5 py-2 text-left transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed space-y-1 ${
+                          className={`battle-arena-move-btn rounded-xl border px-2.5 py-2 text-left transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed space-y-1 ${
                             isLockedMove
                               ? 'bg-emerald-500/15 border-emerald-400 ring-1 ring-emerald-400/40'
                               : isSelected
@@ -1766,7 +1837,7 @@ export default function PokemonBattleArena({
               </div>
 
               {/* Footer Helper Line */}
-              <div className="text-[11px] text-slate-400 truncate">
+              <div className="hide-mobile-landscape text-[11px] text-slate-400 truncate">
                 {iNeedForcedSwitch ? (
                   <span className="text-rose-300 font-semibold">
                     {activeSpeakerName} fainted — select an active bench Pokémon to continue combat.

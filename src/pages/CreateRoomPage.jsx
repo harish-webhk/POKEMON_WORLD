@@ -1377,8 +1377,8 @@ export default function CreateRoomPage({ roomMode = 'draft', onNavigate }) {
         )}
       </div>
 
-      {/* Sticky Bottom Action Bar */}
-      <div className="fixed bottom-0 inset-x-0 z-30 border-t border-slate-800 bg-[#0B0F17]/95 backdrop-blur">
+      {/* Sticky Bottom Action Bar (in-flow sticky on mobile so it never overlaps cards) */}
+      <div className="sticky bottom-[var(--mobile-sticky-bottom,0px)] md:fixed md:bottom-0 inset-x-0 z-30 border-t border-white/10 bg-[#0b0f19]/95 backdrop-blur-md mt-4">
         {submitError && (
           <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-2.5">
             <div

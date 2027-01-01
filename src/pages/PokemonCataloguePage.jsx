@@ -167,7 +167,7 @@ export default function PokemonCataloguePage({
                 {isConnected ? 'Connected' : 'Disconnected'}
               </span>
 
-              <div>
+              <div className="hidden md:block">
                 <AudioControls variant="compact" />
               </div>
 

@@ -219,7 +219,9 @@ export default function PokeGridStandaloneResult({
         </button>
 
         <div className="flex items-center gap-2">
-          <AudioControls variant="compact" />
+          <div className="hidden md:block">
+            <AudioControls variant="compact" />
+          </div>
           <div className="inline-flex items-center gap-2.5 bg-[#0d1422]/60 backdrop-blur-md border border-white/15 rounded-full px-3.5 py-1.5 min-h-[44px] shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
             <div className="w-7 h-7 rounded-full bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
               <User className="w-3.5 h-3.5 text-cyan-200" />

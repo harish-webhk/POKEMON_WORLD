@@ -152,7 +152,7 @@ export default function Arena2DMatchResults({
         className="relative min-h-dvh w-full flex flex-col items-center justify-center px-3 sm:px-5 pt-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:py-6 overflow-x-clip animate-[fadeIn_320ms_ease-out]"
       >
         {/* Top-Right Decoupled Audio Controls (Single Pair, Zero Duplicates) */}
-        <div className="fixed top-[max(0.75rem,env(safe-area-inset-top))] right-3 sm:right-4 z-40">
+        <div className="hidden md:block hide-mobile-landscape fixed top-[max(0.75rem,env(safe-area-inset-top))] right-3 sm:right-4 z-40">
           <AudioControls variant="compact" />
         </div>
 
@@ -396,7 +396,7 @@ export default function Arena2DMatchResults({
       className="relative min-h-dvh w-full max-w-5xl mx-auto px-3 sm:px-5 pt-4 sm:pt-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:pb-8 space-y-3.5 sm:space-y-5 overflow-x-clip animate-[fadeIn_320ms_ease-out]"
     >
       {/* Top-Right Decoupled Audio Controls (Single Pair, Zero Duplicates) */}
-      <div className="fixed top-[max(0.75rem,env(safe-area-inset-top))] right-3 sm:right-4 z-40">
+      <div className="hidden md:block hide-mobile-landscape fixed top-[max(0.75rem,env(safe-area-inset-top))] right-3 sm:right-4 z-40">
         <AudioControls variant="compact" />
       </div>
 

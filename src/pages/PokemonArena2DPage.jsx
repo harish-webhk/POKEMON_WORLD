@@ -955,7 +955,7 @@ export default function PokemonArena2DPage({
   );
 
   const subScreenAudioBar = (
-    <div className="hidden md:block fixed top-[max(0.75rem,env(safe-area-inset-top))] right-3 sm:right-4 z-[66] pointer-events-auto">
+    <div className="hidden md:block hide-mobile-landscape fixed top-[max(0.75rem,env(safe-area-inset-top))] right-3 sm:right-4 z-[66] pointer-events-auto">
       <AudioControls variant="compact" />
     </div>
   );

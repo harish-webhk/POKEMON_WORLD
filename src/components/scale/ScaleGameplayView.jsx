@@ -403,7 +403,7 @@ export default function ScaleGameplayView({
             </span>
           )}
 
-          <div className="shrink-0">
+          <div className="hidden md:block shrink-0">
             <AudioControls variant="compact" />
           </div>
 

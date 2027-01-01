@@ -997,11 +997,11 @@ export default function Arena2DLiveBattle({
     <div
       ref={containerRef}
       data-testid="arena-3d-live-battle"
-      className="min-h-dvh w-full max-w-[1440px] mx-auto px-2 sm:px-4 pt-2 sm:py-3 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-2.5 bg-transparent overflow-x-clip"
+      className="arena3d-live-root min-h-dvh w-full max-w-[1440px] mx-auto px-2 sm:px-4 pt-2 sm:py-3 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-2.5 bg-transparent overflow-x-clip"
     >
       {/* TOP HUD (Frosted Glassmorphism • Softly fades during KO finisher while AudioControls stay accessible) */}
       <div
-        className={`grid grid-cols-1 lg:grid-cols-12 gap-2 items-center rounded-2xl bg-[#0d1422]/75 backdrop-blur-md border border-white/15 px-3 py-2 shadow-xl transition-opacity duration-300 ${
+        className={`arena3d-live-top-hud grid grid-cols-1 lg:grid-cols-12 gap-2 items-center rounded-2xl bg-[#0d1422]/75 backdrop-blur-md border border-white/15 px-3 py-2 shadow-xl transition-opacity duration-300 ${
           isFinisherActive ? 'opacity-35' : 'opacity-100'
         }`}
       >
@@ -1062,11 +1062,11 @@ export default function Arena2DLiveBattle({
 
         {/* Center Clock & Arena Utility Controls */}
         <div className="lg:col-span-4 flex flex-wrap items-center justify-center gap-1.5">
-          <span className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 font-mono-num text-xs font-black text-amber-300 inline-flex items-center gap-1">
+          <span className="px-2 py-1 rounded-lg bg-slate-950 border border-slate-800 font-mono-num text-xs font-black text-amber-300 inline-flex items-center gap-1">
             <Clock className="w-3.5 h-3.5" />
             {formatDuration(Math.floor(state.elapsedMs / 1000))}
           </span>
-          <span className={`px-2 py-1 rounded-lg border text-[10px] font-black uppercase ${state.environment.badgeClass}`}>
+          <span className={`hide-mobile-landscape px-2 py-1 rounded-lg border text-[10px] font-black uppercase ${state.environment.badgeClass}`}>
             {state.environment.shortLabel}
           </span>
           <button
@@ -1085,7 +1085,7 @@ export default function Arena2DLiveBattle({
               const nextQ = order[(idx + 1) % order.length];
               saveArena3DSettings({ quality: nextQ });
             }}
-            className="px-2 py-1 rounded-lg bg-slate-950 border border-cyan-500/40 text-[10px] font-black text-cyan-200 hover:border-cyan-300 cursor-pointer"
+            className="hide-mobile-landscape px-2 py-1 rounded-lg bg-slate-950 border border-cyan-500/40 text-[10px] font-black text-cyan-200 hover:border-cyan-300 cursor-pointer"
             title="Cycle 3D Graphics Quality (Low / Medium / High / Ultra)"
           >
             3D: {ARENA_3D_QUALITY_PRESETS[arena3dSettings.quality]?.shortLabel || 'MED'}
@@ -1097,7 +1097,7 @@ export default function Arena2DLiveBattle({
                 cameraMode: arena3dSettings.cameraMode === 'broadcast' ? 'tactical' : 'broadcast',
               })
             }
-            className="px-2 py-1 rounded-lg bg-slate-950 border border-slate-700 text-[10px] font-bold text-slate-200 hover:border-cyan-400/50 cursor-pointer hidden sm:inline-flex"
+            className="hide-mobile-landscape px-2 py-1 rounded-lg bg-slate-950 border border-slate-700 text-[10px] font-bold text-slate-200 hover:border-cyan-400/50 cursor-pointer hidden sm:inline-flex"
             title="Switch 3D Camera Angle"
           >
             {arena3dSettings.cameraMode === 'tactical' ? 'CAM: TOP' : 'CAM: STADIUM'}
@@ -1110,15 +1110,18 @@ export default function Arena2DLiveBattle({
             title="Pause / Resume (SPACE)"
           >
             {state.paused ? <Play className="w-3.5 h-3.5 text-emerald-400" /> : <Pause className="w-3.5 h-3.5" />}
-            <span className="text-[9px] font-mono-num text-slate-400 hidden sm:inline">SPACE</span>
+            <span className="text-[9px] font-mono-num text-slate-400 hidden sm:inline hide-mobile-landscape">SPACE</span>
           </button>
-          <div className="hidden md:inline-flex">
+          <div className="hidden md:inline-flex hide-mobile-landscape">
             <AudioControls variant="compact" iconsOnly />
+          </div>
+          <div className="battle-landscape-only items-center">
+            <AudioControls variant="icon-dropdown" />
           </div>
           <button
             type="button"
             onClick={() => setShowLog((v) => !v)}
-            className={`px-2 py-1 rounded-lg border text-xs cursor-pointer ${showLog ? 'bg-amber-400 text-slate-950 border-amber-300' : 'bg-slate-950 border-slate-800 text-slate-300'}`}
+            className={`hide-mobile-landscape px-2 py-1 rounded-lg border text-xs cursor-pointer ${showLog ? 'bg-amber-400 text-slate-950 border-amber-300' : 'bg-slate-950 border-slate-800 text-slate-300'}`}
             title="Battle Log"
           >
             <ScrollText className="w-3.5 h-3.5" />
@@ -1126,7 +1129,7 @@ export default function Arena2DLiveBattle({
           <button
             type="button"
             onClick={handleToggleFullscreen}
-            className="px-2 py-1 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 cursor-pointer hidden sm:inline-flex"
+            className="hide-mobile-landscape px-2 py-1 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 cursor-pointer hidden sm:inline-flex"
             title="Fullscreen"
           >
             {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -1135,12 +1138,12 @@ export default function Arena2DLiveBattle({
             label="Back"
             ariaLabel="Pause and confirm going back"
             onClick={() => requestSafeLeave('back')}
-            className="px-2.5 py-1 text-[11px] rounded-lg"
+            className="hide-mobile-landscape px-2.5 py-1 text-[11px] rounded-lg"
           />
           <button
             type="button"
             onClick={() => requestSafeLeave('home')}
-            className="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/40 text-[11px] font-bold text-rose-200 cursor-pointer"
+            className="px-2 py-1 rounded-lg bg-rose-500/15 border border-rose-500/40 text-[11px] font-bold text-rose-200 cursor-pointer"
           >
             Exit
           </button>
@@ -1204,7 +1207,7 @@ export default function Arena2DLiveBattle({
       </div>
 
       {/* CENTER: REAL-TIME 3D STADIUM BATTLEFIELD + COUNTDOWN / PAUSE OVERLAYS */}
-      <div className="relative">
+      <div className="arena3d-live-stage-wrap relative">
         <Arena3DBattlefield
           fighterA={activeA}
           fighterB={activeB}
@@ -1369,13 +1372,13 @@ export default function Arena2DLiveBattle({
 
       {/* BOTTOM HUD: SKILL HOTBAR (SEPARATE FROM SWITCHING!) + TOUCH D-PAD + SWITCH BAR */}
       <div
-        className={`rounded-2xl bg-[#0d1422]/75 backdrop-blur-md border border-white/15 p-3 space-y-2.5 shadow-xl transition-opacity duration-300 ${
+        className={`arena3d-live-bottom-hud rounded-2xl bg-[#0d1422]/75 backdrop-blur-md border border-white/15 p-3 space-y-2 shadow-xl transition-opacity duration-300 ${
           isFinisherActive ? 'opacity-20 pointer-events-none' : 'opacity-100'
         }`}
       >
-        <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
+        <div className="arena3d-live-skill-row flex flex-col lg:flex-row items-stretch lg:items-center gap-2 sm:gap-3">
           {/* Mobile Touch / Quick Directional Pad */}
-          <div className="flex items-center justify-center gap-1 shrink-0 bg-slate-950/90 border border-slate-800 rounded-xl p-1.5">
+          <div className="flex items-center justify-center gap-1 shrink-0 bg-slate-950/90 border border-slate-800 rounded-xl p-1">
             {[
               { icon: ArrowLeft, dir: { x: -1, y: 0 }, label: 'Move Left' },
               { icon: ArrowUp, dir: { x: 0, y: -1 }, label: 'Move Up' },
@@ -1400,7 +1403,7 @@ export default function Arena2DLiveBattle({
                   stepArena2DBattle(state, 55, controlledSide === 'A' ? { moveA: dir } : { moveB: dir });
                   setRenderTick((t) => (t + 1) % 100000);
                 }}
-                className="w-11 h-11 sm:w-9 sm:h-9 rounded-lg bg-slate-900 hover:bg-slate-800 active:bg-emerald-500/30 border border-slate-700 text-slate-200 flex items-center justify-center cursor-pointer"
+                className="w-9 h-9 rounded-lg bg-slate-900 hover:bg-slate-800 active:bg-emerald-500/30 border border-slate-700 text-slate-200 flex items-center justify-center cursor-pointer"
               >
                 <DirIcon className="w-4 h-4" />
               </button>
@@ -1410,7 +1413,7 @@ export default function Arena2DLiveBattle({
           {/* Skill Hotbar: [H] PROTECT + 4 Typed Attacks [I] [J] [K] [L] */}
           <div
             data-testid="arena-skill-hotbar"
-            className="flex-1 grid grid-cols-2 sm:grid-cols-5 gap-2"
+            className="arena3d-live-hotbar flex-1 grid grid-cols-2 sm:grid-cols-5 gap-2"
           >
             {/* Protect Barrier */}
             <button
@@ -1509,11 +1512,13 @@ export default function Arena2DLiveBattle({
         </div>
 
         {/* Compact Collapsible In-Game Keyboard Control Guide synced live to Active Pokémon */}
-        <Arena2DKeyboardGuide
-          guide={keyboardGuide}
-          pressedMovementKeys={keysPressedRef.current}
-          onTriggerAction={handleLocalBattleAction}
-        />
+        <div className="hide-mobile-landscape">
+          <Arena2DKeyboardGuide
+            guide={keyboardGuide}
+            pressedMovementKeys={keysPressedRef.current}
+            onTriggerAction={handleLocalBattleAction}
+          />
+        </div>
 
         {/* Optional Collapsible Battle Log */}
         {showLog && (
