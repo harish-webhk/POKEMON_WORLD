@@ -14,6 +14,7 @@ import {
   Plus,
   Search,
   Settings,
+  SlidersHorizontal,
   Sparkles,
   Star,
   Swords,
@@ -144,6 +145,7 @@ export default function SquadStoragePage({ onNavigate }) {
   const [biomeFilter, setBiomeFilter] = useState('all');
   const [editingPokemonId, setEditingPokemonId] = useState(null);
   const [mobileActionPokemon, setMobileActionPokemon] = useState(null);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [confirmDeleteTarget, setConfirmDeleteTarget] = useState(null);
   const [squadBattleOpen, setSquadBattleOpen] = useState(false);
   const [toast, setToast] = useState(null);
@@ -302,12 +304,19 @@ export default function SquadStoragePage({ onNavigate }) {
   };
 
   const emptySquadSlots = Math.max(0, ACTIVE_SQUAD_LIMIT - activeSquad.length);
+  const activeFilterCount =
+    (typeFilter !== 'all' ? 1 : 0) +
+    (biomeFilter !== 'all' ? 1 : 0) +
+    (originFilter !== 'all' ? 1 : 0) +
+    (shinyOnly ? 1 : 0) +
+    (tradeableOnly ? 1 : 0) +
+    (sortBy !== 'cp' ? 1 : 0);
 
   return (
-    <main className="relative min-h-dvh w-full bg-transparent text-slate-100">
-      <div className="w-full max-w-[1920px] mx-auto px-4 lg:px-6 py-4 space-y-5">
-        {/* 1A. TOP NAVIGATION & UTILITY BAR */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
+    <main className="relative min-h-dvh w-full bg-transparent text-slate-100 overflow-x-clip">
+      <div className="w-full max-w-[1920px] mx-auto px-3 sm:px-4 lg:px-6 pt-2 md:py-4 pb-6 space-y-4 sm:space-y-5">
+        {/* 1A. TOP NAVIGATION & UTILITY BAR (Desktop only — MobileTopBar handles mobile) */}
+        <div className="hidden md:flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-2">
             <BackButton
               label="Back to Hub"
@@ -545,16 +554,16 @@ export default function SquadStoragePage({ onNavigate }) {
                   </div>
 
                   {/* Caught Location Footer */}
-                  <div className="text-[10px] text-slate-400 truncate border-t border-slate-800/80 pt-1.5">
+                  <div className="hidden md:block text-[10px] text-slate-400 truncate border-t border-slate-800/80 pt-1.5">
                     Caught: <span className="text-slate-200 font-semibold">{p.caught_biome}</span>
                   </div>
 
-                  {/* Mobile Compact 2-Button Row (opens full 5-action Bottom Sheet) */}
-                  <div className="sm:hidden grid grid-cols-2 gap-1.5 text-[10px] font-bold">
+                  {/* Mobile Compact 2-Button Row (opens full thumb-friendly Bottom Sheet) */}
+                  <div className="md:hidden grid grid-cols-2 gap-1.5 text-[11px] font-bold">
                     <button
                       type="button"
                       onClick={() => setEditingPokemonId(p.id)}
-                      className="py-2 px-2 rounded-lg bg-cyan-500/15 border border-cyan-400/50 text-cyan-100 inline-flex items-center justify-center gap-1 cursor-pointer"
+                      className="min-h-[38px] px-2 rounded-xl bg-cyan-500/15 border border-cyan-400/50 text-cyan-100 inline-flex items-center justify-center gap-1 cursor-pointer active:scale-95"
                     >
                       <Pencil className="w-3 h-3 text-cyan-300 shrink-0" />
                       <span>Power Up</span>
@@ -562,14 +571,14 @@ export default function SquadStoragePage({ onNavigate }) {
                     <button
                       type="button"
                       onClick={() => setMobileActionPokemon(p)}
-                      className="py-2 px-2 rounded-lg bg-slate-900/95 border border-white/15 text-slate-200 inline-flex items-center justify-center gap-1 cursor-pointer"
+                      className="min-h-[38px] px-2 rounded-xl bg-slate-900/95 border border-white/15 text-slate-100 inline-flex items-center justify-center gap-1 cursor-pointer active:scale-95"
                     >
-                      <span>Actions</span>
+                      <span>Manage</span>
                     </button>
                   </div>
 
                   {/* Desktop Clean 2-Row Non-Truncated Action Buttons */}
-                  <div className="hidden sm:block space-y-1.5 text-[10px] font-bold">
+                  <div className="hidden md:block space-y-1.5 text-[10px] font-bold">
                     <div className="grid grid-cols-[1.4fr_1fr] gap-1.5">
                       <button
                         type="button"
@@ -650,20 +659,62 @@ export default function SquadStoragePage({ onNavigate }) {
         </section>
 
         {/* 3. POKÉBOX / CAUGHT STORAGE */}
-        <section id="pokebox-storage" aria-label="PokéBox Caught Storage" className="space-y-4">
-          <h2 className="font-display text-xs sm:text-sm font-black uppercase tracking-[0.18em] text-slate-200">
-            POKÉBOX / CAUGHT STORAGE ({filteredStorage.length} POKÉMON)
-          </h2>
+        <section id="pokebox-storage" aria-label="PokéBox Caught Storage" className="space-y-3 sm:space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="font-display text-xs sm:text-sm font-black uppercase tracking-[0.18em] text-slate-200">
+              POKÉBOX / CAUGHT STORAGE ({filteredStorage.length} POKÉMON)
+            </h2>
+            <button
+              type="button"
+              onClick={() => onNavigate?.('exchange')}
+              className="md:hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/45 text-[11px] font-black text-cyan-200 cursor-pointer"
+            >
+              <Plus className="w-3 h-3" />
+              <span>Exchange</span>
+            </button>
+          </div>
 
-          {/* Frosted Glass Filter Bar */}
-          <div className="rounded-xl border border-white/15 bg-[#0d1422]/55 backdrop-blur-md px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
-            {/* Left: View Tabs */}
-            <div className="flex flex-wrap items-center gap-1.5">
+          {/* Frosted Glass Filter Bar (Compact collapsible on mobile, full inline on desktop) */}
+          <div className="rounded-xl border border-white/15 bg-[#0d1422]/65 backdrop-blur-md p-2.5 sm:px-3.5 sm:py-2.5 flex flex-col md:flex-row md:flex-wrap md:items-center justify-between gap-2.5 sm:gap-3 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
+            {/* Mobile Row 1: Search + Collapsible Filters Button */}
+            <div className="flex md:hidden items-center gap-2 w-full">
+              <div className="relative flex-1 min-w-0">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search Pokémon..."
+                  className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#070D19] border border-slate-700/90 text-base text-white placeholder-slate-500 outline-none focus:border-cyan-400"
+                />
+              </div>
+              <button
+                type="button"
+                data-testid="mobile-box-filters-toggle"
+                onClick={() => setMobileFiltersOpen((v) => !v)}
+                className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-2 min-h-[42px] rounded-xl border text-xs font-black uppercase tracking-wider cursor-pointer ${
+                  mobileFiltersOpen || activeFilterCount > 0
+                    ? 'bg-cyan-500/20 border-cyan-400/70 text-cyan-100'
+                    : 'bg-[#070D19] border-slate-700/90 text-slate-200'
+                }`}
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+                <span>Filters</span>
+                {activeFilterCount > 0 && (
+                  <span className="px-1.5 py-0.5 rounded-full bg-cyan-400 text-slate-950 text-[10px] font-black leading-none">
+                    {activeFilterCount}
+                  </span>
+                )}
+              </button>
+            </div>
+
+            {/* View Tabs (Horizontal scrollable strip on mobile, wrapped on desktop) */}
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 md:pb-0 md:flex-wrap no-scrollbar">
               {[
-                { id: 'all', label: `All Caught (${tabCounts.all})`, icon: LayoutGrid },
-                { id: 'favorite', label: `Favorites (${tabCounts.fav})`, icon: Star },
-                { id: 'recent', label: `Recent (${tabCounts.recent})`, icon: Compass },
-                { id: 'fusions', label: `Fusions (${tabCounts.fusions})`, icon: Dna },
+                { id: 'all', label: `All (${tabCounts.all})`, desktopLabel: `All Caught (${tabCounts.all})`, icon: LayoutGrid },
+                { id: 'favorite', label: `Favs (${tabCounts.fav})`, desktopLabel: `Favorites (${tabCounts.fav})`, icon: Star },
+                { id: 'recent', label: `Recent (${tabCounts.recent})`, desktopLabel: `Recent (${tabCounts.recent})`, icon: Compass },
+                { id: 'fusions', label: `Fusions (${tabCounts.fusions})`, desktopLabel: `Fusions (${tabCounts.fusions})`, icon: Dna },
               ].map((tab) => {
                 const Icon = tab.icon;
                 const active = activeTab === tab.id;
@@ -672,7 +723,7 @@ export default function SquadStoragePage({ onNavigate }) {
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveTab(tab.id)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold border inline-flex items-center gap-1.5 transition-all cursor-pointer ${
+                    className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border inline-flex items-center gap-1.5 transition-all cursor-pointer ${
                       active
                         ? 'bg-cyan-500/18 border-cyan-400/75 text-white shadow-[0_0_16px_rgba(34,211,238,0.18)]'
                         : 'bg-[#070D19] border-slate-800 text-slate-400 hover:border-slate-600 hover:text-white'
@@ -687,15 +738,16 @@ export default function SquadStoragePage({ onNavigate }) {
                             : 'text-slate-500'
                       }`}
                     />
-                    <span>{tab.label}</span>
+                    <span className="md:hidden">{tab.label}</span>
+                    <span className="hidden md:inline">{tab.desktopLabel}</span>
                   </button>
                 );
               })}
             </div>
 
-            {/* Right: Search, Type/Biome/Sort Dropdowns + Checkboxes */}
-            <div className="flex flex-wrap items-center gap-2 flex-1 xl:flex-initial justify-end">
-              <div className="relative min-w-[210px] flex-1 sm:flex-initial sm:w-64">
+            {/* Advanced Filters: Always visible on desktop, collapsible on mobile */}
+            <div className={`${mobileFiltersOpen ? 'flex' : 'hidden'} md:flex flex-wrap items-center gap-2 flex-1 xl:flex-initial md:justify-end pt-1 md:pt-0 border-t border-white/10 md:border-none`}>
+              <div className="hidden md:block relative min-w-[210px] flex-1 sm:flex-initial sm:w-64">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -710,7 +762,7 @@ export default function SquadStoragePage({ onNavigate }) {
                 value={typeFilter}
                 onChange={(e) => setTypeFilter(e.target.value)}
                 aria-label="Filter storage by type"
-                className="px-2.5 py-1.5 rounded-lg bg-[#070D19] border border-slate-700/90 text-[11px] font-bold text-slate-200 uppercase outline-none focus:border-cyan-400 cursor-pointer"
+                className="flex-1 md:flex-initial px-2.5 py-2 md:py-1.5 rounded-lg bg-[#070D19] border border-slate-700/90 text-base md:text-[11px] font-bold text-slate-200 uppercase outline-none focus:border-cyan-400 cursor-pointer"
               >
                 {ALL_TYPE_OPTIONS.map((t) => (
                   <option key={t} value={t}>
@@ -723,7 +775,7 @@ export default function SquadStoragePage({ onNavigate }) {
                 value={biomeFilter}
                 onChange={(e) => setBiomeFilter(e.target.value)}
                 aria-label="Filter storage by biome"
-                className="px-2.5 py-1.5 rounded-lg bg-[#070D19] border border-slate-700/90 text-[11px] font-bold text-slate-200 uppercase outline-none focus:border-cyan-400 cursor-pointer"
+                className="flex-1 md:flex-initial px-2.5 py-2 md:py-1.5 rounded-lg bg-[#070D19] border border-slate-700/90 text-base md:text-[11px] font-bold text-slate-200 uppercase outline-none focus:border-cyan-400 cursor-pointer"
               >
                 {availableBiomes.map((b) => (
                   <option key={b} value={b}>
@@ -736,7 +788,7 @@ export default function SquadStoragePage({ onNavigate }) {
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
                 aria-label="Sort caught Pokémon"
-                className="px-2.5 py-1.5 rounded-lg bg-[#070D19] border border-slate-700/90 text-[11px] font-bold text-slate-200 uppercase outline-none focus:border-cyan-400 cursor-pointer"
+                className="flex-1 md:flex-initial px-2.5 py-2 md:py-1.5 rounded-lg bg-[#070D19] border border-slate-700/90 text-base md:text-[11px] font-bold text-slate-200 uppercase outline-none focus:border-cyan-400 cursor-pointer"
               >
                 <option value="cp">SORT BY CP</option>
                 <option value="recent">RECENT CAUGHT</option>
@@ -766,8 +818,8 @@ export default function SquadStoragePage({ onNavigate }) {
             </div>
           </div>
 
-          {/* Compact Origin Filter Chips (Default: All Owned Pokémon) */}
-          <div className="flex flex-wrap items-center gap-1.5">
+          {/* Compact Origin Filter Chips (Desktop always visible; mobile inside expanded filters) */}
+          <div className={`${mobileFiltersOpen ? 'flex' : 'hidden'} md:flex flex-wrap items-center gap-1.5`}>
             {[
               { id: 'all', label: 'All Origins' },
               { id: 'caught', label: 'Caught' },
@@ -811,24 +863,108 @@ export default function SquadStoragePage({ onNavigate }) {
           ) : (
             <div
               data-testid="pokebox-4col-grid"
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+              className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-2.5 md:gap-4"
             >
               {filteredStorage.map((p) => {
                 const t1 = TYPE_STYLES[p.primary_type] || TYPE_STYLES.normal;
                 const t2 = p.secondary_type ? TYPE_STYLES[p.secondary_type] || TYPE_STYLES.normal : null;
                 const glowHex = p.is_shiny ? '#FACC15' : t1.hex || '#22D3EE';
+                const origin = getOriginBadgeMeta(p);
+                const obtainedFrom = inferObtainedFromLabel(p);
 
                 return (
                   <article
                     key={p.id}
-                    className={`rounded-2xl border p-3.5 flex items-center gap-3.5 transition-all ${
+                    className={`rounded-2xl border p-2.5 md:p-3.5 flex flex-col md:flex-row md:items-center gap-2 md:gap-3.5 transition-all ${
                       p.is_shiny
                         ? 'border-amber-400/55 bg-amber-950/25 backdrop-blur-md shadow-[0_0_24px_rgba(250,204,21,0.16)]'
-                        : 'border-white/12 bg-[#0f172a]/50 backdrop-blur-md hover:bg-[#162038]/65 hover:border-white/25 shadow-[0_8px_24px_rgba(0,0,0,0.32)]'
+                        : 'border-white/12 bg-[#0f172a]/55 backdrop-blur-md hover:bg-[#162038]/65 hover:border-white/25 shadow-[0_8px_24px_rgba(0,0,0,0.32)]'
                     }`}
                   >
-                    {/* Left: Glowing Circular Holographic Pad */}
-                    <div className="relative w-[84px] h-[94px] flex flex-col items-center justify-center shrink-0">
+                    {/* MOBILE COMPACT POKÉMON GO-STYLE VERTICAL CARD (< 768px) */}
+                    <div className="md:hidden flex flex-col gap-2 h-full">
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="font-mono-num text-[11px] font-black text-amber-300 truncate">
+                          CP {Number(p.cp).toLocaleString()}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => toggleFavorite(p.id)}
+                          aria-label={`Toggle favorite for ${p.display_name}`}
+                          className={`p-1 rounded-lg cursor-pointer ${
+                            p.is_favorite ? 'text-amber-300' : 'text-slate-500'
+                          }`}
+                        >
+                          <Star className={`w-3.5 h-3.5 ${p.is_favorite ? 'fill-amber-300' : ''}`} />
+                        </button>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setMobileActionPokemon(p)}
+                        className="flex flex-col items-center text-center gap-1 cursor-pointer active:scale-[0.98]"
+                      >
+                        <div className="relative w-20 h-20 flex items-center justify-center">
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-1 rounded-full blur-lg opacity-35"
+                            style={{ background: `radial-gradient(circle, ${glowHex} 0%, transparent 72%)` }}
+                          />
+                          {p.is_shiny && (
+                            <Sparkles aria-hidden="true" className="absolute top-0 right-0 w-3.5 h-3.5 text-amber-300 z-20" />
+                          )}
+                          <img
+                            src={p.artwork_url}
+                            alt={p.display_name}
+                            loading="lazy"
+                            decoding="async"
+                            onError={(e) => {
+                              const fallback = getSpriteFallbackUrl(p.species_id || p.pokemon_id);
+                              if (e.currentTarget.src !== fallback) e.currentTarget.src = fallback;
+                            }}
+                            className="relative z-10 w-16 h-16 object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.7)]"
+                          />
+                        </div>
+                        <h3 className="font-display text-xs font-black text-white truncate w-full">
+                          {p.nickname || p.display_name}
+                        </h3>
+                        <div className="flex items-center justify-center gap-1 flex-wrap">
+                          <span className={`px-1.5 py-0.5 rounded text-[8px] font-black uppercase border ${t1.bg} ${t1.text} ${t1.border}`}>
+                            {t1.label}
+                          </span>
+                          {t2 && (
+                            <span className={`px-1.5 py-0.5 rounded text-[8px] font-black uppercase border ${t2.bg} ${t2.text} ${t2.border}`}>
+                              {t2.label}
+                            </span>
+                          )}
+                          <span className="text-[10px] font-mono-num text-slate-400 font-bold">Lv.{p.level}</span>
+                        </div>
+                      </button>
+
+                      <div className="grid grid-cols-2 gap-1.5 mt-auto pt-1">
+                        <button
+                          type="button"
+                          onClick={() => (p.in_squad ? removeFromSquad(p.id) : handleAddToSquad(p))}
+                          className={`min-h-[36px] px-1.5 rounded-xl border text-[11px] font-bold transition-colors cursor-pointer active:scale-95 ${
+                            p.in_squad
+                              ? 'bg-emerald-950/70 border-emerald-400/50 text-emerald-200'
+                              : 'bg-cyan-500/15 border-cyan-400/50 text-cyan-100'
+                          }`}
+                        >
+                          {p.in_squad ? '✓ Squad' : '+ Squad'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setMobileActionPokemon(p)}
+                          className="min-h-[36px] px-1.5 rounded-xl bg-slate-900/95 border border-white/15 text-[11px] font-bold text-slate-100 cursor-pointer active:scale-95"
+                        >
+                          Manage
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* DESKTOP LEFT: Glowing Circular Holographic Pad (>= 768px) */}
+                    <div className="hidden md:flex relative w-[84px] h-[94px] flex-col items-center justify-center shrink-0">
                       <div
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-1 rounded-full blur-xl opacity-38"
@@ -878,8 +1014,8 @@ export default function SquadStoragePage({ onNavigate }) {
                       </div>
                     </div>
 
-                    {/* Right: Name, CP, Level, Types & 5 Clean Action Buttons */}
-                    <div className="min-w-0 flex-1 space-y-2">
+                    {/* DESKTOP RIGHT: Name, CP, Level, Types & 5 Clean Action Buttons (>= 768px) */}
+                    <div className="hidden md:block min-w-0 flex-1 space-y-2">
                       <div>
                         <div className="flex items-baseline justify-between gap-2">
                           <h3 className="font-display text-sm sm:text-[15px] font-black text-white truncate">
@@ -907,18 +1043,12 @@ export default function SquadStoragePage({ onNavigate }) {
                             {p.trade_locked && (
                               <Lock className="w-3 h-3 text-rose-400 shrink-0" title="Trade Locked" />
                             )}
-                            {(() => {
-                              const origin = getOriginBadgeMeta(p);
-                              const obtainedFrom = inferObtainedFromLabel(p);
-                              return (
-                                <span
-                                  title={`Origin: ${obtainedFrom}`}
-                                  className={`px-1.5 py-0.5 rounded text-[8px] font-black uppercase border ${origin.pillClass}`}
-                                >
-                                  {origin.label}
-                                </span>
-                              );
-                            })()}
+                            <span
+                              title={`Origin: ${obtainedFrom}`}
+                              className={`px-1.5 py-0.5 rounded text-[8px] font-black uppercase border ${origin.pillClass}`}
+                            >
+                              {origin.label}
+                            </span>
                           </div>
 
                           <button
@@ -1004,8 +1134,8 @@ export default function SquadStoragePage({ onNavigate }) {
           onSelectSpecies={(speciesId) => onNavigate?.('detail', speciesId)}
         />
 
-        {/* 5. COMPACT BOTTOM STATUS & COMMUNITY DOCK */}
-        <footer className="rounded-2xl border border-white/15 bg-[#0d1422]/55 backdrop-blur-md px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
+        {/* 5. COMPACT BOTTOM STATUS & COMMUNITY DOCK (Desktop only — MobileBottomNav already provides Friends & Profile) */}
+        <footer className="hidden md:flex rounded-2xl border border-white/15 bg-[#0d1422]/55 backdrop-blur-md px-4 py-2.5 flex-wrap items-center justify-between gap-3 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
           <div className="flex items-center gap-2 text-xs text-slate-300">
             <Flame className="w-4 h-4 text-orange-400 shrink-0" />
             <span>
@@ -1112,14 +1242,14 @@ export default function SquadStoragePage({ onNavigate }) {
         />
       )}
 
-      {/* Mobile Pokémon Quick Actions Bottom Sheet */}
+      {/* Mobile Pokémon Quick Actions Bottom Sheet (Active Squad + PokéBox) */}
       {mobileActionPokemon && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={`Actions for ${mobileActionPokemon.display_name}`}
           onClick={() => setMobileActionPokemon(null)}
-          className="sm:hidden fixed inset-0 z-[65] flex items-end bg-slate-950/80 backdrop-blur-sm"
+          className="md:hidden fixed inset-0 z-[65] flex items-end bg-slate-950/80 backdrop-blur-sm"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -1130,7 +1260,7 @@ export default function SquadStoragePage({ onNavigate }) {
                 <img
                   src={mobileActionPokemon.artwork_url}
                   alt={mobileActionPokemon.display_name}
-                  className="w-11 h-11 object-contain rounded-xl bg-slate-900 border border-white/10 p-1 shrink-0"
+                  className="w-12 h-12 object-contain rounded-xl bg-slate-900 border border-white/10 p-1 shrink-0"
                 />
                 <div className="min-w-0">
                   <div className="font-display text-sm font-black text-white truncate">
@@ -1145,7 +1275,7 @@ export default function SquadStoragePage({ onNavigate }) {
                 type="button"
                 onClick={() => setMobileActionPokemon(null)}
                 aria-label="Close actions"
-                className="w-9 h-9 rounded-xl bg-slate-900 border border-white/15 flex items-center justify-center text-slate-300"
+                className="w-9 h-9 rounded-xl bg-slate-900 border border-white/15 flex items-center justify-center text-slate-300 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1159,10 +1289,27 @@ export default function SquadStoragePage({ onNavigate }) {
                   setMobileActionPokemon(null);
                   setEditingPokemonId(id);
                 }}
-                className="col-span-2 min-h-[44px] rounded-xl bg-gradient-to-r from-cyan-400 to-amber-300 text-slate-950 font-black uppercase tracking-wider inline-flex items-center justify-center gap-2"
+                className="col-span-2 min-h-[44px] rounded-xl bg-gradient-to-r from-cyan-400 to-amber-300 text-slate-950 font-black uppercase tracking-wider inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Pencil className="w-4 h-4" />
                 <span>Modify / Power Up</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const target = mobileActionPokemon;
+                  setMobileActionPokemon(null);
+                  if (target.in_squad) removeFromSquad(target.id);
+                  else handleAddToSquad(target);
+                }}
+                className={`min-h-[42px] rounded-xl border inline-flex items-center justify-center gap-1.5 cursor-pointer ${
+                  mobileActionPokemon.in_squad
+                    ? 'bg-amber-500/15 border-amber-400/50 text-amber-200'
+                    : 'bg-cyan-500/15 border-cyan-400/50 text-cyan-100'
+                }`}
+              >
+                <Users className="w-4 h-4" />
+                <span>{mobileActionPokemon.in_squad ? 'Remove Squad' : 'Add to Squad'}</span>
               </button>
               <button
                 type="button"
@@ -1171,7 +1318,7 @@ export default function SquadStoragePage({ onNavigate }) {
                   setMobileActionPokemon(null);
                   onNavigate?.('detail', speciesId);
                 }}
-                className="min-h-[42px] rounded-xl bg-slate-900 border border-white/15 text-slate-100 inline-flex items-center justify-center gap-1.5"
+                className="min-h-[42px] rounded-xl bg-slate-900 border border-white/15 text-slate-100 inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Eye className="w-4 h-4 text-cyan-300" />
                 <span>Details</span>
@@ -1183,7 +1330,7 @@ export default function SquadStoragePage({ onNavigate }) {
                   setMobileActionPokemon(null);
                   handleDeployArena2D(target);
                 }}
-                className="min-h-[42px] rounded-xl bg-emerald-950/60 border border-emerald-400/45 text-emerald-200 inline-flex items-center justify-center gap-1.5"
+                className="min-h-[42px] rounded-xl bg-emerald-950/60 border border-emerald-400/45 text-emerald-200 inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Swords className="w-4 h-4 text-emerald-300" />
                 <span>Arena 3D</span>
@@ -1195,7 +1342,7 @@ export default function SquadStoragePage({ onNavigate }) {
                   setMobileActionPokemon(null);
                   handleSendToFusion(target);
                 }}
-                className="min-h-[42px] rounded-xl bg-purple-950/50 border border-purple-400/45 text-purple-200 inline-flex items-center justify-center gap-1.5"
+                className="min-h-[42px] rounded-xl bg-purple-950/50 border border-purple-400/45 text-purple-200 inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <FlaskConical className="w-4 h-4 text-purple-300" />
                 <span>Fusion Lab</span>
@@ -1203,14 +1350,14 @@ export default function SquadStoragePage({ onNavigate }) {
               <button
                 type="button"
                 onClick={() => {
-                  const id = mobileActionPokemon.id;
+                  const target = mobileActionPokemon;
                   setMobileActionPokemon(null);
-                  removeFromSquad(id);
+                  setConfirmDeleteTarget(target);
                 }}
-                className="min-h-[42px] rounded-xl bg-rose-950/60 border border-rose-500/50 text-rose-200 inline-flex items-center justify-center gap-1.5"
+                className="col-span-2 min-h-[42px] rounded-xl bg-rose-950/60 border border-rose-500/50 text-rose-200 inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Trash2 className="w-4 h-4" />
-                <span>Remove</span>
+                <span>Release Pokémon (+{calculateReleaseReward(mobileActionPokemon)} 🪙)</span>
               </button>
             </div>
           </div>
