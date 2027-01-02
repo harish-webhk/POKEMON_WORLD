@@ -1,21 +1,23 @@
 import { resolvePokemonAbility } from './battleAbilityResolver.js';
+import {
+  DEFAULT_BATTLE_LEVEL,
+  calculateBattleStat,
+  calculateMaxHp,
+} from '../utils/battleEngine.ts';
 
-export const DEFAULT_BATTLE_LEVEL = 50;
+export { DEFAULT_BATTLE_LEVEL };
 
 /**
- * Canonical Lv. 50 battle stat formulas (0 EV, neutral nature, 0 IV baseline)
- * shared identically across client preview, local engine, HUD, and server RPCs.
+ * Canonical Lv. 50 battle stat formulas (IV = 31, EV = 84 balanced spread, Neutral Nature,
+ * 1.35x Arena Bulk on Max HP, safe floor >= 10) shared identically across
+ * PokéDraft, PokéAuction, Arena 3D, client preview, and HUD.
  */
 export function computeBattleHp(baseHp, level = DEFAULT_BATTLE_LEVEL) {
-  const safeHp = Math.max(1, Number(baseHp) || 1);
-  const safeLevel = Math.max(1, Number(level) || DEFAULT_BATTLE_LEVEL);
-  return Math.floor((2 * safeHp * safeLevel) / 100) + safeLevel + 10;
+  return calculateMaxHp(baseHp, level);
 }
 
 export function computeBattleStat(baseStat, level = DEFAULT_BATTLE_LEVEL) {
-  const safeStat = Math.max(1, Number(baseStat) || 1);
-  const safeLevel = Math.max(1, Number(level) || DEFAULT_BATTLE_LEVEL);
-  return Math.floor((2 * safeStat * safeLevel) / 100) + 5;
+  return calculateBattleStat(baseStat, level);
 }
 
 /**

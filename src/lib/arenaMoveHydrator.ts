@@ -7,6 +7,8 @@
  * tuned for snappy 10–15s per-Pokémon pacing (~1.5–2.5 min full 6v6).
  */
 
+import { calculateBattleStat, calculateMaxHp } from '../utils/battleEngine.ts';
+
 export type ArenaSlotRole = 'fast' | 'special' | 'tactical' | 'finisher';
 
 export interface ArenaMoveTemplate {
@@ -303,7 +305,8 @@ export function hydrateArena4MoveKit(
  */
 export function computeArena3DMaxHp(unit: any, caughtMeta: any = null): number {
   const stats = unit?.baseBattleStats || unit?.pokemon_stats || {};
-  const hp = Number(stats.hp ?? 85);
+  const level = Number(caughtMeta?.level ?? 50);
+  const hp = Number(stats.hp ?? calculateMaxHp(unit?.baseStats?.hp ?? 85, level));
   const def = Number(stats.def ?? stats.defense ?? 80);
   const spd = Number(stats.spd ?? stats.special_defense ?? 80);
   const bst =
@@ -314,7 +317,6 @@ export function computeArena3DMaxHp(unit: any, caughtMeta: any = null): number {
     Number(stats.spa ?? stats.special_attack ?? 85) +
     Number(stats.spe ?? stats.speed ?? 85);
 
-  const level = Number(caughtMeta?.level ?? 50);
   const cp = Number(caughtMeta?.cp ?? bst * 3.2);
 
   const bulkScore = hp * 0.55 + def * 0.225 + spd * 0.225;
@@ -372,8 +374,16 @@ export function computeArena3DRealtimeDamage({
   const aStats = attacker?.baseBattleStats || {};
   const dStats = defender?.baseBattleStats || {};
   const isSpec = String(move?.damage_class || 'special').toLowerCase() === 'special';
-  const off = Number(isSpec ? aStats.spa ?? 90 : aStats.atk ?? 90);
-  const def = Number(isSpec ? dStats.spd ?? 85 : dStats.def ?? 85);
+  const off = Number(
+    isSpec
+      ? aStats.spa ?? calculateBattleStat(attacker?.baseStats?.special_attack ?? 85)
+      : aStats.atk ?? calculateBattleStat(attacker?.baseStats?.attack ?? 85)
+  );
+  const def = Number(
+    isSpec
+      ? dStats.spd ?? calculateBattleStat(defender?.baseStats?.special_defense ?? 85)
+      : dStats.def ?? calculateBattleStat(defender?.baseStats?.defense ?? 85)
+  );
   const statRatio = Math.max(0.84, Math.min(1.22, off / Math.max(55, def)));
 
   const stab = (attacker?.types || []).includes(String(move?.type_name || '').toLowerCase())

@@ -6,6 +6,13 @@ import {
   resolveBattleStats,
 } from './battleStatsResolver.js';
 import { isAbilityImplemented } from './battleAbilityResolver.js';
+import {
+  CRIT_CHANCE_HIGH,
+  CRIT_CHANCE_STANDARD,
+  applyGen9DamageModifiers,
+  rollGen9DamageFactor,
+  selectBalancedMoveset,
+} from '../utils/battleEngine.ts';
 
 /**
  * Deterministic Damage, Stat, Move-Selection & Type-Effectiveness Calculator
@@ -288,78 +295,7 @@ export function selectCompetitiveMoveset(pokemon) {
     parsed.push(move);
   }
 
-  const pokeTypes = [pokemon.primary_type, pokemon.secondary_type]
-    .filter(Boolean)
-    .map((t) => String(t).toLowerCase());
-  const stats = pokemon.pokemon_stats || {};
-  const atk = Number(stats.attack ?? 80);
-  const spa = Number(stats.special_attack ?? 80);
-  const prefersPhysical = atk >= spa;
-
-  const damaging = parsed.filter(
-    (m) =>
-      (m.damage_class === 'physical' || m.damage_class === 'special') &&
-      Number(m.power) > 0 &&
-      // Skip 2-turn charge / self-destruct quirks unless nothing else exists
-      !String(m.short_effect || '').toLowerCase().includes('requires a turn to charge') &&
-      !String(m.short_effect || '').toLowerCase().includes('user faints')
-  );
-
-  const scoreMove = (m) => {
-    const stab = pokeTypes.includes(m.type_name) ? 1.5 : 1.0;
-    const classFit =
-      (m.damage_class === 'physical' && prefersPhysical) ||
-      (m.damage_class === 'special' && !prefersPhysical)
-        ? 1.25
-        : 0.9;
-    const acc = m.accuracy == null ? 1.0 : Math.max(0.5, m.accuracy / 100);
-    const prioBonus = m.priority > 0 ? 18 : 0;
-    const recoilPenalty = m.recoilFraction > 0 ? -12 : 0;
-    return (m.power || 0) * stab * classFit * acc + prioBonus + recoilPenalty;
-  };
-
-  damaging.sort((a, b) => scoreMove(b) - scoreMove(a));
-
-  const chosen = [];
-  const coveredTypes = new Set();
-
-  // 1. Best STAB move(s) first
-  for (const m of damaging) {
-    if (chosen.length >= 2) break;
-    if (pokeTypes.includes(m.type_name) && !coveredTypes.has(m.type_name)) {
-      chosen.push(m);
-      coveredTypes.add(m.type_name);
-    }
-  }
-
-  // 2. Best remaining type-diverse damaging moves (including priority if strong)
-  for (const m of damaging) {
-    if (chosen.length >= 3) break;
-    if (chosen.includes(m)) continue;
-    if (!coveredTypes.has(m.type_name)) {
-      chosen.push(m);
-      coveredTypes.add(m.type_name);
-    }
-  }
-
-  // 3. Best supported status / recovery / boost move for slot 4 if available
-  const statusOptions = parsed
-    .filter((m) => m.damage_class === 'status' && m.supportedStatusMove)
-    .sort((a, b) => {
-      const rank = (x) =>
-        x.statBoostSelf ? 40 : x.healFraction > 0 ? 35 : x.statusInflict ? 30 : 10;
-      return rank(b) - rank(a);
-    });
-
-  if (statusOptions.length > 0 && chosen.length < 4) {
-    chosen.push(statusOptions[0]);
-  }
-
-  // 4. Fill up to 4 with top damaging moves (or any remaining parsed move)
-  for (const m of damaging) {
-    if (chosen.length >= 4) break;
-    if (!chosen.includes(m)) chosen.push(m);
-  }
+  const chosen = selectBalancedMoveset(pokemon, parsed);
 
   if (chosen.length === 0) {
     // Fallback to Struggle cleanly if Pokémon had only unsupported/zero-power moves
@@ -751,7 +687,7 @@ export function calculateBattleDamage(rawAttacker, rawDefender, rawMove, context
   if (critBlocked && move.isHighCrit) {
     abilityTriggers.push({ side: defender.side, ability: defender.ability.displayName, reason: 'crit_blocked' });
   }
-  const critChance = critBlocked ? 0 : move.isHighCrit ? 1 / 8 : 1 / 24;
+  const critChance = critBlocked ? 0 : move.isHighCrit ? CRIT_CHANCE_HIGH : CRIT_CHANCE_STANDARD;
   const isCrit =
     forceCrit !== null && forceCrit !== undefined
       ? Boolean(forceCrit) && !critBlocked
@@ -870,11 +806,7 @@ export function calculateBattleDamage(rawAttacker, rawDefender, rawMove, context
     abilityTriggers.push({ side: attacker.side, ability: 'Flash Fire', reason: 'flash_fire_boost' });
   }
 
-  // 7. Standard level-scaled Pokémon base damage formula
-  const levelTerm = Math.floor((2 * level) / 5) + 2;
-  const base = Math.floor((levelTerm * movePower * atkStat) / Math.max(1, defStat) / 50 + 2);
-
-  // 8. Multiplicative modifiers
+  // 7. Official Gen 9 Level-scaled Pokémon damage formula & sequential Math.floor modifier chain
   let weatherMult = 1;
   if (!weatherNegated && weather === 'rain') {
     if (moveType === 'water') weatherMult = 1.5;
@@ -894,7 +826,7 @@ export function calculateBattleDamage(rawAttacker, rawDefender, rawMove, context
       ? Math.max(0.85, Math.min(1.0, Number(rollOverride)))
       : deterministic
         ? 1.0
-        : 0.85 + safeRng() * 0.15;
+        : rollGen9DamageFactor(safeRng);
   const roll = roundAuditFactor(rawRoll);
 
   const stabApplied = !move.isStruggle && attacker.types.includes(moveType);
@@ -952,17 +884,23 @@ export function calculateBattleDamage(rawAttacker, rawDefender, rawMove, context
     else if (!isPhysical && screens.lightScreen) screenMult = 0.5;
   }
 
-  const totalModifier =
-    weatherMult *
-    critMult *
-    roll *
-    stab *
-    typeMult *
-    defensiveAbilityMult *
-    statusMult *
-    screenMult;
+  const gen9Calc = applyGen9DamageModifiers({
+    level,
+    movePower,
+    offensiveStat: atkStat,
+    defensiveStat: defStat,
+    stab,
+    typeEffectiveness: typeMult,
+    critMult,
+    weatherMult,
+    abilityMult: defensiveAbilityMult,
+    burnMult: statusMult,
+    screenMult,
+    randomRoll: rawRoll,
+  });
 
-  const rawDamage = Math.max(1, Math.floor(base * totalModifier));
+  const base = gen9Calc.baseDamage;
+  const rawDamage = gen9Calc.finalDamage;
   let guardedDamage = rawDamage;
 
   // 9. Sturdy survives fatal hit from full HP with 1 HP

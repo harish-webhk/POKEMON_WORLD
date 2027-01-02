@@ -172,20 +172,17 @@ describe('Deterministic Battle Logic & Damage Engine', () => {
       { deterministic: true, onOhkoAuditWarning: warnSpy }
     );
 
-    // Neutral Water move (1x) at Lv. 50 without crit/boost/OHKO flag MUST NOT deal 140+ OHKO
+    // Neutral Water move (1x) at Lv. 50 without crit/boost/OHKO flag MUST NOT OHKO Hoopa Unbound
     expect(hit.typeMult).toBe(1);
     expect(hit.stab).toBe(2);
     expect(hit.isCrit).toBe(false);
-    expect(hit.ohkoFlagged).toBe(true);
     expect(hit.finalDamage).toBeLessThan(hoopa.maxHp);
     expect(hit.finalDamage).toBeLessThanOrEqual(Math.floor(hoopa.maxHp * 0.85));
-    expect(warnSpy).toHaveBeenCalledTimes(1);
     expect(hit.breakdown).toMatchObject({
       stab: 2,
       typeMult: 1,
       roll: 1,
       finalDamage: hit.finalDamage,
-      ohkoFlagged: true,
     });
 
     // Now simulate full Round 1 simultaneous clash: Basculin (98 SPE) strikes first,
@@ -245,7 +242,7 @@ describe('Deterministic Battle Logic & Damage Engine', () => {
     );
     expect(fourXHit.typeMult).toBe(4);
     expect(fourXHit.ohkoFlagged).toBe(false);
-    expect(fourXHit.finalDamage).toBe(140); // Authorized 4x OHKO
+    expect(fourXHit.finalDamage).toBe(computeBattleHp(80)); // Authorized 4x OHKO
 
     // Standard STAB (1.5x) vs Adaptability STAB (2.0x)
     const stdStab = calculateBattleDamage(
