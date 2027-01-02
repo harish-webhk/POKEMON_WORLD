@@ -1,0 +1,22 @@
+name: Supabase Keep-Alive Ping
+
+on:
+  schedule:
+    # Runs every 3 days at 09:00 UTC (well inside Supabase's 7-day inactivity pause window)
+    - cron: '0 9 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping PokéDropIn Supabase keep-alive endpoint
+        run: |
+          STATUS=$(curl -sS -o /tmp/keepalive.json -w "%{http_code}" https://pokedropin.vercel.app/api/supabase-keepalive)
+          echo "HTTP $STATUS"
+          cat /tmp/keepalive.json
+          echo ""
+          if [ "$STATUS" -ne 200 ]; then
+            echo "Keep-alive ping failed with HTTP $STATUS"
+            exit 1
+          fi
