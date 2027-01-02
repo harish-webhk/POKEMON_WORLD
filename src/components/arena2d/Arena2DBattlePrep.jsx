@@ -211,7 +211,8 @@ export default function Arena2DBattlePrep({
     }
   }, [teamA, teamBPreview]);
 
-  const selectedArena = getArenaEnvironment(arenaKey);
+  const selectedArena = getArenaEnvironment(arenaKey) || getArenaEnvironment('grass');
+  const activeEnv = selectedArena;
   const supportsDifficulty = mode === 'cpu';
 
   const modeLabel =
@@ -704,7 +705,7 @@ export default function Arena2DBattlePrep({
             label="LAUNCH BATTLE"
             disabledLabel="SELECT AT LEAST 1 POKÉMON TO LAUNCH BATTLE"
             ariaLabel="Continue and start Arena 3D battle"
-            sublabel={`Continue · Start Battle · ${activeEnv.shortLabel}`}
+            sublabel={`Continue · Start Battle · ${activeEnv?.shortLabel || activeEnv?.name || 'Grass'}`}
             icon={<Flame className="w-4 h-4" />}
             trailingIcon={<ArrowRight className="w-4 h-4" />}
             onClick={handleConfirmBattle}
